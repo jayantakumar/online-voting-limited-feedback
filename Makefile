@@ -1,8 +1,13 @@
 PYTHON ?= python3
+# Pin pdfTeX timestamps so rebuilds with the same toolchain can be compared.
+export SOURCE_DATE_EPOCH = 1797811200
+export FORCE_SOURCE_DATE = 1
+export TZ = UTC
+EDITIONS = paper.pdf paper.md paper.html attack.svg
 TEXFLAGS = -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory=build
 KATEX = build/reader/node_modules/katex/package.json
 
-.PHONY: check check-long paper pdf editions
+.PHONY: check check-long check-editions paper pdf editions
 
 build:
 	mkdir -p build
@@ -32,4 +37,10 @@ editions: pdf $(KATEX)
 	$(PYTHON) tools/render.py
 
 paper: editions
-	cp build/paper.pdf paper.pdf
+	cp $(addprefix build/,$(EDITIONS)) .
+
+check-editions: editions
+	@for name in $(EDITIONS); do \
+		cmp "$$name" "build/$$name" || { echo "Stale $$name. Run make paper with the release toolchain."; exit 1; }; \
+	done
+	@echo "All four editions match the fresh build."

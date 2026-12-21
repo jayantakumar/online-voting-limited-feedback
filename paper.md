@@ -1,6 +1,6 @@
 # Online Voting with Limited Adversarial Feedback
 
-Anonymous working paper · 21 December 2026 · Third revision
+Anonymous working paper · 21 December 2026 · Fourth revision
 
 [PDF](paper.pdf) · [HTML for download](paper.html) · [LaTeX](paper.tex) · [Review notes](REVIEW.md)
 
@@ -30,7 +30,7 @@ Anonymous working paper · 21 December 2026 · Third revision
 
 ## Abstract
 
-An online voting rule must keep the incumbent or replace it with the newcomer. How much does a proposer gain by seeing past decisions? With strict rankings and unit-sum utilities committed on arrival, we show that one observation at a hidden time forces welfare distortion $`\Omega(\sqrt m)`$ for $`m`$ arrivals, even with two voters. For $`n\ge2`$ voters and any budget of $`k\ge1`$ hidden observations we give an upper bound $`\min\{m,O(n2^{k/2}\sqrt m)\}`$. For fixed $`n`$, the optimal distortion has order $`2^{k/2}\sqrt m`$ through $`k\le(\log_2 m)/3`$, and order $`m^{2/3}k^{1/3}`$ for $`m^{1/4}\le k\lt m`$. Thus the ratio to $`\sqrt m`$ diverges exactly when $`k`$ tends to infinity. A fixed increase in the exponent requires and is implied by $`k=\Omega(\log m)`$. Publicly scheduled observations permit distortion at most $`n(k+1)`$. Full feedback gives $`\Theta(m)`$ with an upper bound of $`(0.83629+o(1))m`$. A delay of $`d`$ rounds gives $`\Theta_n(\lceil m/(d+1)\rceil )`$. With metric costs and pairwise ballots, a single public observation or a delay of half the horizon permits $`4-3/n`$. In the worst case over electorates and horizons, $`k`$ hidden observations force at least $`5-2/(2k+1)`$. Under sublinear delays the worst case over electorates tends to $`5`$ as the horizon grows.
+An online voting rule must keep the incumbent or replace it with the newcomer. How much does a proposer gain by seeing past decisions? With strict rankings and unit-sum utilities committed on arrival, we show that one observation at a hidden time forces welfare distortion $`\Omega(\sqrt m)`$ for $`m`$ arrivals, even with two voters. For $`n\ge2`$ voters and any budget of $`k\ge1`$ hidden observations we give an upper bound $`\min\{m,O(n2^{k/2}\sqrt m)\}`$. For fixed $`n`$ we determine the order for every $`1\le k\lt m`$. With $`k_0=(\log_2 m)/3`$, it is $`2^{k/2}\sqrt m`$ for $`k\le k_0`$ and $`m^{2/3}(1+k-k_0)^{1/3}`$ for $`k\gt k_0`$. The lower bounds hold even for hidden dates fixed in advance. Thus the ratio to $`\sqrt m`$ diverges exactly when $`k`$ tends to infinity. A fixed increase in the exponent requires and is implied by $`k=\Omega(\log m)`$. Publicly scheduled observations permit distortion at most $`n(k+1)`$. Full feedback gives $`\Theta(m)`$ with an upper bound of $`(0.83629+o(1))m`$. A delay of $`d`$ rounds gives $`\Theta_n(\lceil m/(d+1)\rceil )`$. With metric costs and pairwise ballots, a single public observation or a delay of half the horizon permits $`4-3/n`$. In the worst case over electorates and horizons, $`k`$ hidden observations force at least $`5-2/(2k+1)`$. Under sublinear delays the worst case over electorates tends to $`5`$ as the horizon grows.
 
 <a name="section-1"></a>
 
@@ -59,17 +59,17 @@ The same order holds for every fixed positive observation budget. Theorem [9](#t
 | One hidden time | $`\Omega(\sqrt m)`$ | $`\min\{m,O(n\sqrt m)\}`$ |
 | Two hidden times, $`n=2`$ | $`\sqrt{m/2}-O(\log m)`$ | $`4\sqrt m+O(1)`$ |
 | $`1\le k\le(\log_2 m)/3`$ hidden | $`\Omega(2^{k/2}\sqrt m)`$ | $`\min\{m,O(n2^{k/2}\sqrt m)\}`$ |
-| $`m^{1/4}\le k\lt m`$ hidden | $`\Omega(m^{2/3}k^{1/3})`$ | $`\min\{m,O(nm^{2/3}k^{1/3})\}`$ |
+| $`(\log_2 m)/3\lt  k\lt m`$ hidden | $`\Omega(m^{2/3}\lambda^{1/3})`$ | $`\min\{m,O(nm^{2/3}\lambda^{1/3})\}`$ |
 | Delay $`d`$, $`R=\lceil m/(d+1)\rceil`$ | $`\Omega(R)`$ | $`\min\{m,nR\}`$ |
 | Full feedback, $`n`$ even | $`(\kappa-o(1))m`$ | $`(\rho+o(1))m`$ |
 
-**Table 1.** Optimal randomized welfare distortion for $`n\ge2`$. See Theorem [9](#thm-many) for intermediate budgets. With no feedback the worst-case lower bound over electorates is $`\Omega(\sqrt m)`$ &#91;[4](#bib-bchlps15)&#93; and the fixed-stream upper bound uses &#91;[7](#bib-gss26)&#93;. See Remark [1](#rem-obl) for small electorates. Here $`\kappa\simeq0.31784`$ and $`\rho\simeq0.83629`$. For $`n=2,3`$ the first bound in Theorem [2](#thm-main)(a) improves the full-feedback upper coefficient to $`3/4,5/6`$ respectively. For odd $`n`$, multiply the last lower bound by $`(n-1)/(n+1)`$.
+**Table 1.** Optimal randomized welfare distortion for $`n\ge2`$. In the second budget range $`\lambda=1+k-(\log_2 m)/3`$ as in Theorem [9](#thm-many). With no feedback the worst-case lower bound over electorates is $`\Omega(\sqrt m)`$ &#91;[4](#bib-bchlps15)&#93; and the fixed-stream upper bound uses &#91;[7](#bib-gss26)&#93;. See Remark [1](#rem-obl) for small electorates. Here $`\kappa\simeq0.31784`$ and $`\rho\simeq0.83629`$. For $`n=2,3`$ the first bound in Theorem [2](#thm-main)(a) improves the full-feedback upper coefficient to $`3/4,5/6`$ respectively. For odd $`n`$, multiply the last lower bound by $`(n-1)/(n+1)`$.
 
 #### How the arguments work.
 
 For the hidden-time lower bound we track the first departure from the initial candidate. A rule that leaves too quickly can miss a valuable first arrival. A rule that stays too long gives the proposer an opportunity to observe it and place a valuable challenger just when switching is unlikely.
 
-Our upper bound compares two ways to vote. Usually the rule takes every new candidate ranked first by someone. Occasionally it singles out a random voter and flips a coin at each of that voter's new favourites. In the latter mode it can reproduce every observed decision of the usual mode until a valuable arrival, then preserve the voter's utility despite changes in the continuation. Each interval between observations requires at most one favourable coin. The probability loss thus depends only on the number of observations, regardless of interval length.
+Our upper bound compares two ways to vote. Usually the rule takes every new candidate ranked first by someone. Occasionally it singles out a random voter and flips a coin at each of that voter's new favourites. In the latter mode it can reproduce every observed decision of the usual mode until a valuable arrival, then preserve the voter's utility despite changes in the continuation. Each interval between observations requires at most one favourable coin. When many observations are possible, we correlate the coins within blocks of a voter's records. A single random threshold can protect several successive records. The matching lower bound groups targets, spending the extra looks on tests within a group.
 
 With full feedback the proposer can always favour the bloc opposite to the incumbent. A coupling turns the probabilities of retaining different high-value arrivals into disjoint probabilities in a single process.
 
@@ -103,7 +103,7 @@ The adversary knows the rule and all its own previous choices. It has no access 
 
 - With delay $`d\ge0`$ the adversary sees $`x_1,\ldots,x_{t-1-d}`$ before $`c_t`$, an empty list if $`t-1-d\lt 1`$.
 
-The rule knows $`n`$, $`m`$ and which feedback model applies. In the limited-feedback models it also knows the budget $`k`$ or the delay $`d`$, as applicable. A public schedule supplies the dates in advance. Under hidden observation the rule receives no notice of the dates or of how many looks have been used. In the metric model the public horizon is denoted by $`T`$.
+The rule knows $`n`$, $`m`$ and which feedback model applies. In the limited-feedback models it also knows the budget $`k`$ or the delay $`d`$, as applicable. A public schedule supplies the dates in advance. We also consider a proposer that fixes its own dates in advance but keeps them hidden. Under hidden observation the rule receives no notice of the dates or of how many looks have been used. In the metric model the public horizon is denoted by $`T`$.
 
 An adversary can be randomized independently of the rule. Fixing its seed gives a deterministic strategy, so any inequality between the two expectations valid for every such strategy also holds for their mixture. The rule can also be run from a single random seed. Section [5](#sec-metric) changes the ballots and the objective but retains these feedback conventions.
 
@@ -533,187 +533,195 @@ At the first different observation, instead complete each voter's remaining sum 
 
 ### 4.2  When the number of observations grows
 
-For a fixed electorate, the first change of scale occurs as soon as the look budget tends to infinity. A fixed increase in the exponent of $`m`$ requires logarithmically many looks. The distinction follows from the next result. Let
+Set $`k_0=(\log_2 m)/3`$. This is a real number, so no rounding convention is needed at the change of formula. Define
+
+<a name="equation-9"></a>
 
 ```math
-B_k(m)=\sqrt{m\min\{2^k,m^{1/3}\}},\qquad C_k(m)=\min\{k\sqrt m,m^{2/3}k^{1/3}\}.
+\Phi_k(m)= \begin{cases} 2^{k/2}\sqrt m, & 1\le k\le k_0,\\ m^{2/3}(1+k-k_0)^{1/3}, & k_0\lt k\lt m . \end{cases}\tag{9}
 ```
 
 <a name="thm-many"></a>
 
 #### Theorem 9 (Growing budgets)
 
-For $`n\ge2`$ and $`1\le k\lt m`$,
+There are absolute constants $`c,C\gt 0`$ and $`m_0`$ such that for all $`m\ge m_0`$, $`n\ge2`$ and $`1\le k\lt m`$,
 
 ```math
-\Omega\bigl(\max\{B_k(m),C_k(m)\}\bigr)\ \le\ U_k(n,m)\ \le\ O\bigl(\min\{m,n2^{k/2}\sqrt m,nm^{2/3}k^{1/3}\}\bigr).
+c\,\Phi_k(m)\le U_k(n,m)\le \min\{m,Cn\,\Phi_k(m)\}.
 ```
 
-The $`B_k(m)`$ bound holds even for hidden dates chosen in advance. The $`C_k(m)`$ argument allows adaptive dates. In particular, for every fixed $`n\ge2`$,
+Thus $`U_k(n,m)=\Theta_n(\Phi_k(m))`$ uniformly over all positive budgets for fixed $`n`$. The lower bound holds even if the proposer must choose all its hidden observation dates before play. It may still adapt future offers to the observations. The upper bound allows adaptively chosen dates.
 
-<a name="equation-9"></a>
+Just above $`k_0`$ it matters how many *additional* looks are available. For example, $`k=\lceil k_0\rceil +j`$ for an integer $`j\ge0`$ gives order $`m^{2/3}(1+j)^{1/3}`$. A bounded number of extra looks leaves the order at $`m^{2/3}`$. For $`k\ge 2k_0`$ the formula simplifies to $`\Theta_n(m^{2/3}k^{1/3})`$.
 
-```math
-U_k(n,m)=\Theta_n(2^{k/2}\sqrt m) \qquad (1\le k\le \tfrac13\log_2 m).\tag{9}
-```
+#### How the bounds fit together.
 
-For the same fixed electorate we also have
+A binary tree separates exponentially many targets using one test per level. Long runs of offers make the earlier tests likely to pass. Beyond $`k_0`$ the horizon is too short to put a long run between every pair of targets. We group the targets and spend the extra looks testing positions within a single group. The upper bound groups a voter's records instead. It combines a single random switch within a group with the independent coins of Lemma [8](#lem-match).
 
-```math
-U_k(n,m)=\Theta_n(m^{2/3}k^{1/3}) \qquad (m^{1/4}\le k\lt m).
-```
+#### Lower bound for all budgets.
 
-The constants in both ranges are independent of $`k`$ and $`m`$.
+We use a common process on rankings, called the reference. Many adversaries will simulate it with different choices of where to place high utilities. Each such choice defines a target. Two facts drive the argument. First, very few paths can retain their incumbent through a long final run of opposite offers. Second, a path can succeed for at most one target. We make the latter property hold even when the tests for each target must be scheduled in advance.
 
-#### Idea of the lower bound.
+**Lower bound in Theorem [9](#thm-many).**
 
-Build a common ranking stream in stages. Each stage offers one record for bloc $`A`$, then a run of records for bloc $`B`$. The rule cannot often hold an $`A`$ candidate at the end of a long run, since a well-timed $`B`$ offer could carry almost all the value. A final long run therefore leaves little probability available for $`A`$. We use a binary search tree to divide this probability among many mutually exclusive targets. A path in the tree specifies the tests for one target. The proposer knows the target in advance, so it can sort the tests by date.
-
-**First lower bound in Theorem [9](#thm-many).**
-
-Take $`m`$ sufficiently large. Put
-
-```math
-d=\min\{k-1,\lfloor (\log_2 m)/3\rfloor \},\qquad N=2^d.
-```
-
-Then $`\tfrac12\min\{2^k,m^{1/3}\}\le N\le m^{1/3}`$. Suppose a rule has guarantee $`D\le\sqrt{mN}/100`$. Use the blocs $`A=G_0`$ and $`B=G_1`$ of sizes $`a,b`$ from Section [3.3](#sec-attack). Write $`A_j`$ for the first candidate in stage $`j`$. The ordinal reference stream consists of $`N`$ stages of the form
-
-```math
-A_j,\ \underbrace{B,\ldots,B}_{L_j\ {\rm arrivals}},
-```
-
-where every letter gives the side of the arrival. Each $`B`$ denotes a new candidate. Complete unused dates arbitrarily with strict rankings. Let $`Y_j`$ be the indicator that the incumbent at the end of stage $`j`$ arrived on side $`A`$ in *any* stage. These indicators are defined jointly by running the rule on this one fixed stream.
-
-*The test dates.* Recursively split the integer interval $`[1,N]`$ into equal halves, starting at depth $`0`$. For a split let $`j`$ be the largest index in its left half. Each $`j\lt N`$ occurs once. Write $`\ell(j)`$ for that split's depth. Set
-
-```math
-L_j=\lceil (d-\ell(j)+3)D\rceil \quad(j\lt N),\qquad L_N=\lfloor m/4\rfloor .
-```
-
-There are $`2^\ell`$ splits at depth $`\ell`$. Since $`\sum_{i\ge1}(i+3)2^{-i}=5`$, the stages occupy at most $`2N+5ND+m/4\le m/2`$ dates for all sufficiently large $`m`$. Here $`ND\le m/100`$. This leaves at least half the horizon for completing utilities. The definition covers $`N=1`$, when there are no splits.
-
-*A bound at the end of each run.* Consider any $`B`$ arrival at date $`t`$ in a stage. Write $`s`$ for the probability of holding an $`A`$ candidate just before it and $`s'`$ for the corresponding probability just after it, on the reference stream. The probability of leaving side $`A`$ at this date is $`s-s'`$. Follow the reference with small utilities $`e(m\pm t)`$ up to this test, and look just before the offer. If the incumbent is on side $`A`$, give the new $`B`$ candidate value tending to $`1`$ for its bloc and pay the $`A`$ bloc over the suffix as in Section [3.3](#sec-attack). Otherwise use the nearly uniform completion of Theorem [7](#thm-one). On the first event, acceptance of the valuable candidate agrees with departure from $`A`$ in the reference. Every other output has limiting welfare at most $`2n/m`$. Thus
-
-```math
-bs\le D\bigl(b(s-s')+2n/m\bigr),\qquad s'\le(1-1/D)s+4/m .
-```
-
-The test is a separate one-look adversary for each date, so these inequalities constrain the same stream. Iterating within each run from an initial probability at most one gives
+We may assume $`m\ge512`$ and $`k\ge5`$. Bounded $`m`$ is covered by the trivial lower bound one, and for $`k\lt 5`$ use the one-look lower bound of Theorem [7](#thm-one), which tests predetermined dates. Write $`\lambda=1+\left[k-k_0\right]_+`$. Set
 
 <a name="equation-10"></a>
 
 ```math
-\mathbb{P}(Y_j=1)\le \exp(-L_j/D)+4D/m .\tag{10}
+H=\max\{1,\lfloor \lambda/512\rfloor \},\qquad r=\lfloor (m/H)^{1/3}\rfloor ,\qquad w=\min\{H,r\}.\tag{10}
 ```
 
-In particular $`\mathbb{P}(Y_N=1)\le5D/m`$ for sufficiently large $`m`$, since $`D\le m^{2/3}/100`$.
-
-*A different set of tests for each target.* Fix $`h\in[1,N]`$. For each split on the path to leaf $`h`$ check its stage $`j`$. Require $`Y_j=0`$ if $`j\lt h`$ and $`Y_j=1`$ if $`j\ge h`$. Also require $`Y_N=1`$. Denote the joint event on the reference stream by $`E_h`$. This uses $`d+1\le k`$ looks. The tests can be made in increasing order of $`j`$ because the leaf determines the entire list. Two distinct leaves require opposite bits at the split where their paths diverge. Hence
+Use $`H`$ stages. Each full stage has $`N=2^d`$ groups of $`w`$ positions, where
 
 <a name="equation-11"></a>
 
 ```math
-\sum_{h=1}^N\mathbb{P}(E_h)\le\mathbb{P}(Y_N=1)\le 5D/m .\tag{11}
+d=\min\{k-3H-2,\lfloor \log_2(r/w)\rfloor \},\qquad M=Nw .\tag{11}
 ```
 
-For example, with $`N=4`$ and $`h=3`$, the chronological tests require $`Y_2=0`$, $`Y_3=1`$ and $`Y_4=1`$. Leaf $`4`$ instead requires $`Y_3=0`$, while leaves $`1,2`$ require $`Y_2=1`$.
+Here $`d\ge0`$, $`r\ge8`$, $`Hr^3\le m`$ and $`M\le r`$. Indeed $`H\le m/512`$ and either $`H=1`$ or $`3H+2\le k-k_0`$.
 
-*Putting value on the target.* Follow the reference stream and make the prescribed looks. On the first failed test stop the stages and use a nearly uniform completion from the next date. Otherwise continue until stage $`N`$ and then complete. Use small utilities as above, with this single change at and after stage $`h`$. For voters in $`A`$ give every $`A_j`$ with $`j\ge h`$ that is offered during the stages utility
-
-```math
-u+et,\qquad u=1/(2N),
-```
-
-where $`t`$ is the arrival date. This choice is made before the rule acts. It preserves the reference rankings during the stages since all subsequent $`A`$ records strictly improve. At most $`N`$ candidates receive the larger values. Each voter therefore has at least $`1/2-O(m^2e)`$ left at completion. Spread that residual evenly over the remaining dates with the centred increasing perturbation in Theorem [7](#thm-one). For small enough $`e`$ these values lie above the earlier tiny values and below any larger $`A`$ values, since $`2/m\lt u`$ for large $`m`$. This ensures strict rankings, nonnegativity and unit sums on every branch. Agreement with reference rankings is needed only until completion begins.
-
-The probability of failure before stage $`h`$ is at most
-
-```math
-\sum_{i=1}^{d}\exp(-(i+3))+4dD/m \lt  1/2
-```
-
-by [(10)](#equation-10), because there is at most one earlier test at each depth. Hence $`\mathbb{E}[\mathrm{OPT}]\ge au/2`$. Ending with one of the larger $`A`$ candidates requires $`E_h`$. Indeed a failed earlier test prevents all large offers, and a failed later test leaves a $`B`$ incumbent with no further large offer to come. Coupling with the reference until the first failure proves this inclusion for every private seed. Any other output has limiting welfare at most $`2n/m`$. Letting $`e\downarrow0`$ gives
-
-```math
-au/2\le D\left(au\mathbb{P}(E_h)+2n/m\right).
-```
-
-By [(11)](#equation-11) some leaf has $`\mathbb{P}(E_h)\le5D/(mN)`$. Since $`n/a\le3`$, it follows that
-
-```math
-\frac12\le\frac{5D^2}{mN}+\frac{12DN}{m} \le\frac{5}{10000}+\frac{12}{100},
-```
-
-a contradiction. This proves the lower bound with an absolute constant.
-
-□
-
-**A complementary lower bound for adaptive dates.**
-
-We show
+We aim for a lower bound of order $`\sqrt{mHM}`$. When $`k\le k_0`$, $`H=w=1`$ and $`r=\lfloor m^{1/3}\rfloor \ge2^k`$, so $`M=2^{k-5}`$. When $`k\gt k_0`$, $`H=\Theta(\lambda)`$ and $`M=\Theta(r)`$. To see the latter, if the depth is limited by the second term of [(11)](#equation-11), then $`M\gt r/2`$. If the first term is strictly smaller, then $`H=1`$ since $`\log_2(r/w)\le k_0`$. In this case $`M=2^{k-5}\gt r/32`$. Thus in both ranges
 
 <a name="equation-12"></a>
 
 ```math
-U_k(n,m)=\Omega\left(\min\{k\sqrt m,m^{2/3}k^{1/3}\}\right).\tag{12}
+\sqrt{mHM}=\Theta(\Phi_k(m)),\qquad \sqrt{mHM}\le m/r .\tag{12}
 ```
 
-For $`k\lt 8`$ use Theorem [7](#thm-one). For $`8\le k\lt m`$ let
+The last inequality uses $`HM r^2\le Hr^3\le m`$. Suppose for a contradiction that a rule has guarantee $`D\le\sqrt{mHM}/1000`$. We use the two blocs of sizes $`a=\lfloor n/2\rfloor`$ and $`b=\lceil n/2\rceil`$ from Section [3.3](#sec-attack).
+
+*The stage plan.* Begin with $`c_1`$ on side $`G_0`$. At the start of each stage call the incumbent's side $`A`$ and the opposite side $`B`$. These names are local to the stage and are known from the initial candidate or the last stage-end look. A full stage consists of $`M`$ runs, each followed by one $`A`$ offer. Run $`i`$ consists entirely of $`B`$ offers. Group the runs consecutively in groups of $`w`$.
+
+Start all run lengths at $`r`$. Recursively split the interval of $`N`$ groups into equal halves, with the first split at depth zero. At each split of depth $`\ell`$ add $`\lceil 2D(d-\ell+3)\rceil`$ offers to the first run of the right half. The test for that split is at the end of this run, just before its $`A`$ offer. Thus the test comes after every $`A`$ offer in the left half and before every $`A`$ offer in the right half.
+
+Look at the end of the first run. If the incumbent is still on $`A`$, skip the rest of the plan for this stage, including the first $`A`$ offer. Fill the skipped slots with $`B`$ offers. This padding contains no targets. Otherwise proceed with the full stage. With all preceding stage plans fixed, compute
 
 ```math
-H=\lfloor k/8\rfloor ,\qquad r=\min\{\lfloor k/8\rfloor ,\lfloor (m/k)^{1/3}\rfloor \},\qquad L=\lfloor m/8\rfloor .
+q_i=\mathbb{P}(\text{run }i\text{ occurs and ends with the incumbent on } A)
 ```
 
-Here $`H=\Theta(k)`$ and $`r=\Theta(\min\{k,(m/k)^{1/3}\})`$. We again use $`A`$ and $`B`$ as sides, with sizes $`a,b`$. In this proof the reference process itself uses some looks. An incumbent's side is known from its label and the preceding offers.
+in this tentative process. Run $`1`$ always occurs. A later run occurs only when it has not been replaced by padding. These probabilities average over the rule's seed and all earlier observations. Finalize the stage as follows.
 
-*Reference process.* Start with $`c_1`$ on side $`A`$. Run $`H`$ stages, each beginning with a known incumbent side $`S`$.
+- If some $`q_i\ge1/4`$, fix one such $`i`$. Truncate the plan at the end of run $`i`$ before its $`A`$ offer. The last $`r`$ offers of this run, when it occurs, are the targets, all on $`B`$. When $`i=1`$ the stage always ends after the first run.
 
-1. Phase I offers $`r`$ candidates on the side opposite to $`S`$. Look at the end. If the incumbent is still on $`S`$, end this stage immediately.
+- If every $`q_i\lt 1/4`$, keep the full plan. Its $`M`$ possible $`A`$ offers are the targets.
 
-2. Otherwise run phase II, offering $`r`$ consecutive pairs $`A,B`$. Look at the end of this phase as well.
+In either case the finalized length is fixed. On a skip, pad only up to this length. Observe the incumbent at the scheduled stage end even if padding occurred, sharing the first look if the dates coincide. Truncation does not change the law through the chosen run, since the rule receives neither the plan nor the look dates. Compute each successive plan before play from the rule and the preceding finalized plans, including their padding. There is now one reference process for all targets.
 
-After the last stage, write $`S_*`$ for the observed side. Offer a tail of $`L`$ candidates on the opposite side. The stages and tail occupy at most $`1+3Hr+L\le1+m/2`$ arrivals since $`kr\le m`$. All adversaries below can therefore complete utilities over at least $`m/3`$ remaining dates for large $`m`$. Extra looks never affect the rule's observations. All probabilities below refer to the common reference process with its ordinary stage-end decisions.
+*Time and observations.* After the stages, offer a tail of $`T_{\rm tail}=\lfloor m/8\rfloor`$ candidates opposite to the observed final side. Complete any unused dates arbitrarily in the ordinal reference. There are $`2^\ell`$ splits at depth $`\ell`$. Since $`\sum_{j\ge1}(j+3)2^{-j}=5`$, their extra lengths sum to at most $`10ND+N`$ per stage. When $`d\gt 0`$ we have $`w=H`$ and $`HN=M\le r`$. When $`d=0`$ there are no extra lengths. Thus the initial candidate, stages and tail together occupy at most
 
-*Few paths survive the tail.* Let $`F`$ be the event that the final stage's incumbent is still held at the end of the tail. There is a fixed offset $`j`$ in the tail at which the unconditional probability of first abandoning this incumbent is at most $`1/L`$, by disjointness. Follow the reference with small utilities and look just before this offset. If the incumbent is unchanged, put a high-value offer on the opposite side, as in Section [3.3](#sec-attack), paying the other side over the suffix. Otherwise complete with nearly uniform records. The first branch has probability at least $`\mathbb{P}(F)`$ and acceptance of its high offer has unconditional probability at most $`1/L`$. The offset is fixed even though its calendar date may depend on the phase-end observations. Consequently
+```math
+1+Hr(r+1)+10rD+r+T_{\rm tail}\le m/2
+```
+
+dates by [(10)](#equation-10)–[(12)](#equation-12) and the assumed bound on $`D`$. Every attack below can therefore spread the remaining utility over at least $`m/2`$ dates. The reference uses at most $`2H`$ looks. A target attack will use at most
+
+```math
+2H+d+(w-1)+2+1\le 3H+d+2\le k .
+```
+
+The extra terms count split tests, tests within a group, looks immediately before and after the target, and one final tail test. The separate probability estimates below need at most $`2H+1`$ looks each. Every adversary fixes its own dates in advance, ignoring any remaining signals after it begins to complete utilities. A padded stage still has its stage-end look.
+
+*Two estimates on this reference.* First consider a stage using $`A`$ targets. For each offset of each run use a separate adversary. During a run let $`s,s'`$ be the unconditional probabilities that the run occurs and the incumbent is on $`A`$ just before and just after a particular $`B`$ offer. Follow the reference with tiny utilities $`e(m+t)`$ on each offer's side and $`e(m-t)`$ on the other side at date $`t`$. If the run is skipped, complete nearly uniformly. Otherwise look just before that offer. When the incumbent is on $`A`$, give the $`B`$ offer value tending to one for its bloc and use the opposite-side suffix of Section [3.3](#sec-attack). In the other case complete nearly uniformly starting with this offer. The active branch has probability $`s`$, and acceptance there has unconditional probability $`s-s'`$. The bloc sizes may exchange roles across paths, so
+
+```math
+as\le D\bigl(b(s-s')+2n/m\bigr),\qquad s'\le(1-1/(2D))s+4/m .
+```
+
+The second inequality uses $`a/b\ge1/2`$ and $`n/b\le2`$. Iteration from an initial probability at most one gives $`q_i\le\exp(-\ell_i/(2D))+8D/m`$ for a run of length $`\ell_i`$.
+
+Second, let $`F`$ be the event of retaining the final stage's incumbent throughout the tail. The probabilities of first departure at the different tail offsets sum to at most one. Fix an offset with probability at most $`1/T_{\rm tail}`$. Look just before it and use the same valuable-offer attack if the incumbent is unchanged, completing nearly uniformly otherwise. The event that activates the valuable offer contains $`F`$. Acceptance on that branch is a first departure at this offset. Thus
 
 <a name="equation-13"></a>
 
 ```math
-a\mathbb{P}(F)\le D(b/L+3n/m),\qquad \mathbb{P}(F)\le C D/m\tag{13}
+a\mathbb{P}(F)\le D(b/T_{\rm tail}+2n/m),\qquad \mathbb{P}(F)\le 32D/m ,\tag{13}
 ```
 
-for an absolute constant $`C`$, using $`n/a\le3`$.
+using $`T_{\rm tail}\ge m/9`$. Padding fixes the tail's starting date, so the calendar date of this extra look is fixed too.
 
-*Target dates.* Select a list of possible targets in each stage using the distribution of the reference process, before drawing the rule's seed. A target is specified by its stage, phase and offset. Call a target eligible on a path if its phase occurs and the incumbent immediately before the target is on the opposite side from the offer.
+*Tests for a single target.* Simulate the reference with tiny utilities until the chosen target. Require that the target is reached and that the incumbent just before it is on the opposite side from the offer. Let $`G`$ denote the actual bloc of the target, fixed for the rest of this attack once that stage begins. Check immediate adoption with a look directly after the offer. Then require the incumbent to be on $`G`$ at every subsequent reference look and at the end of the tail. Coincident tests share a look. For a $`B`$ target these are all the requirements. For an $`A`$ target use two additional sets of tests.
 
-- If the probability that phase I ends on its initial side is at least $`1/2`$, select all $`r`$ dates of phase I. Each is eligible with probability at least $`1/2`$, since leaving that side during this phase is irreversible.
+- At the splits on the path to its group require $`B`$ if the target group is in the right half and $`A`$ if it is in the left half. Perform these tests in chronological order. The $`B`$ tests are before the target offer and the $`A`$ tests after it.
 
-- Otherwise phase II is reached with probability greater than $`1/2`$. In each pair at least one of its two dates is eligible whenever that phase occurs. Indeed, if the incumbent before the $`A`$ offer is already on $`A`$, it must still be on $`A`$ before the $`B`$ offer. Choose the date of larger unconditional eligibility probability in each pair. It has probability at least $`1/4`$. Of these $`r`$ dates keep a majority side, breaking ties arbitrarily, so that at least $`r/2`$ dates of a common side remain.
+- Immediately before each later $`A`$ offer within the target group, require side $`A`$.
 
-Thus within each stage only one phase is used and, on each path, all its selected offers have the same side. There are at least $`Hr/2`$ targets in total.
-
-*An attack for one target.* Simulate the reference with tiny utilities up to the target. If its phase is skipped or it is ineligible, complete uniformly. Test eligibility with a look immediately before the target. On eligibility, let $`G`$ be the offer's side. From this offer onward give voters in $`G`$ value $`u+et`$ for every offer on $`G`$ at date $`t`$, where $`u=1/(10r)`$. All other entries during the simulation remain small. Use the following additional tests.
-
-- Check immediately after the target that it was taken.
-
-- Just before each later selected date of the same stage, require the incumbent to be on $`G`$.
-
-- At every phase end from the target onward, and at the end of the tail, require the incumbent to be on $`G`$.
-
-On the first failure complete the remaining utilities uniformly, starting at the next uncommitted date. The same completion is used after the tail. Coincident looks can be shared. The total number is at most $`2H+r+2\le k`$.
-
-There are at most $`2r`$ larger entries per voter. Within the target stage at most $`r`$ can be in phase I and $`r`$ in phase II. Each subsequent stage begins on $`G`$ and offers only the opposite side in phase I. Entering its phase II would already have failed a phase-end test, so the simulation would have stopped. The tail also offers only the opposite side on surviving paths. Thus the residual budget is at least $`4/5-O(m^2e)`$ and the same centred increasing completion used above is legal, with $`3/m\lt u`$ for sufficiently large $`m`$. If a test fails after the target is offered, the incumbent is on the opposite side and no large entry remains available. In particular, failure of the immediate adoption test leaves the opposite incumbent by eligibility.
-
-*Disjoint successes.* Define success on the reference stream as eligibility and passage of all tests of that target. Up to failure the reference and attack have the same rankings. Within a stage, success at an earlier selected date requires holding its side just before any later selected date, making the latter ineligible. Across stages, an earlier success forces every subsequent phase I to end on its initial side. During such a phase no switch is possible on this successful path, and phase II is skipped. A later target therefore cannot succeed. Every success is contained in $`F`$ because retaining the side throughout the opposite tail requires retaining the incumbent. By [(13)](#equation-13) some target has success probability at most $`2CD/(mHr)`$.
-
-The optimum on its eligible paths is at least $`au`$. A larger output requires success and has limiting welfare at most $`bu`$. All other outputs have limiting welfare at most $`3n/m`$. Hence
+The probability of reaching the target and passing all tests before it is at least $`1/4`$. For a $`B`$ target, on the event counted by $`q_i`$ the incumbent has stayed on $`A`$ throughout run $`i`$, since all arrivals in the run are on $`B`$. This gives the required pre-offer probability. For an $`A`$ target after run $`i`$, the probability of reaching it with a $`B`$ incumbent is at least $`1-q_1-q_i\gt 1/2`$. The loss from earlier split tests is at most
 
 ```math
-\frac{au}{4}\le D\left(\frac{2CDbu}{mHr}+\frac{3n}{m}\right).
+\sum_{j=1}^d\exp(-(j+3))+8dD/m\lt 1/4 ,
 ```
 
-It follows that $`D=\Omega(\min\{\sqrt{mHr},m/r\})`$. Since $`Hr^3\le m`$, the first term is smaller or equal. Substituting the definitions gives [(12)](#equation-12).
+by the first estimate, since there is at most one such test at each depth and $`d\le\log_2 r`$.
+
+*Values and stopping.* If a target is skipped or any test fails, stop immediately and complete from the first uncommitted date. On passing all pre-offer tests, give voters on $`G`$ utility $`u+et`$, where $`u=1/(4r)`$, at the target and each subsequent offer on $`G`$ during the simulation. All other entries remain tiny. Also complete after the tail. In every case distribute each voter's residual evenly over the remaining slots with the centred increasing perturbation from Theorem [7](#thm-one).
+
+There are at most $`r`$ large entries per voter. For a $`B`$ target the chosen run ends the stage, and for an $`A`$ target there are only $`Nw\le r`$ offers on that side in the stage. Every later stage begins with the incumbent on $`G`$ and offers only the opposite side until the first look. If the incumbent has left $`G`$, the attack stops at this look. Otherwise all remaining slots of that stage are padding on the opposite side. A switch during padding fails the stage-end test. The tail likewise offers only the opposite side. Thus the residual utility is at least $`3/4-O(m^2 e)`$, and the completed values lie above the tiny values and below $`u`$ for small $`e`$, since $`2/m\lt u`$. All commitments are legal and give the reference rankings up to stopping. Failure after a large offer leaves an opposite-side incumbent, including at the immediate adoption test by the pre-offer condition. No discarded large offer can return.
+
+*Packing the successes.* Define success for a target on the reference process by passage of all its tests. Within a truncated run, a successful $`B`$ target is the first departure from $`A`$. Two $`A`$ targets in distinct groups require opposite sides at their common separating split. Within a group an earlier success requires $`A`$ just before each later target, which makes that target ineligible. Across stages, an earlier success forces every later stage to retain its starting side at the first look and at the scheduled end. Only opposite offers occur during the first run and the resulting padding. No switch is possible on such a path, so no later target can be taken. All successes are disjoint and each implies $`F`$, since holding the same side at the end of the opposite tail requires retaining its initial incumbent.
+
+Each stage supplies either $`r`$ or $`M`$ targets, so there are at least $`HM`$ in total. By [(13)](#equation-13) one has success probability at most $`32D/(mHM)`$. For that attack, reaching the high offer contributes at least $`au/4`$ to expected optimum. The rule receives identical rankings and no look notifications up to the first failure. Coupling with the same private seed shows that any large output requires success. All other outputs have limiting welfare at most $`2n/m`$. Letting $`e\downarrow0`$ gives
+
+```math
+\frac{au}{4}\le D\left(\frac{32Dbu}{mHM}+\frac{2n}{m}\right), \qquad \frac14\le\frac{64D^2}{mHM}+\frac{24Dr}{m} \le\frac{64}{10^6}+\frac{24}{1000}.
+```
+
+This contradicts the assumed guarantee and proves the lower bound by [(12)](#equation-12).
+
+□
+
+#### Upper bound above the threshold.
+
+The independent bits of Lemma [8](#lem-match) become expensive when many observations fall after a valuable record. Unit sum limits how many new records the same voter can have after that date. We exploit this by occasionally setting an entire block of bits using just one random threshold. Fair bits are still useful when earlier observations have already consumed much of the budget.
+
+**Upper bounds in Theorem [9](#thm-many).**
+
+For $`k\le k_0`$ use Theorem [7](#thm-one). For $`k\gt k_0`$ let
+
+```math
+\lambda=1+k-k_0,\qquad R=\lceil (m/\lambda)^{1/3}\rceil ,\qquad s=\max\{0,k-\lfloor \log_2 R\rfloor \},\qquad q=\frac1{s+2}.
+```
+
+Use the baseline of Section [4.1](#sec-fixed) with probability $`1-1/R`$. With probability $`1/R`$ use its randomized mode with the following change to the bits. Choose the voter $`v`$ uniformly as before. Number her successive records $`0,1,\ldots`$ in order of arrival. Choose an independent shift $`\sigma`$ uniformly from $`\{0,R\}`$. Index $`i`$ belongs to block $`\lfloor (i+\sigma)/(2R)\rfloor`$, at position $`(i+\sigma)\bmod 2R`$. The first block may have unused positions.
+
+Independently for each block, with probability $`1-q`$ set all its bits to zero. Otherwise call it active and choose one of two equally likely procedures.
+
+- Draw a threshold uniformly among the $`2R`$ positions. Use zero before the threshold and one from the threshold onward.
+
+- Draw independent fair bits for the entire block.
+
+At every $`v`$-record take the arrival and use its assigned bit. Between such records, a zero follows the baseline decisions and a one keeps the incumbent. The rule uses no information about look dates. The pathwise floor in [(8)](#equation-8) holds for every bit pattern.
+
+*Capturing a valuable record.* Fix the adversary's seed and the voter $`v`$. On the deterministic baseline let $`V_v`$ be her maximum utility and $`i`$ the index of the record attaining it. Suppose $`V_v\ge1/R`$. With probability $`1/2`$ the shift puts $`i`$ in the first half of its block. Once this record has been offered on a path agreeing with the baseline up to its arrival, every continuation has fewer than $`R`$ further $`v`$-records by commitment and unit sum. They therefore all fit inside this same block for the favourable shift.
+
+Fix that shift and mark the baseline interval containing $`i`$ as in Lemma [8](#lem-match). Let $`a_0`$ count earlier intervals whose last $`v`$-record exists and is outside the marked block. Require the blocks of these last records to be inactive and the marked block to be active. At most $`a_0`$ distinct earlier blocks are specified, so these requirements have probability at least $`(1-q)^{a_0}q`$. They refer to the fixed baseline, before conditioning on any observed choices.
+
+In the threshold case choosing the position of $`i`$ as threshold suffices, with probability $`1/(2R)`$. Every required earlier last bit is then zero. The marked record and all later records have bit one. In the fair case use the sufficient events of Lemma [8](#lem-match). The $`a_0`$ earlier last bits are already zero. At most $`k+1-a_0`$ further last bits are required, each in the marked block. Intervals without a new record preserve the required state. After the marked interval the stream can change, but the next interval and hence its last record index are fixed conditional on the entry history. Each newly required bit is at a fresh index. Induction on the remaining looks as in that lemma gives success probability at least $`2^{-(k+1-a_0)}`$ in this case.
+
+Including the shift and the two procedures, conditional on randomized mode and voter $`v`$ the probability of ending with utility at least $`V_v`$ for $`v`$ is at least
+
+```math
+\frac{q}{8}(1-q)^{a_0}\max\{1/R,2^{a_0-k}\} \ \ge\ \frac{q}{8\exp(1)R}=:\alpha .
+```
+
+Indeed $`(1-q)^s\ge\exp(-1)`$ since $`q=1/(s+2)`$. For $`a_0\le s`$ use $`1/R`$. For $`a_0\gt s`$ use $`2^{s-k}\ge1/R`$ and $`2(1-q)\ge1`$. Thus an earlier interval outside the block costs a factor $`1-q`$ but saves a fair-bit requirement.
+
+*Accounting for the different streams.* Let $`Z`$ be the sum of baseline maxima $`V_v`$ over voters with $`V_v\ge1/R`$. On the baseline the optimum is at most $`Z+n/R`$, while on any randomized path it is at most $`n`$. Thus
+
+```math
+\mathbb{E}[\mathrm{OPT}]\le Z+2n/R,\qquad \mathbb{E}[\mathrm{ALG}]\ge\max\{1/m,\alpha Z/(nR)\}.
+```
+
+It follows that distortion is at most
+
+```math
+8\exp(1)nR^2(s+2)+2nm/R=O(nm^{2/3}\lambda^{1/3}).
+```
+
+Here $`(m/\lambda)^{1/3}\le R\le2(m/\lambda)^{1/3}`$ and $`s\le\lambda+(\log_2\lambda)/3`$. The inequalities hold for each adversary seed and hence for their mixture. The reservoir rule supplies the cap $`m`$.
 
 □
 
@@ -728,32 +736,6 @@ Fix $`n\ge2`$ and let $`1\le k=k(m)\lt m`$. Theorem [9](#thm-many) gives
 The lower bound forces divergence whenever $`k`$ tends to infinity. If $`k`$ fails to tend to infinity, it has a bounded subsequence, on which Theorem [7](#thm-one) bounds the ratio. Similarly, the ratio stays bounded exactly when $`k=O(1)`$. For instance $`k=\lceil \log_2\log_2 m\rceil`$ gives $`\Theta_n(\sqrt{m\log m})`$.
 
 A stronger requirement is distortion at least $`m^{1/2+\epsilon}`$ for some fixed $`\epsilon\gt 0`$ and all sufficiently large $`m`$. This holds exactly when $`k=\Omega(\log m)`$. Necessity follows from the $`O(n2^{k/2}\sqrt m)`$ upper bound. For sufficiency use the lower bound with $`2^k\ge m^c`$ for some $`c\gt 0`$, choosing $`\epsilon\lt \min\{c/2,1/6\}`$.
-
-**Upper bounds in Theorem [9](#thm-many).**
-
-Theorem [7](#thm-one) gives the upper bound with factor $`2^{k/2}`$ and the cap $`m`$, and together with the lower bound proves [(9)](#equation-9). The following rule gives polynomial dependence on $`k`$ with a larger exponent of $`m`$.
-
-*A rule with a counter.* For an integer $`r\ge1`$ and $`0\lt p\le1/n`$, maintain either an unprotected incumbent or a designated voter with a counter. In the unprotected state take any newcomer that is a record for at least one voter, including the first arrival. On taking it, designate each eligible voter with probability $`p`$ in mutually exclusive outcomes, leaving the remaining probability for no designation. Use a fresh draw each time. A designation follows that voter's next $`r-1`$ records and ignores other arrivals. On the voter's $`r`$th subsequent record, end the designation and process that very arrival as unprotected, with a fresh draw. A designation always holds the chosen voter's favourite. When unprotected the incumbent is still some voter's favourite, since an arrival that could displace it for that voter would itself be a record. Thus $`\mathrm{ALG}\ge1/m`$ on every path.
-
-*Interval estimate.* Consider an interval starting unprotected, with a fixed stream throughout the interval conditional on the entry history. At any fixed end of a round in it, the probability of being designated is at most $`nrp`$. At any specified record for voter $`v`$ in it, the probability of starting a designation of $`v`$ is at least $`p(1-nrp)`$. A surviving designation must have started at one of the last $`r`$ records of its voter within the interval. These are fixed dates. Each date-voter pair has probability at most $`p`$ of that start. A union bound gives the first claim. For the second, apply it just before the arrival and use an independent fresh draw on the unprotected event. The first round starts unprotected with certainty.
-
-Use this rule with $`r=\lceil (m/k)^{1/3}\rceil`$ and $`p=1/(2nkr^2)`$. Conditional on the adversary's seed, partition the run at the looks. At the start of each interval its stream and length are determined by previous signals. Call an interval clean if no designation was active at any preceding look. Write $`B`$ for the event that at least one look sees an active designation, whether or not the adversary can infer this state. By applying the interval estimate at each look conditional on no earlier such event, $`\mathbb{P}(B)\le knrp`$.
-
-Let $`H`$ be the sum of $`u_v(c_t)`$ over all pairs $`(v,t)`$ in clean intervals with $`c_t`$ a record for $`v`$ and $`u_v(c_t)\ge1/r`$. For any such interval, condition on its entry history. The eligible pairs are now fixed. For each pair the probability of a new designation of $`v`$ at $`t`$ is at least $`p(1-nrp)`$. Once started it lasts to the end of the entire horizon, because $`r`$ further improvements would violate unit sum. Consequently at most one of these starts can occur on a path, and the eventual utility of that voter is at least the charged value. Summing first over pairs with the conditional bound and then over intervals gives
-
-```math
-\mathbb{E}[\mathrm{ALG}]\ge p(1-nrp)\mathbb{E}[H].
-```
-
-On $`B^c`$, each voter's final favourite either contributes to $`H`$ or has value below $`1/r`$. Always $`\mathrm{OPT}\le H+n/r+n\mathbf{1}_B`$. Using $`\mathrm{ALG}\ge1/m`$ yields
-
-```math
-D\le\frac1{p(1-nrp)}+\frac{mn}{r}+mnknrp \le 4nkr^2+\frac{3mn}{2r}.
-```
-
-Here $`knrp=1/(2r)`$ and $`nrp\le1/2`$. Since $`(m/k)^{1/3}\le r\le2(m/k)^{1/3}`$, both terms are $`O(nm^{2/3}k^{1/3})`$. The reservoir rule gives the other upper bound.
-
-□
 
 <a name="section-4-3"></a>
 
@@ -991,7 +973,7 @@ For $`n,T\ge2`$ and $`d\ge\lfloor T/2\rfloor -1`$, a randomized rule achieves me
 
 #### Comparison for small electorates.
 
-For $`n\ge3`$, the proof of Theorem 3.10 in &#91;[6](#bib-fos26)&#93; gives $`(5n-2)/(n+2)`$ for persistent random dictatorship even with full feedback. Choosing the rule by electorate size therefore guarantees $`\min\{4-3/n,(5n-2)/(n+2)\}`$ here and for one public observation. The persistence bound is smaller for $`3\le n\le5`$, the two bounds coincide at $`n=6`$, and the redraw bound is smaller for $`n\ge7`$.
+For $`n=2`$ the redraw bound is $`5/2`$. For $`n\ge3`$, the proof of &#91;[6](#bib-fos26), Theorem 3.10&#93; gives $`(5n-2)/(n+2)`$ for persistent random dictatorship even with full feedback. Choosing the rule by electorate size therefore guarantees $`\min\{4-3/n,(5n-2)/(n+2)\}`$ here and, by Corollary [19](#cor-public), for one public observation. The persistence bound is smaller for $`3\le n\le5`$, the two bounds coincide at $`n=6`$, and the redraw bound is smaller for $`n\ge7`$.
 
 #### Why redraw the dictator?
 
@@ -1125,17 +1107,19 @@ For pairwise ballots the timing separation is strict in the worst case over elec
 
 1. Determine the leading constant of full-feedback welfare distortion. The two-bloc family attains $`\kappa`$ for even electorates and the uniform upper coefficient is $`\rho`$. Which other streams can force a larger coefficient?
 
-2. For two voters and two hidden looks, narrow the gap between the leading coefficients $`1/\sqrt2`$ and $`4`$ in [(5)](#equation-5). Determine the order for $`(\log_2 m)/3\lt k\lt m^{1/4}`$, where Theorem [9](#thm-many) leaves a gap. Can the dependence on $`n`$ be improved for a single look?
+2. For two voters and two hidden looks, narrow the gap between the leading coefficients $`1/\sqrt2`$ and $`4`$ in [(5)](#equation-5). Can the dependence on $`n`$ in Theorem [9](#thm-many) be improved, even for a single look?
 
-3. Is the pairwise metric optimum with one hidden look strictly below $`5`$? The present interval is $`[13/3,5]`$. The lengths used in the lower bound grow rapidly with $`n`$, which also leaves a finite-horizon question.
+3. For fixed $`n`$, can choosing observation dates adaptively improve the leading constant over dates fixed secretly in advance? Theorem [9](#thm-many) gives the same order in both models.
 
-4. For $`d=\lfloor cT\rfloor`$ with $`0\lt c\lt 1`$, determine the limiting metric optimum. The upper bound of $`4`$ for $`c\ge1/2`$ is sharp for the midpoint rule, but we lack a matching lower bound over all rules.
+4. Is the pairwise metric optimum with one hidden look strictly below $`5`$? The present interval is $`[13/3,5]`$. The lengths used in the lower bound grow rapidly with $`n`$, which also leaves a finite-horizon question.
 
-5. With full rankings and adaptive metric arrivals, the randomized interval $`[3,2+\sqrt5]`$ in &#91;[6](#bib-fos26)&#93; remains a separate question. Our two-metric construction uses the restriction to incumbent–challenger comparisons.
+5. For $`d=\lfloor cT\rfloor`$ with $`0\lt c\lt 1`$, determine the limiting metric optimum. The upper bound of $`4`$ for $`c\ge1/2`$ is sharp for the midpoint rule, but we lack a matching lower bound over all rules.
+
+6. With full rankings and adaptive metric arrivals, the randomized interval $`[3,2+\sqrt5]`$ in &#91;[6](#bib-fos26)&#93; remains a separate question. Our two-metric construction uses the restriction to incumbent–challenger comparisons.
 
 #### Reproducibility and provenance.
 
-`verify_welfare.py` checks the attacks at every test date for small horizons, the coupling, Table [2](#tab-num), the interval estimate of Theorem [9](#thm-many), metric comparisons and midpoint examples. `check_hidden_looks.py` tests Lemma [8](#lem-match) and Section 3.2. `check_growing_looks.py` tests both lower bounds in Theorem [9](#thm-many). Assuming [(19)](#equation-19) and [(20)](#equation-20), `check_long_delay.py` tests the subsequent cost inequality by linear programming for $`2\le n\le12`$. It does not simulate voting or timing. These finite checks cannot prove the theorems. The draft, arguments and checks were developed with Claude (Anthropic) and OpenAI Codex, including AI subagents. Independent human verification and author approval are pending.
+`verify_welfare.py` checks the attacks at every test date for small horizons, the coupling, Table [2](#tab-num), metric comparisons and midpoint examples. `check_hidden_looks.py` tests Lemma [8](#lem-match) and Section 3.2. `check_growing_looks.py` checks finite instances of target disjointness, the look budget, utility completion and the probabilities of prescribed bit patterns in Theorem [9](#thm-many). Assuming [(19)](#equation-19) and [(20)](#equation-20), `check_long_delay.py` tests the subsequent cost inequality by linear programming for $`2\le n\le12`$. It does not simulate voting or timing. These finite checks do not prove the theorems. The draft, arguments and checks were developed with Claude (Anthropic) and OpenAI Codex, including AI subagents. Independent human verification and author approval are pending.
 
 <a name="references"></a>
 

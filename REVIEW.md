@@ -1,20 +1,27 @@
-# Review notes for the third revision
+# Review notes for the fourth revision
 
 **21 December 2026 · [Manuscript](paper.md) · [Open problems](paper.md#section-6) · [PR discussion](https://github.com/jayantakumar/online-voting-limited-feedback/pull/1)**
 
-This is an AI-assisted working draft. Independent human verification, author approval and an updated literature search remain pending. The [previous report](https://github.com/jayantakumar/online-voting-limited-feedback/blob/1f8595477a214d2c682d2f247c2889598b4799e7/REVIEW.md) records the earlier revisions. The review comments on that commit predate the new lower bounds in Section 4.2.
+This is an AI-assisted working draft. Independent human verification, author approval and an updated literature search remain pending. The [previous report](https://github.com/jayantakumar/online-voting-limited-feedback/blob/ce32c5bd32fb6c8f5f2338e43aa04f3d120966a3/REVIEW.md) records the earlier revisions. The [latest review](https://github.com/jayantakumar/online-voting-limited-feedback/pull/1#issuecomment-7915515550) covered the third revision. The grouped lower bound and correlated record bits below need a fresh review.
 
 ## Priority checks
 
 ### [Theorem 9, growing observation budgets](paper.md#thm-many)
 
-For fixed $n\ge2$, arbitrarily slow divergence of $k$ forces distortion divided by $\sqrt m$ to diverge. A fixed polynomial increase in $m$ requires $k=\Omega(\log m)$ and that condition suffices. Please check the following steps independently.
+Write $k_0=(\log_2 m)/3$. The new claim for fixed $n\ge2$ and **every** $k>k_0$ below $m$ is
 
-1. **Binary tree.** On a common ordinal stream, survival on side $A$ after a long run of $B$ offers is rare. Each target leaf tests a different subset of stage endpoints. The dates can be sorted in advance. Two leaves disagree at the first split that separates them. Thus all the successful tests share one small probability budget. Check the run lengths at each depth, the union bound before the target, and the completion of utilities after the first failure.
-2. **Adaptive stages.** The reference process chooses its phases using earlier observations. A list of candidate targets is selected from the unconditional distribution before the seed is drawn. Check that the unconditional eligibility bound holds for each retained target and that no path can succeed twice. In particular, success in one stage forces later stages to skip phase II. At most $2r$ high offers can be made before stopping. Verify that all looks, including the tail check, fit the budget.
-3. **Upper bounds.** Lemma 8 loses at most one fair coin per interval. For the counter rule, a look can select histories on which a designation is active. The proof charges the entire probability of the first such look. The interval estimate applies only after conditioning on a clean entry history with fresh future coins.
+$$
+ U_k(n,m)=\Theta_n\!\left(m^{2/3}(1+k-k_0)^{1/3}\right).
+$$
 
-The ratio is bounded for $k=O(1)$. An unbounded sequence with a bounded subsequence can have an unbounded ratio without a limit of infinity. The exact order across $(\log_2 m)/3<k<m^{1/4}$ remains open. So do the leading constant for two voters and two looks and the optimal dependence on $n$.
+When $k-k_0$ is bounded, replacing $1+k-k_0$ by $k$ would lose a factor of order $(\log m)^{1/3}$. This is why the previous upper bound was insufficient close to the threshold.
+
+1. **Calendar dates and feedback.** Each adversary computes all its dates before drawing the rule's seed. Each stage's truncation index comes from the unconditional distribution under the tentative plan, with earlier finalized plans in place. Check that padding after a first-run skip preserves the dates of both scheduled looks and the final tail. Offers may still depend on signals. Different target and spike adversaries can choose different schedules, which the rule never sees.
+2. **Target eligibility.** Check the recurrence with the smaller bloc in the optimum and the larger bloc in the upper bound on achieved welfare. In the full stage, long runs appear only at boundaries between groups. Each earlier test on the target's tree path costs one error probability per depth. In a truncated stage each of the last $r$ offers is eligible with probability at least $1/4$.
+3. **Disjoint successes.** A successful target in a truncated run must be its first departure. In a full stage two targets in distinct groups conflict at a common split. Within a group the earlier success excludes the later precondition. A successful path uses at most $r$ high offers and must survive the tail. Check what happens when the incumbent changes during padding and when two required looks coincide.
+4. **Record blocks.** A random shift places the marked record in the first half of its block with probability $1/2$. Unit sum then keeps subsequent records in that block, even with adaptive future offers. Check that $a_0$ counts earlier intervals, which may refer to fewer than $a_0$ distinct blocks. In the fair-bit case the next required index is fixed before the interval's coins. In the threshold case one fixed threshold suffices for all later decisions. Check the mixture against the baseline optimum separately from welfare on randomized paths.
+
+The order below the threshold remains $\Theta_n(2^{k/2}\sqrt m)$. The leading constants, the dependence on $n$ and any constant-factor advantage of adaptively choosing the hidden dates remain open.
 
 ### Other proofs
 
@@ -29,10 +36,12 @@ Run the [reproduction steps](README.md#reproduce-the-checks) without disabling P
 
 | Log | Scope |
 | --- | --- |
-| [Welfare](verification.txt) | Exact path weights, Table 2, and 140 one-look checks for four rules, every $4\le m\le10$ and each $2\le t<m$. The attack is evaluated separately from the reference curve. The unconditional probability of accepting the valuable offer equals $s_{t-1}-s_t$. Also checks short counter-rule prefixes, parameter inequalities, metric transitions and midpoint examples. |
+| [Welfare](verification.txt) | Exact path weights, Table 2, and 140 one-look checks for four rules, every $4\le m\le10$ and each $2\le t<m$. The attack is evaluated separately from the reference curve. The unconditional probability of accepting the valuable offer equals $s_{t-1}-s_t$. Also checks metric transitions and midpoint examples. The counter-rule diagnostics concern the alternative upper bound in the linked third revision. |
 | [Hidden observations](hidden_looks.txt) | Section 3.2 comparisons, 39,345 record-pattern and budget combinations through nine arrivals, adaptive continuations, mixture identities and finite recurrence bounds. |
-| [Growing budgets](growing_looks.txt) | All 65,814 endpoint words through depth four, 12,400 short adaptive paths, 234,388 target tests and 48 rational utility completions. The enumeration checks pathwise disjointness for the tested sizes. It cannot establish probability bounds for arbitrary randomized rules or asymptotic constants. |
+| [Growing budgets](growing_looks.txt) | 32,907 tree boundary words, 643,064 exhaustive short histories, 4,000 seeded longer histories, 270 parameter choices, 120 exact utility completions and 108,974 bit patterns. Tests check disjointness, fixed schedules, charge counts and probabilities of specified bit patterns. The path checks use small illustrative stages. The tests do not prove the general lower-bound probability estimates or the adaptive conditioning argument. |
 | [Long delay](long_delay.txt) | 88 floating-point relaxations, $2\le n\le12$. They assume the [persistence](paper.md#equation-19) and [refresh](paper.md#equation-20) cost estimates. They test the resulting inequality only. A maximizing subset size can vary under solver ties, so the log records objectives. |
+
+The edition check rebuilds and compares the PDF, Markdown, HTML and SVG. See the [build instructions](README.md#rebuild-the-editions). Licence selection and the author list for citation metadata remain with the owner.
 
 ## Literature and priority
 

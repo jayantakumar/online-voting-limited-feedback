@@ -40,7 +40,14 @@ def make_figure():
     box = re.search(r"viewBox=['\"]([^'\"]+)", svg)[1].split()
     rect = '<rect x="{}" y="{}" width="{}" height="{}" fill="white"/>'.format(*box)
     svg = svg.replace(">", ">\n" + rect, 1)
-    Path("attack.svg").write_text(svg)
+    # dvisvgm can serialize independent glyph paths in different orders.
+    # Normalize the definitions only. Painted elements keep their original order.
+    before, defs = svg.split("<defs>", 1)
+    paths, after = defs.split("</defs>", 1)
+    lines = paths.strip().splitlines()
+    if all(line.startswith("<path id=") and line.endswith("/>") for line in lines):
+        svg = before + "<defs>\n" + "\n".join(sorted(lines)) + "\n</defs>" + after
+    Path("build/attack.svg").write_text(svg)
     return base64.b64encode(svg.encode()).decode()
 
 
@@ -378,7 +385,7 @@ if __name__ == "__main__":
     markdown = Reader(False).build()
     reader = Reader(True)
     webpage = reader.build()
-    Path("paper.md").write_text(markdown)
-    Path("paper.html").write_text(webpage)
+    Path("build/paper.md").write_text(markdown)
+    Path("build/paper.html").write_text(webpage)
     print(f"{reader.claim} statements, {len(reader.anchors)} anchors, "
           f"{len(cites)} references, {len(equations)} math expressions.")

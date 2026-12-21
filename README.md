@@ -1,6 +1,6 @@
 # Online Voting with Limited Adversarial Feedback
 
-**Anonymous working paper · Third revision · 21 December 2026 · Awaiting independent review**
+**Anonymous working paper · Fourth revision · 21 December 2026 · Awaiting independent review**
 
 **[Read the full paper on GitHub](paper.md)** · [PDF](paper.pdf) · [Offline HTML](paper.html) · [LaTeX](paper.tex) · [Review notes](REVIEW.md)
 
@@ -15,13 +15,16 @@ For a fixed electorate of $n\ge2$ voters and $m$ candidates, [Theorem 9](paper.m
 - The ratio of optimal welfare distortion to $\sqrt m$ tends to infinity exactly when $k$ tends to infinity. Even $k=\lceil\log_2\log_2 m\rceil$ raises the order to $\sqrt{m\log m}$.
 - Distortion is eventually at least $m^{1/2+\epsilon}$ for some fixed $\epsilon>0$ exactly when $k=\Omega(\log m)$.
 
+Write $k_0=(\log_2 m)/3$. The fourth revision proposes matching bounds over the full range of budgets.
+
 | Hidden observations | Optimal order for fixed $n$ |
 | --- | --- |
-| $1\le k\le (\log_2 m)/3$ | $\Theta_n(2^{k/2}\sqrt m)$ |
-| $(\log_2 m)/3<k<m^{1/4}$ | The exact order across this interval remains open. See [Section 4.2](paper.md#sec-growing) for both bounds. |
-| $m^{1/4}\le k<m$ | $\Theta_n(m^{2/3}k^{1/3})$ |
+| $1\le k\le k_0$ | $\Theta_n(2^{k/2}\sqrt m)$ |
+| $k_0<k<m$ | $\Theta_n(m^{2/3}(1+k-k_0)^{1/3})$ |
 
-The constants in the two matching ranges are uniform in $m$ and $k$. A fixed observation budget can still have a large effect. With two voters, one publicly scheduled look permits distortion at most four. One hidden look already forces order $\sqrt m$.
+The constants are uniform in $m$ and $k$. For example, a bounded number of looks above $k_0$ still gives order $m^{2/3}$. At $k=\lceil 2k_0\rceil$ the order becomes $m^{2/3}(\log m)^{1/3}$.
+
+The lower bound uses a schedule that the proposer can fix secretly before play. It can adapt future offers to the observed incumbents. The upper bound allows the proposer to choose later dates adaptively. Thus for fixed $n$ hiding the dates already suffices for this order. With two voters, one public look permits distortion at most four, while one hidden look forces order $\sqrt m$.
 
 ## More results under review
 
@@ -55,8 +58,9 @@ These finite checks support proof review. The [review notes](REVIEW.md) explain 
 Use a TeX distribution with pdfLaTeX, LaTeX, TikZ, standalone, Latin Modern, microtype and dvisvgm. The reading editions also require Python 3.10+, Node.js and npm. Make installs KaTeX 0.16.22 locally under `build/reader` on the first build.
 
 ~~~sh
-make pdf       # Compile to build/paper.pdf for inspection
-make paper     # Refresh the tracked PDF, Markdown, SVG and standalone HTML
+make pdf             # Compile to build/paper.pdf for inspection
+make paper           # Refresh the tracked PDF, Markdown, SVG and standalone HTML
+make check-editions  # Rebuild in build/ and compare all four files without replacing them
 ~~~
 
-After any manuscript change, run `make paper` and commit the regenerated editions with the source. [The renderer](tools/render.py) supports this paper's LaTeX conventions and uses the PDF build's labels and bibliography numbers. Extend it when adding new environments. Check the GitHub preview and the offline file before circulation.
+After a manuscript change, run `make paper` followed by `make check-editions` and commit the regenerated editions with the source. The check compares bytes, including the PDF. The Makefile fixes the build time and time zone, and the renderer sorts the SVG glyph definitions. A different TeX, font or dvisvgm version can still change the bytes. This revision was built with TeX Live 2022 and KaTeX 0.16.22. [The renderer](tools/render.py) supports this paper's LaTeX conventions and uses the PDF build's labels and bibliography numbers. Extend it when adding new environments. Check the GitHub preview and the offline file before circulation.
