@@ -82,7 +82,7 @@ Delay $d$, $R=\ceil{m/(d+1)}$ & $\Omega(R)$ & $\min\{m,nR\}$\\
 Full feedback, $n$ even & $(\kappa-o(1))m$ & $(\rho+o(1))m$\\
 \bottomrule
 \end{tabular}
-\caption{Optimal randomized welfare distortion for $n\ge2$. In the second budget range $\lambda=1+k-(\log_2 m)/3$ as in Theorem~\ref{thm:many}. With no feedback the worst-case lower bound over electorates is $\Omega(\sqrt m)$~\cite{BCHLPS15} and the fixed-stream upper bound uses~\cite{GSS26}. See Remark~\ref{rem:obl} for small electorates. Here $\kappa\simeq0.31784$ and $\rho\simeq0.83629$. For $n=2,3$ the first bound in Theorem~\ref{thm:main}(a) improves the full-feedback upper coefficient to $3/4,5/6$ respectively. For odd $n$, multiply the last lower bound by $(n-1)/(n+1)$.}
+\caption{Optimal randomized welfare distortion for $n\ge2$. Above $k_0=(\log_2 m)/3$ we set $\lambda=1+k-k_0$, so $m^{2/3}\lambda^{1/3}=\Phi_k(m)$ in \eqref{eq:growth}. With no feedback the worst-case lower bound over electorates is $\Omega(\sqrt m)$~\cite{BCHLPS15} and the fixed-stream upper bound uses~\cite{GSS26}. See Remark~\ref{rem:obl} for small electorates. Here $\kappa\simeq0.31784$ and $\rho\simeq0.83629$. For $n=2,3$ the first bound in Theorem~\ref{thm:main}(a) improves the full-feedback upper coefficient to $3/4,5/6$ respectively. For odd $n$, multiply the last lower bound by $(n-1)/(n+1)$.}
 \label{tab:summary}
 \end{table}
 
@@ -481,7 +481,7 @@ A binary tree separates exponentially many targets using one test per level. Lon
 We use a common process on rankings, called the reference. Many adversaries will simulate it with different choices of where to place high utilities. Each such choice defines a target. Two facts drive the argument. First, very few paths can retain their incumbent through a long final run of opposite offers. Second, a path can succeed for at most one target. We make the latter property hold even when the tests for each target must be scheduled in advance.
 
 \begin{proof}[Lower bound in Theorem~\ref{thm:many}]
-We may assume $m\ge512$ and $k\ge5$. Bounded $m$ is covered by the trivial lower bound one, and for $k<5$ use the one-look lower bound of Theorem~\ref{thm:one}, which tests predetermined dates. Write $\lambda=1+\pos{k-k_0}$. Set
+For $k<5$ the one-look lower bound of Theorem~\ref{thm:one} suffices, since its test dates are predetermined. Assume $m\ge512$ and $k\ge5$. Write $\lambda=1+\pos{k-k_0}$. Set
 \begin{equation}\label{eq:stage}
  H=\max\{1,\floor{\lambda/512}\},\qquad
  r=\floor{(m/H)^{1/3}},\qquad w=\min\{H,r\}.
@@ -505,12 +505,12 @@ Start all run lengths at $r$. Recursively split the interval of $N$ groups into 
 
 Look at the end of the first run. If the incumbent is still on $A$, skip the rest of the plan for this stage, including the first $A$ offer. Fill the skipped slots with $B$ offers. This padding contains no targets. Otherwise proceed with the full stage. With all preceding stage plans fixed, compute
 \[
- q_i=\Pr(\text{run }i\text{ occurs and ends with the incumbent on } A)
+ p_i=\Pr(\text{run }i\text{ occurs and ends with the incumbent on } A)
 \]
 in this tentative process. Run $1$ always occurs. A later run occurs only when it has not been replaced by padding. These probabilities average over the rule's seed and all earlier observations. Finalize the stage as follows.
 \begin{itemize}
-\item If some $q_i\ge1/4$, fix one such $i$. Truncate the plan at the end of run $i$ before its $A$ offer. The last $r$ offers of this run, when it occurs, are the targets, all on $B$. When $i=1$ the stage always ends after the first run.
-\item If every $q_i<1/4$, keep the full plan. Its $M$ possible $A$ offers are the targets.
+\item If some $p_i\ge1/4$, fix one such $i$. Truncate the plan at the end of run $i$ before its $A$ offer. The last $r$ offers of this run, when it occurs, are the targets, all on $B$. When $i=1$ the stage always ends after the first run.
+\item If every $p_i<1/4$, keep the full plan. Its $M$ possible $A$ offers are the targets.
 \end{itemize}
 In either case the finalized length is fixed. On a skip, pad only up to this length. Observe the incumbent at the scheduled stage end even if padding occurred, sharing the first look if the dates coincide. Truncation does not change the law through the chosen run, since the rule receives neither the plan nor the look dates. Compute each successive plan before play from the rule and the preceding finalized plans, including their padding. There is now one reference process for all targets.
 
@@ -524,12 +524,12 @@ dates by \eqref{eq:stage}--\eqref{eq:phases} and the assumed bound on $D$. Every
 \]
 The extra terms count split tests, tests within a group, looks immediately before and after the target, and one final tail test. The separate probability estimates below need at most $2H+1$ looks each. Every adversary fixes its own dates in advance, ignoring any remaining signals after it begins to complete utilities. A padded stage still has its stage-end look.
 
-\emph{Two estimates on this reference.} First consider a stage using $A$ targets. For each offset of each run use a separate adversary. During a run let $s,s'$ be the unconditional probabilities that the run occurs and the incumbent is on $A$ just before and just after a particular $B$ offer. Follow the reference with tiny utilities $e(m+t)$ on each offer's side and $e(m-t)$ on the other side at date $t$. If the run is skipped, complete nearly uniformly. Otherwise look just before that offer. When the incumbent is on $A$, give the $B$ offer value tending to one for its bloc and use the opposite-side suffix of Section~\ref{sec:attack}. In the other case complete nearly uniformly starting with this offer. The active branch has probability $s$, and acceptance there has unconditional probability $s-s'$. The bloc sizes may exchange roles across paths, so
+\emph{Two estimates on this reference.} First consider a stage using $A$ targets. For each offset of each run use a separate adversary. During a run let $\pi,\pi'$ be the unconditional probabilities that the run occurs and the incumbent is on $A$ just before and just after a particular $B$ offer. Follow the reference with tiny utilities $e(m+t)$ on each offer's side and $e(m-t)$ on the other side at date $t$. If the run is skipped, complete nearly uniformly. Otherwise look just before that offer. When the incumbent is on $A$, give the $B$ offer value tending to one for its bloc and use the opposite-side suffix of Section~\ref{sec:attack}. In the other case complete nearly uniformly starting with this offer. The active branch has probability $\pi$, and acceptance there has unconditional probability $\pi-\pi'$. The bloc sizes may exchange roles across paths, so
 \[
-      as\le D\bigl(b(s-s')+2n/m\bigr),\qquad
-      s'\le(1-1/(2D))s+4/m .
+      a\pi\le D\bigl(b(\pi-\pi')+2n/m\bigr),\qquad
+      \pi'\le(1-1/(2D))\pi+4/m .
 \]
-The second inequality uses $a/b\ge1/2$ and $n/b\le2$. Iteration from an initial probability at most one gives $q_i\le\exp(-\ell_i/(2D))+8D/m$ for a run of length $\ell_i$.
+The second inequality uses $a/b\ge1/2$ and $n/b\le2$. Iteration from an initial probability at most one gives $p_i\le\exp(-\Delta_i/(2D))+8D/m$ for a run of length $\Delta_i$.
 
 Second, let $F$ be the event of retaining the final stage's incumbent throughout the tail. The probabilities of first departure at the different tail offsets sum to at most one. Fix an offset with probability at most $1/T_{\rm tail}$. Look just before it and use the same valuable-offer attack if the incumbent is unchanged, completing nearly uniformly otherwise. The event that activates the valuable offer contains $F$. Acceptance on that branch is a first departure at this offset. Thus
 \begin{equation}\label{eq:tail}
@@ -542,7 +542,7 @@ using $T_{\rm tail}\ge m/9$. Padding fixes the tail's starting date, so the cale
 \item At the splits on the path to its group require $B$ if the target group is in the right half and $A$ if it is in the left half. Perform these tests in chronological order. The $B$ tests are before the target offer and the $A$ tests after it.
 \item Immediately before each later $A$ offer within the target group, require side $A$.
 \end{itemize}
-The probability of reaching the target and passing all tests before it is at least $1/4$. For a $B$ target, on the event counted by $q_i$ the incumbent has stayed on $A$ throughout run $i$, since all arrivals in the run are on $B$. This gives the required pre-offer probability. For an $A$ target after run $i$, the probability of reaching it with a $B$ incumbent is at least $1-q_1-q_i>1/2$. The loss from earlier split tests is at most
+The probability of reaching the target and passing all tests before it is at least $1/4$. For a $B$ target, on the event counted by $p_i$ the incumbent has stayed on $A$ throughout run $i$, since all arrivals in the run are on $B$. This gives the required pre-offer probability. For an $A$ target after run $i$, the probability of reaching it with a $B$ incumbent is at least $1-p_1-p_i>1/2$. The loss from earlier split tests is at most
 \[
           \sum_{j=1}^d\exp(-(j+3))+8dD/m<1/4 ,
 \]
@@ -554,7 +554,7 @@ There are at most $r$ large entries per voter. For a $B$ target the chosen run e
 
 \emph{Packing the successes.} Define success for a target on the reference process by passage of all its tests. Within a truncated run, a successful $B$ target is the first departure from $A$. Two $A$ targets in distinct groups require opposite sides at their common separating split. Within a group an earlier success requires $A$ just before each later target, which makes that target ineligible. Across stages, an earlier success forces every later stage to retain its starting side at the first look and at the scheduled end. Only opposite offers occur during the first run and the resulting padding. No switch is possible on such a path, so no later target can be taken. All successes are disjoint and each implies $F$, since holding the same side at the end of the opposite tail requires retaining its initial incumbent.
 
-Each stage supplies either $r$ or $M$ targets, so there are at least $HM$ in total. By \eqref{eq:tail} one has success probability at most $32D/(mHM)$. For that attack, reaching the high offer contributes at least $au/4$ to expected optimum. The rule receives identical rankings and no look notifications up to the first failure. Coupling with the same private seed shows that any large output requires success. All other outputs have limiting welfare at most $2n/m$. Letting $e\downarrow0$ gives
+Each stage supplies either $r$ or $M$ targets, so there are at least $HM$ in total. By \eqref{eq:tail} some target has success probability at most $32D/(mHM)$. For that attack, reaching the high offer contributes at least $au/4$ to expected optimum. The rule receives identical rankings and no look notifications up to the first failure. Coupling with the same private seed shows that any large output requires success. All other outputs have limiting welfare at most $2n/m$. Letting $e\downarrow0$ gives
 \[
  \frac{au}{4}\le D\left(\frac{32Dbu}{mHM}+\frac{2n}{m}\right),
  \qquad
@@ -591,14 +591,14 @@ In the threshold case choosing the position of $i$ as threshold suffices, with p
 Including the shift and the two procedures, conditional on randomized mode and voter $v$ the probability of ending with utility at least $V_v$ for $v$ is at least
 \[
  \frac{q}{8}(1-q)^{a_0}\max\{1/R,2^{a_0-k}\}
-           \ \ge\ \frac{q}{8\exp(1)R}=:\alpha .
+           \ \ge\ \frac{q}{8\exp(1)R}=:\beta .
 \]
 Indeed $(1-q)^s\ge\exp(-1)$ since $q=1/(s+2)$. For $a_0\le s$ use $1/R$. For $a_0>s$ use $2^{s-k}\ge1/R$ and $2(1-q)\ge1$. Thus an earlier interval outside the block costs a factor $1-q$ but saves a fair-bit requirement.
 
 \emph{Accounting for the different streams.} Let $Z$ be the sum of baseline maxima $V_v$ over voters with $V_v\ge1/R$. On the baseline the optimum is at most $Z+n/R$, while on any randomized path it is at most $n$. Thus
 \[
  \E[\OPT]\le Z+2n/R,\qquad
- \E[\ALG]\ge\max\{1/m,\alpha Z/(nR)\}.
+ \E[\ALG]\ge\max\{1/m,\beta Z/(nR)\}.
 \]
 It follows that distortion is at most
 \[
@@ -615,7 +615,7 @@ Fix $n\ge2$ and let $1\le k=k(m)<m$. Theorem~\ref{thm:many} gives
 \]
 The lower bound forces divergence whenever $k$ tends to infinity. If $k$ fails to tend to infinity, it has a bounded subsequence, on which Theorem~\ref{thm:one} bounds the ratio. Similarly, the ratio stays bounded exactly when $k=O(1)$. For instance $k=\ceil{\log_2\log_2 m}$ gives $\Theta_n(\sqrt{m\log m})$.
 
-A stronger requirement is distortion at least $m^{1/2+\epsilon}$ for some fixed $\epsilon>0$ and all sufficiently large $m$. This holds exactly when $k=\Omega(\log m)$. Necessity follows from the $O(n2^{k/2}\sqrt m)$ upper bound. For sufficiency use the lower bound with $2^k\ge m^c$ for some $c>0$, choosing $\epsilon<\min\{c/2,1/6\}$.
+A stronger requirement is distortion at least $m^{1/2+\epsilon}$ for some fixed $\epsilon>0$ and all sufficiently large $m$. This holds exactly when $k=\Omega(\log m)$. Necessity follows from the $O(n2^{k/2}\sqrt m)$ upper bound. For sufficiency use the lower bound with $2^k\ge m^\zeta$ for some $\zeta>0$, choosing $\epsilon<\min\{\zeta/2,1/6\}$.
 
 \subsection{Delayed feedback and public disclosure times}
 
@@ -777,7 +777,7 @@ For $n,T\ge2$ and $d\ge\floor{T/2}-1$, a randomized rule achieves metric distort
 \end{theorem}
 
 \paragraph{Comparison for small electorates.}
-For $n=2$ the redraw bound is $5/2$. For $n\ge3$, the proof of~\cite[Theorem 3.10]{FOS26} gives $(5n-2)/(n+2)$ for persistent random dictatorship even with full feedback. Choosing the rule by electorate size therefore guarantees $\min\{4-3/n,(5n-2)/(n+2)\}$ here and, by Corollary~\ref{cor:public}, for one public observation. The persistence bound is smaller for $3\le n\le5$, the two bounds coincide at $n=6$, and the redraw bound is smaller for $n\ge7$.
+For $n=2$ the redraw bound is $5/2$. For $n\ge3$, the proof of~\cite[Theorem 3.10]{FOS26} gives $(5n-2)/(n+2)$ for persistent random dictatorship even with full feedback. For $n\ge3$, choosing the rule by electorate size therefore guarantees $\min\{4-3/n,(5n-2)/(n+2)\}$ here and, by Corollary~\ref{cor:public}, for one public observation. The persistence bound is smaller for $3\le n\le5$, the two bounds coincide at $n=6$, and the redraw bound is smaller for $n\ge7$.
 
 \paragraph{Why redraw the dictator?}
 With a long delay the proposer may learn about the initial dictator but cannot react to decisions made after the split. A fresh dictator can therefore evaluate new candidates on a stream fixed independently of that draw. The risk is that the best candidate has already disappeared. We separate initial dictators into two sets. For $O$ an optimum arrives after the split and is available to the new dictator. For $S$ a prefix optimum remains best and the new dictator may have to rely on the inherited incumbent. Keeping the initial dictator half the time limits that loss. The proof balances the two costs using the voter distances shared by all continuations.

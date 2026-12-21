@@ -9,7 +9,7 @@ Exhaustive H=2, w=2, d=0, r=2: 40,000 histories, 91,200 eligible, 4,017 successe
 Exhaustive H=3, w=1, d=0, r=1: 864 histories, 1,728 eligible, 104 successes, 864 skipped
 Sampled H=2, w=2, d=2, r=8: 2,000 histories, 12,063 eligible, 148 successes, 12,328 skipped
 Sampled H=3, w=3, d=2, r=13: 2,000 histories, 24,348 eligible, 139 successes, 31,551 skipped
-Budget and horizon inequalities: 270 parameter choices
+Budget and horizon inequalities: 1,561 choices, 1,171 with m not a power of eight
 Utility completion: 120 exact profiles
 Exact block probabilities for budgets 1 through 6
 R=1: 84 patterns

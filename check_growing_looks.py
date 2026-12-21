@@ -136,17 +136,28 @@ def endpoint_words(depth):
 
 
 def parameters():
-    """Check length, size and probe estimates including thresholds and rounding."""
+    """Test exact rounding at, beside and between powers of eight."""
     from math import isqrt
-    count = 0
-    for power in range(3, 34):
-        m = 2**(3*power)  # k_0 = power exactly
-        for k in sorted({5, power, power+1, power+2, power+511, power+1023,
-                         isqrt(isqrt(m)), m//4, m-1}):
+    count = nonpowers = 0
+    horizons = {m for p in range(3, 34)
+                for m in (8**p-1, 8**p, 8**p+1, 3*8**p+7) if m >= 512}
+    for m in sorted(horizons):
+        # The real k_0 = log_8(m) need not be rational. Integer comparisons
+        # suffice for both the regime boundary and floor(lambda/512).
+        floor_k0 = (m.bit_length()-1)//3
+        ceil_k0 = ((m-1).bit_length()+2)//3
+        assert 8**floor_k0 <= m < 8**(floor_k0+1)
+        assert 8**(ceil_k0-1) < m <= 8**ceil_k0
+        budgets = {5, floor_k0, floor_k0+1, floor_k0+2, isqrt(isqrt(m)), m//4, m-1}
+        for multiple in (1, 2, 3):
+            # Include both sides of a possible stage-count change.
+            budgets.update((ceil_k0+512*multiple-2, ceil_k0+512*multiple-1))
+        for k in sorted(budgets):
             if not 5 <= k < m:
                 continue
-            h = max(1, (1+max(0, k-power))//512)
-            lo, hi = 1, 2**power+1
+            # floor(1 + [k-k_0]_+) = 1 + max(0, k-ceil(k_0)).
+            h = max(1, (1+max(0, k-ceil_k0))//512)
+            lo, hi = 1, 2**ceil_k0+1
             while lo+1 < hi:
                 mid = (lo+hi)//2
                 if h*mid**3 <= m:
@@ -154,17 +165,25 @@ def parameters():
                 else:
                     hi = mid
             r = lo
+            assert h*r**3 <= m < h*(r+1)**3
             w = min(h, r)
             d = min(k-3*h-2, (r//w).bit_length()-1)
             size = w*2**d
             assert r >= 8 and size <= r and 2*h+d+w+2 <= k
-            assert size == 2**(k-5) if k <= power else size*32 > r
-            # Round D upward for a conservative bound on each extended run.
-            D = isqrt(m*h*size)//1000+1
-            extra = sum(2**i * 2*D*(d-i+3) for i in range(d))
+            assert size == 2**(k-5) if k <= floor_k0 else size*32 > r
+            # At D = sqrt(m*h*size)/1000, compute ceil(2D(d-i+3))
+            # before multiplying by the number of splits at depth i.
+            extra = 0
+            for i in range(d):
+                square = (2*(d-i+3))**2 * m*h*size
+                length = 1 + isqrt(square-1)//1000
+                assert (1000*(length-1))**2 < square <= (1000*length)**2
+                extra += 2**i * length
             assert 1+h*(size*(r+1)+extra)+m//8 <= m//2
             count += 1
-    print(f"Budget and horizon inequalities: {count:,} parameter choices")
+            nonpowers += floor_k0 != ceil_k0
+    print(f"Budget and horizon inequalities: {count:,} choices, "
+          f"{nonpowers:,} with m not a power of eight")
 
 
 def completion():
@@ -226,6 +245,9 @@ def masks(r, k):
     # one probe over the possible next positions. Stopping early is allowed.
     s = max(0, k-(r.bit_length()-1))
     q = F(1, s+2)
+    # Use the exact intermediate bound. Since (1-q)^s >= exp(-1),
+    # this implies the paper's q/(8eR) without a floating-point comparison.
+    guarantee = q*(1-q)**s/(8*r)
     cases = 0
     for i in range(min(12, 4*r)):
         for h in range(min(i, k)+1):
@@ -241,8 +263,7 @@ def masks(r, k):
                         if pos < r:
                             a = sum((j+shift)//(2*r) < block for j in zeros)
                             assert prob >= q/4*(1-q)**a*max(F(1, r), F(2**a, 2**k))
-                    # Rational relaxation of q/(8eR).
-                    assert total >= q/(24*r)
+                    assert total >= guarantee
                     if remaining:
                         for nxt in range(ones[-1]+1, i+r):
                             follow(ones+(nxt,), remaining-1)
