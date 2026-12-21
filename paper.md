@@ -704,15 +704,15 @@ In the threshold case choosing the position of $`i`$ as threshold suffices, with
 Including the shift and the two procedures, conditional on randomized mode and voter $`v`$ the probability of ending with utility at least $`V_v`$ for $`v`$ is at least
 
 ```math
-\frac{q}{8}(1-q)^{a_0}\max\{1/R,2^{a_0-k}\} \ \ge\ \frac{q}{8\exp(1)R}=:\beta .
+\frac{q}{8}(1-q)^{a_0}\max\{1/R,2^{a_0-k}\} \ \ge\ \frac{q}{8\exp(1)R}.
 ```
 
 Indeed $`(1-q)^s\ge\exp(-1)`$ since $`q=1/(s+2)`$. For $`a_0\le s`$ use $`1/R`$. For $`a_0\gt s`$ use $`2^{s-k}\ge1/R`$ and $`2(1-q)\ge1`$. Thus an earlier interval outside the block costs a factor $`1-q`$ but saves a fair-bit requirement.
 
-*Accounting for the different streams.* Let $`Z`$ be the sum of baseline maxima $`V_v`$ over voters with $`V_v\ge1/R`$. On the baseline the optimum is at most $`Z+n/R`$, while on any randomized path it is at most $`n`$. Thus
+*Accounting for the different streams.* Let $`Z`$ be the sum of baseline maxima $`V_v`$ over voters with $`V_v\ge1/R`$. On the baseline the optimum is at most $`Z+n/R`$, while on any randomized path it is at most $`n`$. The rule enters randomized mode and selects a given voter with probability $`1/(nR)`$. Applying the capture bound to each voter counted in $`Z`$ gives
 
 ```math
-\mathbb{E}[\mathrm{OPT}]\le Z+2n/R,\qquad \mathbb{E}[\mathrm{ALG}]\ge\max\{1/m,\beta Z/(nR)\}.
+\mathbb{E}[\mathrm{OPT}]\le Z+2n/R,\qquad \mathbb{E}[\mathrm{ALG}]\ge\max\left\{\frac1m,\frac{qZ}{8\exp(1)nR^2}\right\}.
 ```
 
 It follows that distortion is at most
@@ -973,7 +973,7 @@ For $`n,T\ge2`$ and $`d\ge\lfloor T/2\rfloor -1`$, a randomized rule achieves me
 
 #### Comparison for small electorates.
 
-For $`n=2`$ the redraw bound is $`5/2`$. For $`n\ge3`$, the proof of &#91;[6](#bib-fos26), Theorem 3.10&#93; gives $`(5n-2)/(n+2)`$ for persistent random dictatorship even with full feedback. For $`n\ge3`$, choosing the rule by electorate size therefore guarantees $`\min\{4-3/n,(5n-2)/(n+2)\}`$ here and, by Corollary [19](#cor-public), for one public observation. The persistence bound is smaller for $`3\le n\le5`$, the two bounds coincide at $`n=6`$, and the redraw bound is smaller for $`n\ge7`$.
+With two voters the redraw bound is $`5/2`$. The proof of &#91;[6](#bib-fos26), Theorem 3.10&#93; gives $`(5n-2)/(n+2)`$ for persistent random dictatorship when $`n\ge3`$, even with full feedback. For $`n\ge3`$, choosing the better of the two rules therefore guarantees $`\min\{4-3/n,(5n-2)/(n+2)\}`$ here and, by Corollary [19](#cor-public), for one public observation. The persistence bound is smaller for $`3\le n\le5`$, the two bounds coincide at $`n=6`$, and the redraw bound is smaller for $`n\ge7`$.
 
 #### Why redraw the dictator?
 
