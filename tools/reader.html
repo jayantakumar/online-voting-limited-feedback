@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<style>
+:root{--ink:#182f42;--text:#253541;--muted:#51616a;--teal:#08675e;--line:#cdd9d8;--wash:#edf6f2;--paper:#fdfcf8;--ui:system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--paper);font:1.17rem/1.68 Georgia,"Times New Roman",serif}
+a{color:var(--teal);text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#progress{position:fixed;top:0;left:0;height:3px;z-index:3;background:var(--teal);width:0}
+.wrap{max-width:1170px;margin:auto;padding:0 36px;display:grid;grid-template-columns:253px minmax(0,1fr);gap:65px}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;align-self:start;padding:55px 0 35px;font:14px/1.35 var(--ui);scrollbar-width:thin}
+summary,.kicker{font:650 .75rem/1.5 var(--ui);text-transform:uppercase;letter-spacing:.13em;color:var(--teal)}
+summary{cursor:pointer}
+nav ul{padding:0;margin:16px 0 20px;border-left:1px solid var(--line);list-style:none}
+nav li a{display:block;padding:6px 10px 6px 15px;border-left:2px solid transparent;margin-left:-1px;color:var(--ink);text-decoration:none;font-weight:600}
+nav .l3 a{font-size:13px;font-weight:400;color:var(--muted);padding:4px 8px 4px 27px}
+nav li a[aria-current],nav li a:hover{color:var(--teal);border-color:currentColor;background:var(--wash)}
+nav .back{margin-left:15px;font-size:13px}
+main{min-width:0;padding:54px 0 72px}
+header{border-bottom:1px solid var(--line);padding-bottom:1.55rem}
+.kicker{display:flex;align-items:center;gap:14px}
+.kicker:before{content:"";width:34px;height:2px;background:currentColor}
+h1,h2,h3,h4{line-height:1.2;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(2.15rem,4.4vw,3.45rem);font-weight:500;letter-spacing:-.037em;margin:1.15rem 0}
+.byline{font:500 .93rem/1.55 var(--ui);color:var(--muted)}
+h2{margin:3.4rem 0 1rem;font-size:2rem;letter-spacing:-.02em;padding-top:1.7rem;border-top:1px solid var(--line)}
+#abstract+h2{border:0;padding:0;margin-top:2rem}
+h3{font-size:1.53rem;margin:2.5rem 0 1rem}
+h4{font-size:1.17rem;margin:1.7rem 0 .5rem}
+p{margin:.68em 0 1em;overflow-wrap:anywhere}
+#abstract+h2+p{font-size:1.05em}
+.target{display:block;position:relative;top:0;scroll-margin-top:2rem}
+.target:target+*{outline:2px solid var(--line);outline-offset:5px}
+ul,ol{padding-left:1.55em}
+li{margin-bottom:.55em}
+nav li{margin:0}
+.claim{margin:1.55em 0;background:var(--wash);border-left:3px solid var(--teal);padding:1.2em 1.35em 1em}
+.claim h4,.proof h4{margin-top:0;color:var(--teal)}
+.claim>:last-child{margin-bottom:0}
+.proof{margin-top:1.5em}
+.proof h4{color:var(--ink);font-style:italic}
+.qed{text-align:right;line-height:1;margin:-.48em 0 1.55em;color:var(--teal)}
+figure{margin:1.6em 0}
+img{display:block;width:min(100%,570px);margin:0 auto 1em;background:white}
+.scroll{overflow-x:auto;padding:4px 0 8px;min-width:0;overscroll-behavior-x:contain}
+.scroll.wide{border-bottom:1px solid var(--line)}
+.scroll.wide::after{content:"↔  Scroll horizontally";display:block;position:sticky;left:0;text-align:center;color:var(--teal);font:500 .74rem/1.5 var(--ui);padding-top:.45rem}
+.scroll.fit{font-size:.88em}
+table{border-collapse:collapse;width:100%;font-size:.91em}
+th,td{padding:.48em .7em;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--wash);color:var(--ink);font:600 .86rem var(--ui)}
+figcaption{font-size:.91em;color:var(--muted);margin-top:.4em}
+code{font-size:.85em}
+.bib{padding-left:2em;text-indent:-2em;font-size:.93em}
+.bib b{display:inline-block;width:1.75em;text-indent:0}
+.display{display:flex;align-items:center;gap:10px;margin:1.15em 0}
+.display .scroll{flex:1;text-align:center}
+.display .katex{min-width:max-content;display:block}
+.katex{font-size:1em}
+:not(.display *)>.katex:has(math:not([display])){display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden;line-height:1.4}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}
+.num{font-size:.9em;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:1.5em 0;font:14px var(--ui);margin-top:2.5rem}
+@media(max-width:960px){
+ .wrap{display:block;max-width:825px;padding:0 5vw}
+ nav{position:static;max-height:none;padding:20px 0;border-bottom:1px solid var(--line)}
+ nav .back{display:none}
+ main{padding-top:30px}
+}
+@media(max-width:560px){
+ body{font-size:1.07rem}
+ .claim{padding:.9em}
+ h2{font-size:1.7rem}
+ h3{font-size:1.36rem}
+ h4{font-size:1.1rem}
+ .display{font-size:.96em}
+}
+@media print{
+ nav,#progress,footer{display:none}
+ .wrap{display:block;padding:0}
+ main{padding:0}
+ body{font:11pt/1.45 Georgia,serif;background:white}
+ h1{font-size:27pt}
+ h2,h3,h4{break-after:avoid}
+ .display,figure{break-inside:avoid}
+ .scroll{overflow:visible}.scroll.wide::after{display:none}
+}
+</style>
+</head>
+<body id="top">
+<div id="progress" aria-hidden="true"></div>
+<div class="wrap">
+<nav aria-label="Paper contents">
+<details open>
+<summary>Contents</summary>
+<ul>
+@@CONTENTS@@
+</ul>
+</details>
+<a class="back" href="#top">↑ Back to title</a>
+</nav>
+<main>
+<header>
+<div class="kicker">Computational social choice</div>
+<h1>@@TITLE@@</h1>
+<div class="byline">@@BYLINE@@</div>
+</header>
+@@PAPER@@
+<footer><a href="#top">↑ Back to title and contents</a></footer>
+</main>
+</div>
+<script>
+const frames=[...document.querySelectorAll(".scroll")];
+function sizeFrames(){
+  for(const box of frames) box.classList.remove("wide","fit");
+  const snug=frames.filter(b=>b.closest(".display") && b.scrollWidth>b.clientWidth+2 && b.scrollWidth<b.clientWidth*1.13);
+  for(const box of snug) box.classList.add("fit");
+  const needsScroll=frames.filter(b=>b.scrollWidth>b.clientWidth+2);
+  for(const box of frames){
+    const wide=needsScroll.includes(box);
+    box.classList.toggle("wide",wide);
+    if(wide) box.setAttribute("tabindex","0"); else box.removeAttribute("tabindex");
+  }
+}
+document.fonts.ready.then(sizeFrames);
+addEventListener("resize",sizeFrames);
+const contents=document.querySelector("details");
+const compact=matchMedia("(max-width:960px)");
+if(compact.matches) contents.open=false;
+compact.addEventListener("change",()=>{contents.open=!compact.matches});
+const links=Array.from(document.querySelectorAll("nav li a"));
+const sections=links.map(a=>document.getElementById(a.hash.slice(1)));
+const progress=document.getElementById("progress");
+let current;
+function update(){
+  progress.style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+"%";
+  let index=0;
+  sections.forEach((node,i)=>{if(node.getBoundingClientRect().top<=innerHeight*.2) index=i});
+  if(current!==links[index]){
+    current?.removeAttribute("aria-current");
+    current=links[index];
+    current.setAttribute("aria-current","location");
+    const nav=document.querySelector("nav");
+    if(!compact.matches && !nav.matches(":hover") &&
+        (current.getBoundingClientRect().top<0 || current.getBoundingClientRect().bottom>innerHeight))
+      nav.scrollTop=current.offsetTop-innerHeight*.4;
+  }
+}
+addEventListener("scroll",update,{passive:true});
+addEventListener("resize",update);
+update();
+</script>
+</body>
+</html>

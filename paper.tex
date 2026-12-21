@@ -43,12 +43,12 @@
 \raggedbottom
 \title{\vspace{-1.5em}\color{ink}\bfseries Online Voting with Limited\\Adversarial Feedback}
 \author{Anonymous working paper}
-\date{\small 20 December 2026 \enspace$\cdot$\enspace Second revision}
+\date{\small 21 December 2026 \enspace$\cdot$\enspace Third revision}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-An online voting rule must keep the incumbent or replace it with the newcomer. How much does a proposer gain by seeing past decisions? With strict rankings and unit-sum utilities committed on arrival, we show that one observation at a hidden time forces welfare distortion $\Omega(\sqrt m)$ for $m$ arrivals, even with two voters. For $n\ge2$ voters and any budget of $k\ge1$ hidden observations we give an upper bound $\min\{m,O(n2^{k/2}\sqrt m)\}$. Hence the optimal order is $\sqrt m$ for every fixed $n$ and fixed positive $k$, even when later observation times depend on earlier outcomes. Publicly scheduled observations permit distortion at most $n(k+1)$. Full feedback gives $\Theta(m)$ with an upper bound of $(0.83629+o(1))m$. A delay of $d$ rounds gives $\Theta_n(\ceil{m/(d+1)})$. With metric costs and pairwise ballots, $k$ hidden observations force at least $5-2/(2k+1)$. A single public observation or a delay of half the horizon permits $4-3/n$, whereas sublinear delays give limiting distortion $5$.
+An online voting rule must keep the incumbent or replace it with the newcomer. How much does a proposer gain by seeing past decisions? With strict rankings and unit-sum utilities committed on arrival, we show that one observation at a hidden time forces welfare distortion $\Omega(\sqrt m)$ for $m$ arrivals, even with two voters. For $n\ge2$ voters and any budget of $k\ge1$ hidden observations we give an upper bound $\min\{m,O(n2^{k/2}\sqrt m)\}$. For fixed $n$, the optimal distortion has order $2^{k/2}\sqrt m$ through $k\le(\log_2 m)/3$, and order $m^{2/3}k^{1/3}$ for $m^{1/4}\le k<m$. Thus the ratio to $\sqrt m$ diverges exactly when $k$ tends to infinity. A fixed increase in the exponent requires and is implied by $k=\Omega(\log m)$. Publicly scheduled observations permit distortion at most $n(k+1)$. Full feedback gives $\Theta(m)$ with an upper bound of $(0.83629+o(1))m$. A delay of $d$ rounds gives $\Theta_n(\ceil{m/(d+1)})$. With metric costs and pairwise ballots, a single public observation or a delay of half the horizon permits $4-3/n$. In the worst case over electorates and horizons, $k$ hidden observations force at least $5-2/(2k+1)$. Under sublinear delays the worst case over electorates tends to $5$ as the horizon grows.
 \end{abstract}
 
 \section{Introduction}
@@ -63,7 +63,7 @@ Without feedback, following a uniformly chosen voter's favourite guarantees welf
           \sqrt{m/2}-O(\log m)\ \le\ \UW_2(2,m)\
           \le\ \frac{\sqrt{225+64m}-13}{2}.
 \]
-The same order holds for every fixed positive observation budget. Table~\ref{tab:summary} records the dependence on the parameters.
+The same order holds for every fixed positive observation budget. Theorem~\ref{thm:many} determines when this changes. For example, $\ceil{\log_2\log_2 m}$ hidden looks raise the order to $\sqrt{m\log m}$, while $\floor{(\log_2 m)/3}$ raise it to $m^{2/3}$. Table~\ref{tab:summary} records the dependence on the parameters.
 
 \begin{table}[t]
 \centering\small
@@ -76,12 +76,13 @@ None & $\Omega(\min\{n,\sqrt m\})$ & $\min\{n,O(\sqrt{m\log m})\}$\\
 $k$ public times & $\Omega(\min\{n,\sqrt m\})$ & $\min\{m,n(k+1)\}$\\
 One hidden time & $\Omega(\sqrt m)$ & $\min\{m,O(n\sqrt m)\}$\\
 Two hidden times, $n=2$ & $\sqrt{m/2}-O(\log m)$ & $4\sqrt m+O(1)$\\
-$1\le k<m$ hidden times & $\Omega(\max\{\sqrt m,k\})$ & $\min\{m,O(n2^{k/2}\sqrt m),O(nm^{2/3}k^{1/3})\}$\\
+$1\le k\le(\log_2 m)/3$ hidden & $\Omega(2^{k/2}\sqrt m)$ & $\min\{m,O(n2^{k/2}\sqrt m)\}$\\
+$m^{1/4}\le k<m$ hidden & $\Omega(m^{2/3}k^{1/3})$ & $\min\{m,O(nm^{2/3}k^{1/3})\}$\\
 Delay $d$, $R=\ceil{m/(d+1)}$ & $\Omega(R)$ & $\min\{m,nR\}$\\
 Full feedback, $n$ even & $(\kappa-o(1))m$ & $(\rho+o(1))m$\\
 \bottomrule
 \end{tabular}
-\caption{Optimal randomized welfare distortion for $n\ge2$. With no feedback the worst-case lower bound over electorates is $\Omega(\sqrt m)$~\cite{BCHLPS15} and the fixed-stream upper bound uses~\cite{GSS26}. See Remark~\ref{rem:obl} for small electorates. Here $\kappa\simeq0.31784$ and $\rho\simeq0.83629$. For odd $n$, multiply the last lower bound by $(n-1)/(n+1)$.}
+\caption{Optimal randomized welfare distortion for $n\ge2$. See Theorem~\ref{thm:many} for intermediate budgets. With no feedback the worst-case lower bound over electorates is $\Omega(\sqrt m)$~\cite{BCHLPS15} and the fixed-stream upper bound uses~\cite{GSS26}. See Remark~\ref{rem:obl} for small electorates. Here $\kappa\simeq0.31784$ and $\rho\simeq0.83629$. For $n=2,3$ the first bound in Theorem~\ref{thm:main}(a) improves the full-feedback upper coefficient to $3/4,5/6$ respectively. For odd $n$, multiply the last lower bound by $(n-1)/(n+1)$.}
 \label{tab:summary}
 \end{table}
 
@@ -92,7 +93,7 @@ Our upper bound compares two ways to vote. Usually the rule takes every new cand
 
 With full feedback the proposer can always favour the bloc opposite to the incumbent. A coupling turns the probabilities of retaining different high-value arrivals into disjoint probabilities in a single process.
 
-For metric costs the objective is a guarantee at every round. We adapt the constructions of Fujii et al.~\cite{FOS26} to a bounded number of observations. Each stage of the construction ends with either a costly incumbent or a unanimous move to a new base. A final stage with no further observation accounts for the cost \emph{after} the last move. A single random decision to redraw the dictator at a known split gives an upper bound of $4-3/n$ for both long delays and a publicly scheduled look. This is below the $13/3$ lower bound for one hidden look.
+For metric costs the objective is a guarantee at every round. We adapt the constructions of Fujii et al.~\cite{FOS26} to a bounded number of observations. Each stage of the construction ends with either a costly incumbent or a unanimous move to a new base. A final stage with no further observation accounts for the cost \emph{after} the last move. A single random decision to redraw the dictator at a known split gives an upper bound of $4-3/n$ for both long delays and a publicly scheduled look. The worst case over all electorates and horizons is therefore at most $4$, below the $13/3$ lower bound for one hidden look in that setting.
 
 \paragraph{Related work.}
 Distortion measures the loss from using ordinal information in a cardinal objective~\cite{PR06,AFSV21}. In offline unit-sum voting the optimal randomized distortion has order $\sqrt m$ in the worst case over electorates~\cite{BCHLPS15,EKPS22}. The metric model goes back to Anshelevich et al.~\cite{ABEPS18}. Online, the oblivious and adaptive pairwise metric optima are respectively $3$ and $5$~\cite{FOS26}. Their results concern the endpoints of the feedback range. The deterministic welfare lower bound of order $mn$ in~\cite{GSS26} uses a power-of-two electorate and $m\ge\log_2 n+2$. Our lower bounds apply to randomized rules. Reservoir sampling~\cite{Vit85} supplies a useful baseline. Ben-Eliezer and Yogev~\cite{BEY20} study adaptive sampling for a different objective, the representativeness of a sample.
@@ -105,7 +106,7 @@ Write $\SW(c)=\sum_v u_v(c)$, $\OPT=\max_{t\le m}\SW(c_t)$ and $\ALG=\SW(x_m)$. 
 \[
                        \E[\OPT]\le D\,\E[\ALG]
 \]
-against every allowed adversary. This compares expectations under the same distribution of realized streams. Taking the expectation of a pathwise ratio would define a different objective. Write $\UW_k(n,m)$ for the infimum of this distortion over randomized rules facing at most $k$ hidden observations. We suppress $n,m$ when clear. For $n=1$ keeping the voter's favourite attains $1$.
+against every allowed adversary. This compares expectations under the same distribution of realized streams. Taking the expectation of a pathwise ratio would define a different objective. Write $\UW_k(n,m)$ for the infimum of this distortion over randomized rules facing at most $k$ hidden observations. We suppress $n,m$ when clear. Subscripts in asymptotic notation indicate which parameters the implicit constants may depend on, as in $\Theta_n$ and $\Theta_{n,k}$. For $n=1$ keeping the voter's favourite attains $1$.
 
 \paragraph{Feedback.}
 The adversary knows the rule and all its own previous choices. It has no access to the rule's private random bits. Its only signal about those bits comes from observing the identities of incumbents.
@@ -121,7 +122,7 @@ An adversary can be randomized independently of the rule. Fixing its seed gives 
 \begin{remark}[No feedback]\label{rem:obl}
 Persistent random dictatorship chooses a uniform voter and follows that voter's records from the start. On a fixed stream, $\E[\ALG]\ge n^{-1}\sum_v\max_t u_v(c_t)\ge\OPT/n$. Under feedback the stream can depend on the chosen voter.
 
-For completeness, the group construction behind the offline lower bound~\cite[Theorem 3.2]{BCHLPS15} also gives an electorate-sensitive bound here. Let $b_0=\min\{n,\floor{\sqrt m}\}$ and split voters as evenly as possible into $b_0$ groups with distinct favourite candidates. Fix strict rankings and a fixed order. Some group's favourite wins with probability at most $1/b_0$. Give its $a_0$ supporters utility tending to $1$ for it, and let every other voter's utilities approach $1/m$ while preserving strict orders. The first group's non-favourites approach zero. The rule's distribution is unchanged, so its distortion is at least
+For completeness, the group construction behind the offline lower bound~\cite[Theorem 3.2]{BCHLPS15} also gives an electorate-sensitive bound here. Let $b_0=\min\{n,\floor{\sqrt m}\}$ and split voters as evenly as possible into $b_0$ groups with distinct favourite candidates. Fix strict rankings and a fixed order. Some group's favourite wins with probability at most $1/b_0$. Give its $a_0$ supporters utility tending to $1$ for it, and let every other voter's utilities approach $1/m$ while preserving strict orders. That group's utilities for all other candidates approach zero. The rule's distribution is unchanged, so its distortion is at least
 \[
  \left(\frac1{b_0}+\frac{n-a_0}{ma_0}\right)^{-1}
  \ge b_0/3,
@@ -175,16 +176,16 @@ The quotient of the two bounds increases in $p$ up to $p^\ast=\frac{n}{m(n-1/2)}
 The previous improvement over $m$ shrinks with the number of voters. We use the fraction of voters who rank the newcomer first. A candidate with high welfare must be a record for many voters and, by unit sums, limits how much support subsequent records can receive.
 
 \begin{proof}[Second bound in Theorem~\ref{thm:main}(a)]
-Set $\gamma=0.6915$, $r=3/2-\gamma=0.8085$, $z=\gamma^{1/m}$ and $\delta=(1-z)/(1-\gamma)$. The two support thresholds are $L=2\gamma-1=0.383$ and $H=2-2\gamma=0.617$. In particular $L+H=1$ and $H=2r-1$. Define
+Set $\gamma=0.6915$, $r=3/2-\gamma=0.8085$, $z=\gamma^{1/m}$ and $\delta=(1-z)/(1-\gamma)$. The two support thresholds are $s_-=2\gamma-1=0.383$ and $s_+=2-2\gamma=0.617$. In particular $s_-+s_+=1$ and $s_+=2r-1$. Define
 \[
  q_j=\frac{1-z}{1-z^j},\qquad p_j=z^{j-1}q_j.
 \]
 The geometric sum shows $p_j\le1/j\le q_j$. Let $s_j$ be the fraction of voters for whom $c_j$ is a record. With independent coins, switch with probability
 \[
  \begin{cases}
- q_j & s_j>H,\\
- 1/j & L<s_j\le H,\\
- p_j & s_j\le L .
+ q_j & s_j>s_+,\\
+ 1/j & s_-<s_j\le s_+,\\
+ p_j & s_j\le s_- .
  \end{cases}
 \]
 At $j=1$ all three probabilities equal $1$. Write $W_j=\SW(c_j)/n$ and condition on the history $\mathcal F_j$ through the commitment of $c_j$, before its coin. We bound $\Pr(x_m=c_j\mid\mathcal F_j)$ by multiplying a lower bound on acceptance and lower bounds on subsequent retention. Each retention bound holds at \emph{every} continuation that still holds $c_j$, so the multiplication follows by iterated conditioning.
@@ -193,7 +194,7 @@ First, $1-q_\ell=z(1-z^{\ell-1})/(1-z^\ell)$ and $1-p_\ell=(1-z^{\ell-1})/(1-z^\
 \[
                  p_j\prod_{\ell>j}(1-q_\ell)=z^{m-1}\delta\ge\gamma\delta .
 \]
-If $W_j>\gamma$, a fraction greater than $L$ of voters give $c_j$ utility above $1/2$, since the mean is at most $1/2$ plus half that fraction. They all rank it first forever. Consequently $s_j>L$ and every later $s_\ell<H$. This gives probability at least $(1/j)\prod_{\ell>j}(1-1/\ell)=1/m$. If $W_j>r$, the permanent fraction exceeds $H$. Now $s_\ell<L$ for all $\ell>j$ and the guarantee improves to $q_j\prod_{\ell>j}(1-p_\ell)=\delta$.
+If $W_j>\gamma$, a fraction greater than $s_-$ of voters give $c_j$ utility above $1/2$, since the mean is at most $1/2$ plus half that fraction. They all rank it first forever. Consequently $s_j>s_-$ and every later $s_\ell<s_+$. This gives probability at least $(1/j)\prod_{\ell>j}(1-1/\ell)=1/m$. If $W_j>r$, the permanent fraction exceeds $s_+$. Now $s_\ell<s_-$ for all $\ell>j$ and the guarantee improves to $q_j\prod_{\ell>j}(1-p_\ell)=\delta$.
 
 Let $f(w)$ be the largest applicable bound. Commitment gives
 \[
@@ -300,7 +301,7 @@ By \eqref{eq:w}, some $\tau\le M$ has $w_\tau\le\frac1M$. For this $\tau$ the br
 \subsection{The exact limit for the two-bloc construction}
 
 \begin{proposition}\label{prop:family}
-For $m\ge3$, let $L_m$ be the unique solution in $(0,1]$ of
+Write $[x]_+=\max\{x,0\}$. For $m\ge3$, let $L_m$ be the unique solution in $(0,1]$ of
 \[
  F_m(L)=\sum_{t=1}^{m-2}\pos{\frac{L-1/(m-t)}{1-1/(m-t)}}=1 .
 \]
@@ -327,7 +328,7 @@ The limit is strictly increasing for $u>1$ and equals $1$ at the stated $y$. Tak
 \toprule
 $m$ & 4 & 6 & 8 & 10\\
 \midrule
-Lower bound $(m^2-1)/(4m)$ & 0.94 & 1.46 & 1.97 & 2.48\\
+Lower bound $\floor{m^2/4}/m$ & 1.00 & 1.50 & 2.00 & 2.50\\
 Best lower bound from this family, $1/L_m$ & 1.40 & 1.97 & 2.63 & 3.25\\
 Upper bound $\frac34m+\frac13$ (Pareto-reservoir) & 3.33 & 4.83 & 6.33 & 7.83\\
 \bottomrule
@@ -341,14 +342,14 @@ Upper bound $\frac34m+\frac13$ (Pareto-reservoir) & 3.33 & 4.83 & 6.33 & 7.83\\
 \subsection{A fixed number of hidden observations}\label{sec:fixed}
 
 \begin{theorem}\label{thm:one}
-For $n\ge2$ and $1\le k<m$, set $\alpha=2^{-(k+1)}$ and let $x$ be the positive root of
+For $n\ge2$ and $1\le k<m$, set $\alpha=2^{-(k+1)}$ and let $\xi$ be the positive root of
 \begin{equation}\label{eq:root}
-         \alpha x^2+\bigl(n-(n-1)\alpha\bigr)x=nm(n-1).
+         \alpha \xi^2+\bigl(n-(n-1)\alpha\bigr)\xi=nm(n-1).
 \end{equation}
 With $b=\ceil{n/2}$, the optimal welfare distortion satisfies
 \[
  \sqrt{bm/n}-O(\log m)\ \le\ \UW_k(n,m)\
-    \le\ \min\{m,1+x\}
+    \le\ \min\{m,1+\xi\}
     \le\ \min\{m,1+\sqrt{2^{k+1}n(n-1)m}\}.
 \]
 The lower estimate is asymptotic as $m\to\infty$, with an absolute error constant. In particular $\UW_k(n,m)=\Theta_{n,k}(\sqrt m)$ for fixed $n\ge2$ and fixed $k\ge1$. For two voters and two hidden looks,
@@ -426,10 +427,10 @@ For clarity, write $h$ for the number of looks strictly before the marked interv
 Suppose there are two looks on the baseline and the favourite of $v$ appears after the first and by the second. We can require $0$ at the last $v$-record of the first interval, then $1$ at the last $v$-record of the middle interval, then $1$ at the last $v$-record of the actual suffix. An interval with no new $v$-record simply preserves the required state. If the favourite appears in the first or third interval, the analogous sufficient patterns are $111$ and $001$. There are at most three required outcomes, so the success probability is at least $1/8$.
 
 \begin{proof}[Upper bound in Theorem~\ref{thm:one}]
-With $x$ and $\alpha$ from \eqref{eq:root}, choose the randomized mode with probability
+With $\xi$ and $\alpha$ from \eqref{eq:root}, choose the randomized mode with probability
 \[
-             \eta=\frac{n}{n+\alpha x},
-         \qquad 1-\eta=\frac{\eta\alpha x}{n}.
+             \eta=\frac{n}{n+\alpha \xi},
+         \qquad 1-\eta=\frac{\eta\alpha \xi}{n}.
 \]
 Fix the adversary's seed. Let $O$ denote the optimum on the baseline stream and $W_{\rm rand}$ the expected welfare in randomized mode. On that mode's successful event for $v$, welfare is at least $V_v\ge1/m$, and even on failure \eqref{eq:floor} holds. Averaging Lemma~\ref{lem:match} over the chosen voter yields
 \[
@@ -438,13 +439,13 @@ Fix the adversary's seed. Let $O$ denote the optimum on the baseline stream and 
 \]
 The optimum may differ on the two modes. To account for this, bound the excess of optimum over achieved welfare on the randomized paths using \eqref{eq:floor}. Then
 \begin{align*}
- \E[\OPT-(1+x)\ALG]
- &\le (1-\eta)\left(O-\frac{1+x}{m}\right)
-            +\eta\left(n-1-xW_{\rm rand}\right)\\
+ \E[\OPT-(1+\xi)\ALG]
+ &\le (1-\eta)\left(O-\frac{1+\xi}{m}\right)
+            +\eta\left(n-1-\xi W_{\rm rand}\right)\\
  &\le \eta\left(n-1-
-       \frac{\alpha x^2+(n-(n-1)\alpha)x}{nm}\right)=0 .
+       \frac{\alpha \xi^2+(n-(n-1)\alpha)\xi}{nm}\right)=0 .
 \end{align*}
-The coefficient of $O$ cancels by the choice of $\eta$, and the last equality uses \eqref{eq:root}. The argument holds for every adversary seed. Dropping the positive linear term in \eqref{eq:root} gives the simpler upper estimate. The reservoir rule supplies the cap $m$. For $n=k=2$, $\alpha=1/8$ and $x^2+15x=16m$, giving \eqref{eq:twolooks}.
+The coefficient of $O$ cancels by the choice of $\eta$, and the last equality uses \eqref{eq:root}. The argument holds for every adversary seed. Dropping the positive linear term in \eqref{eq:root} gives the simpler upper estimate. The reservoir rule supplies the cap $m$. For $n=k=2$, $\alpha=1/8$ and $\xi^2+15\xi=16m$, giving \eqref{eq:twolooks}.
 \end{proof}
 
 \paragraph{Sharpness of the probability in Lemma~\ref{lem:match}.}
@@ -452,19 +453,157 @@ Fix a voter $v$ in advance and take $m=2(k+1)$. At odd dates offer a record for 
 
 At the first different observation, instead complete each voter's remaining sum by nearly equal increasing records as in the lower bound of Theorem~\ref{thm:one}. There are at least two slots left, so for small $e$ every utility of $v$ on a deviating path is below $V_v$. The test uses only the returned label. Conditional on having chosen $v$, agreement at all $k$ looks requires $k$ successive zero bits, and retaining $c_{2k+1}$ then requires a one. The probability is exactly $2^{-(k+1)}$. This example concerns the conditional capture probability for this rule. It leaves the optimal dependence of distortion on $k$ open.
 
-\subsection{When the number of observations grows}
+\subsection{When the number of observations grows}\label{sec:growing}
 
-The upper bound of Theorem~\ref{thm:one} grows exponentially in $k$. The next rule gives polynomial dependence on $k$ with a larger exponent of $m$.
-
-\begin{theorem}\label{thm:many}
-For $1\le k<m$ the optimal welfare distortion satisfies
+For a fixed electorate, the first change of scale occurs as soon as the look budget tends to infinity. A fixed increase in the exponent of $m$ requires logarithmically many looks. The distinction follows from the next result. Let
 \[
-        \Omega(\max\{\sqrt m,k\})\ \le\ \UW_k\
-              \le\ O(\min\{m,n2^{k/2}\sqrt m,nm^{2/3}k^{1/3}\}).
+         B_k(m)=\sqrt{m\min\{2^k,m^{1/3}\}},\qquad
+         C_k(m)=\min\{k\sqrt m,m^{2/3}k^{1/3}\}.
 \]
+
+\begin{theorem}[Growing budgets]\label{thm:many}
+For $n\ge2$ and $1\le k<m$,
+\[
+ \Omega\bigl(\max\{B_k(m),C_k(m)\}\bigr)\ \le\ \UW_k(n,m)\
+    \le\ O\bigl(\min\{m,n2^{k/2}\sqrt m,nm^{2/3}k^{1/3}\}\bigr).
+\]
+The $B_k(m)$ bound holds even for hidden dates chosen in advance. The $C_k(m)$ argument allows adaptive dates. In particular, for every fixed $n\ge2$,
+\begin{equation}\label{eq:growth}
+        \UW_k(n,m)=\Theta_n(2^{k/2}\sqrt m)
+         \qquad (1\le k\le \tfrac13\log_2 m).
+\end{equation}
+For the same fixed electorate we also have
+\[
+        \UW_k(n,m)=\Theta_n(m^{2/3}k^{1/3})
+             \qquad (m^{1/4}\le k<m).
+\]
+The constants in both ranges are independent of $k$ and $m$.
 \end{theorem}
-\begin{proof}
-Theorem~\ref{thm:one} gives the square-root lower bound and the upper bound with factor $2^{k/2}$. For the other lower bound take $M=\min\{k+2,\floor{m/2}\}$ in Theorem~\ref{thm:main}(b). Each attack with $\tau\le M$ needs only $\max\{0,\tau-2\}$ looks since $x_1=c_1$ is known. This gives $(a/b)M(m-M)/m=\Omega(k)$.
+
+\paragraph{Idea of the lower bound.}
+Build a common ranking stream in stages. Each stage offers one record for bloc $A$, then a run of records for bloc $B$. The rule cannot often hold an $A$ candidate at the end of a long run, since a well-timed $B$ offer could carry almost all the value. A final long run therefore leaves little probability available for $A$. We use a binary search tree to divide this probability among many mutually exclusive targets. A path in the tree specifies the tests for one target. The proposer knows the target in advance, so it can sort the tests by date.
+
+\begin{proof}[First lower bound in Theorem~\ref{thm:many}]
+Take $m$ sufficiently large. Put
+\[
+ d=\min\{k-1,\floor{(\log_2 m)/3}\},\qquad N=2^d.
+\]
+Then $\tfrac12\min\{2^k,m^{1/3}\}\le N\le m^{1/3}$. Suppose a rule has guarantee $D\le\sqrt{mN}/100$. Use the blocs $A=G_0$ and $B=G_1$ of sizes $a,b$ from Section~\ref{sec:attack}. Write $A_j$ for the first candidate in stage $j$. The ordinal reference stream consists of $N$ stages of the form
+\[
+                   A_j,\ \underbrace{B,\ldots,B}_{L_j\ {\rm arrivals}},
+\]
+where every letter gives the side of the arrival. Each $B$ denotes a new candidate. Complete unused dates arbitrarily with strict rankings. Let $Y_j$ be the indicator that the incumbent at the end of stage $j$ arrived on side $A$ in \emph{any} stage. These indicators are defined jointly by running the rule on this one fixed stream.
+
+\emph{The test dates.} Recursively split the integer interval $[1,N]$ into equal halves, starting at depth $0$. For a split let $j$ be the largest index in its left half. Each $j<N$ occurs once. Write $\ell(j)$ for that split's depth. Set
+\[
+    L_j=\ceil{(d-\ell(j)+3)D}\quad(j<N),\qquad
+    L_N=\floor{m/4}.
+\]
+There are $2^\ell$ splits at depth $\ell$. Since $\sum_{i\ge1}(i+3)2^{-i}=5$, the stages occupy at most $2N+5ND+m/4\le m/2$ dates for all sufficiently large $m$. Here $ND\le m/100$. This leaves at least half the horizon for completing utilities. The definition covers $N=1$, when there are no splits.
+
+\emph{A bound at the end of each run.} Consider any $B$ arrival at date $t$ in a stage. Write $s$ for the probability of holding an $A$ candidate just before it and $s'$ for the corresponding probability just after it, on the reference stream. The probability of leaving side $A$ at this date is $s-s'$. Follow the reference with small utilities $e(m\pm t)$ up to this test, and look just before the offer. If the incumbent is on side $A$, give the new $B$ candidate value tending to $1$ for its bloc and pay the $A$ bloc over the suffix as in Section~\ref{sec:attack}. Otherwise use the nearly uniform completion of Theorem~\ref{thm:one}. On the first event, acceptance of the valuable candidate agrees with departure from $A$ in the reference. Every other output has limiting welfare at most $2n/m$. Thus
+\[
+       bs\le D\bigl(b(s-s')+2n/m\bigr),\qquad
+       s'\le(1-1/D)s+4/m .
+\]
+The test is a separate one-look adversary for each date, so these inequalities constrain the same stream. Iterating within each run from an initial probability at most one gives
+\begin{equation}\label{eq:stage}
+        \Pr(Y_j=1)\le \exp(-L_j/D)+4D/m .
+\end{equation}
+In particular $\Pr(Y_N=1)\le5D/m$ for sufficiently large $m$, since $D\le m^{2/3}/100$.
+
+\emph{A different set of tests for each target.} Fix $h\in[1,N]$. For each split on the path to leaf $h$ check its stage $j$. Require $Y_j=0$ if $j<h$ and $Y_j=1$ if $j\ge h$. Also require $Y_N=1$. Denote the joint event on the reference stream by $E_h$. This uses $d+1\le k$ looks. The tests can be made in increasing order of $j$ because the leaf determines the entire list. Two distinct leaves require opposite bits at the split where their paths diverge. Hence
+\begin{equation}\label{eq:packing}
+                 \sum_{h=1}^N\Pr(E_h)\le\Pr(Y_N=1)\le 5D/m .
+\end{equation}
+For example, with $N=4$ and $h=3$, the chronological tests require $Y_2=0$, $Y_3=1$ and $Y_4=1$. Leaf $4$ instead requires $Y_3=0$, while leaves $1,2$ require $Y_2=1$.
+
+\emph{Putting value on the target.} Follow the reference stream and make the prescribed looks. On the first failed test stop the stages and use a nearly uniform completion from the next date. Otherwise continue until stage $N$ and then complete. Use small utilities as above, with this single change at and after stage $h$. For voters in $A$ give every $A_j$ with $j\ge h$ that is offered during the stages utility
+\[
+                     u+et,\qquad u=1/(2N),
+\]
+where $t$ is the arrival date. This choice is made before the rule acts. It preserves the reference rankings during the stages since all subsequent $A$ records strictly improve. At most $N$ candidates receive the larger values. Each voter therefore has at least $1/2-O(m^2e)$ left at completion. Spread that residual evenly over the remaining dates with the centred increasing perturbation in Theorem~\ref{thm:one}. For small enough $e$ these values lie above the earlier tiny values and below any larger $A$ values, since $2/m<u$ for large $m$. This ensures strict rankings, nonnegativity and unit sums on every branch. Agreement with reference rankings is needed only until completion begins.
+
+The probability of failure before stage $h$ is at most
+\[
+        \sum_{i=1}^{d}\exp(-(i+3))+4dD/m < 1/2
+\]
+by \eqref{eq:stage}, because there is at most one earlier test at each depth. Hence $\E[\OPT]\ge au/2$. Ending with one of the larger $A$ candidates requires $E_h$. Indeed a failed earlier test prevents all large offers, and a failed later test leaves a $B$ incumbent with no further large offer to come. Coupling with the reference until the first failure proves this inclusion for every private seed. Any other output has limiting welfare at most $2n/m$. Letting $e\downarrow0$ gives
+\[
+              au/2\le D\left(au\Pr(E_h)+2n/m\right).
+\]
+By \eqref{eq:packing} some leaf has $\Pr(E_h)\le5D/(mN)$. Since $n/a\le3$, it follows that
+\[
+             \frac12\le\frac{5D^2}{mN}+\frac{12DN}{m}
+                     \le\frac{5}{10000}+\frac{12}{100},
+\]
+a contradiction. This proves the lower bound with an absolute constant.
+\end{proof}
+
+
+\begin{proof}[A complementary lower bound for adaptive dates]
+We show
+\begin{equation}\label{eq:phases}
+             \UW_k(n,m)=\Omega\left(\min\{k\sqrt m,m^{2/3}k^{1/3}\}\right).
+\end{equation}
+For $k<8$ use Theorem~\ref{thm:one}. For $8\le k<m$ let
+\[
+ H=\floor{k/8},\qquad
+ r=\min\{\floor{k/8},\floor{(m/k)^{1/3}}\},\qquad L=\floor{m/8}.
+\]
+Here $H=\Theta(k)$ and $r=\Theta(\min\{k,(m/k)^{1/3}\})$. We again use $A$ and $B$ as sides, with sizes $a,b$. In this proof the reference process itself uses some looks. An incumbent's side is known from its label and the preceding offers.
+
+\emph{Reference process.} Start with $c_1$ on side $A$. Run $H$ stages, each beginning with a known incumbent side $S$.
+\begin{enumerate}
+\item Phase I offers $r$ candidates on the side opposite to $S$. Look at the end. If the incumbent is still on $S$, end this stage immediately.
+\item Otherwise run phase II, offering $r$ consecutive pairs $A,B$. Look at the end of this phase as well.
+\end{enumerate}
+After the last stage, write $S_*$ for the observed side. Offer a tail of $L$ candidates on the opposite side. The stages and tail occupy at most $1+3Hr+L\le1+m/2$ arrivals since $kr\le m$. All adversaries below can therefore complete utilities over at least $m/3$ remaining dates for large $m$. Extra looks never affect the rule's observations. All probabilities below refer to the common reference process with its ordinary stage-end decisions.
+
+\emph{Few paths survive the tail.} Let $F$ be the event that the final stage's incumbent is still held at the end of the tail. There is a fixed offset $j$ in the tail at which the unconditional probability of first abandoning this incumbent is at most $1/L$, by disjointness. Follow the reference with small utilities and look just before this offset. If the incumbent is unchanged, put a high-value offer on the opposite side, as in Section~\ref{sec:attack}, paying the other side over the suffix. Otherwise complete with nearly uniform records. The first branch has probability at least $\Pr(F)$ and acceptance of its high offer has unconditional probability at most $1/L$. The offset is fixed even though its calendar date may depend on the phase-end observations. Consequently
+\begin{equation}\label{eq:tail}
+       a\Pr(F)\le D(b/L+3n/m),\qquad \Pr(F)\le C D/m
+\end{equation}
+for an absolute constant $C$, using $n/a\le3$.
+
+\emph{Target dates.} Select a list of possible targets in each stage using the distribution of the reference process, before drawing the rule's seed. A target is specified by its stage, phase and offset. Call a target eligible on a path if its phase occurs and the incumbent immediately before the target is on the opposite side from the offer.
+\begin{itemize}
+\item If the probability that phase I ends on its initial side is at least $1/2$, select all $r$ dates of phase I. Each is eligible with probability at least $1/2$, since leaving that side during this phase is irreversible.
+\item Otherwise phase II is reached with probability greater than $1/2$. In each pair at least one of its two dates is eligible whenever that phase occurs. Indeed, if the incumbent before the $A$ offer is already on $A$, it must still be on $A$ before the $B$ offer. Choose the date of larger unconditional eligibility probability in each pair. It has probability at least $1/4$. Of these $r$ dates keep a majority side, breaking ties arbitrarily, so that at least $r/2$ dates of a common side remain.
+\end{itemize}
+Thus within each stage only one phase is used and, on each path, all its selected offers have the same side. There are at least $Hr/2$ targets in total.
+
+\emph{An attack for one target.} Simulate the reference with tiny utilities up to the target. If its phase is skipped or it is ineligible, complete uniformly. Test eligibility with a look immediately before the target. On eligibility, let $G$ be the offer's side. From this offer onward give voters in $G$ value $u+et$ for every offer on $G$ at date $t$, where $u=1/(10r)$. All other entries during the simulation remain small. Use the following additional tests.
+\begin{itemize}
+\item Check immediately after the target that it was taken.
+\item Just before each later selected date of the same stage, require the incumbent to be on $G$.
+\item At every phase end from the target onward, and at the end of the tail, require the incumbent to be on $G$.
+\end{itemize}
+On the first failure complete the remaining utilities uniformly, starting at the next uncommitted date. The same completion is used after the tail. Coincident looks can be shared. The total number is at most $2H+r+2\le k$.
+
+There are at most $2r$ larger entries per voter. Within the target stage at most $r$ can be in phase I and $r$ in phase II. Each subsequent stage begins on $G$ and offers only the opposite side in phase I. Entering its phase II would already have failed a phase-end test, so the simulation would have stopped. The tail also offers only the opposite side on surviving paths. Thus the residual budget is at least $4/5-O(m^2e)$ and the same centred increasing completion used above is legal, with $3/m<u$ for sufficiently large $m$. If a test fails after the target is offered, the incumbent is on the opposite side and no large entry remains available. In particular, failure of the immediate adoption test leaves the opposite incumbent by eligibility.
+
+\emph{Disjoint successes.} Define success on the reference stream as eligibility and passage of all tests of that target. Up to failure the reference and attack have the same rankings. Within a stage, success at an earlier selected date requires holding its side just before any later selected date, making the latter ineligible. Across stages, an earlier success forces every subsequent phase I to end on its initial side. During such a phase no switch is possible on this successful path, and phase II is skipped. A later target therefore cannot succeed. Every success is contained in $F$ because retaining the side throughout the opposite tail requires retaining the incumbent. By \eqref{eq:tail} some target has success probability at most $2CD/(mHr)$.
+
+The optimum on its eligible paths is at least $au$. A larger output requires success and has limiting welfare at most $bu$. All other outputs have limiting welfare at most $3n/m$. Hence
+\[
+      \frac{au}{4}\le D\left(\frac{2CDbu}{mHr}+\frac{3n}{m}\right).
+\]
+It follows that $D=\Omega(\min\{\sqrt{mHr},m/r\})$. Since $Hr^3\le m$, the first term is smaller or equal. Substituting the definitions gives \eqref{eq:phases}.
+\end{proof}
+
+\paragraph{Consequences for the transition.}
+Fix $n\ge2$ and let $1\le k=k(m)<m$. Theorem~\ref{thm:many} gives
+\[
+ \frac{\UW_{k(m)}(n,m)}{\sqrt m}\longrightarrow\infty
+       \quad\Longleftrightarrow\quad k(m)\longrightarrow\infty .
+\]
+The lower bound forces divergence whenever $k$ tends to infinity. If $k$ fails to tend to infinity, it has a bounded subsequence, on which Theorem~\ref{thm:one} bounds the ratio. Similarly, the ratio stays bounded exactly when $k=O(1)$. For instance $k=\ceil{\log_2\log_2 m}$ gives $\Theta_n(\sqrt{m\log m})$.
+
+A stronger requirement is distortion at least $m^{1/2+\epsilon}$ for some fixed $\epsilon>0$ and all sufficiently large $m$. This holds exactly when $k=\Omega(\log m)$. Necessity follows from the $O(n2^{k/2}\sqrt m)$ upper bound. For sufficiency use the lower bound with $2^k\ge m^c$ for some $c>0$, choosing $\epsilon<\min\{c/2,1/6\}$.
+
+\begin{proof}[Upper bounds in Theorem~\ref{thm:many}]
+Theorem~\ref{thm:one} gives the upper bound with factor $2^{k/2}$ and the cap $m$, and together with the lower bound proves \eqref{eq:growth}. The following rule gives polynomial dependence on $k$ with a larger exponent of $m$.
 
 \emph{A rule with a counter.} For an integer $r\ge1$ and $0<p\le1/n$, maintain either an unprotected incumbent or a designated voter with a counter. In the unprotected state take any newcomer that is a record for at least one voter, including the first arrival. On taking it, designate each eligible voter with probability $p$ in mutually exclusive outcomes, leaving the remaining probability for no designation. Use a fresh draw each time. A designation follows that voter's next $r-1$ records and ignores other arrivals. On the voter's $r$th subsequent record, end the designation and process that very arrival as unprotected, with a fresh draw. A designation always holds the chosen voter's favourite. When unprotected the incumbent is still some voter's favourite, since an arrival that could displace it for that voter would itself be a record. Thus $\ALG\ge1/m$ on every path.
 
@@ -491,7 +630,7 @@ Let $R=\ceil{m/(d+1)}$. Under delay $d$, optimal welfare distortion is at most $
 \[
           \frac ab\left(\frac1K+\frac1{m-M}\right)^{-1}.
 \]
-Thus it is $\Theta_n(R)$ for fixed $n\ge2$, uniformly in $d$. With at most $k$ publicly scheduled looks there is a rule with distortion at most $n(k+1)$.
+Thus it is $\Theta_n(R)$ for fixed $n\ge2$, uniformly in $d$. With at most $k$ publicly scheduled looks there is a rule with distortion at most $\min\{m,n(k+1)\}$.
 \end{theorem}
 \begin{proof}[Upper bounds in Theorem~\ref{thm:wdelay}]
 Partition time into $R$ blocks of length at most $d+1$. In block $j$ independently reset with probability $1/j$. On a reset take the first arrival of the block and follow a fresh uniform dictator within the block. Otherwise keep the old incumbent throughout. Conditional on all past history and the adversary's seed, the stream in this block is independent of the reset and dictator, since no decision from this block is visible before its end. If $V_j$ is the maximum welfare in the block, conditional expected welfare after a reset is at least $V_j/n$ by the argument of Remark~\ref{rem:obl}. The probability of no later reset is $j/R$, independent of this block. Splitting by the last reset thus gives
@@ -643,6 +782,9 @@ Persistent random dictatorship gives the upper bound~\cite[Theorem 3.10]{FOS26}.
 For $n,T\ge2$ and $d\ge\floor{T/2}-1$, a randomized rule achieves metric distortion at most $4-3/n$. Thus $D^{\rm del}(T,d)\le4$ in this range.
 \end{theorem}
 
+\paragraph{Comparison for small electorates.}
+For $n\ge3$, the proof of Theorem~3.10 in~\cite{FOS26} gives $(5n-2)/(n+2)$ for persistent random dictatorship even with full feedback. Choosing the rule by electorate size therefore guarantees $\min\{4-3/n,(5n-2)/(n+2)\}$ here and for one public observation. The persistence bound is smaller for $3\le n\le5$, the two bounds coincide at $n=6$, and the redraw bound is smaller for $n\ge7$.
+
 \paragraph{Why redraw the dictator?}
 With a long delay the proposer may learn about the initial dictator but cannot react to decisions made after the split. A fresh dictator can therefore evaluate new candidates on a stream fixed independently of that draw. The risk is that the best candidate has already disappeared. We separate initial dictators into two sets. For $O$ an optimum arrives after the split and is available to the new dictator. For $S$ a prefix optimum remains best and the new dictator may have to rely on the inherited incumbent. Keeping the initial dictator half the time limits that loss. The proof balances the two costs using the voter distances shared by all continuations.
 
@@ -734,23 +876,23 @@ Place the split in Theorem~\ref{thm:long} at the announced date. The prefix is f
 
 \section{What remains open}
 
-For pairwise ballots the timing separation is strict. With full rankings the public-time upper bound still applies, but the argument for the hidden-time lower bound no longer works.
+For pairwise ballots the timing separation is strict in the worst case over electorates and horizons. With full rankings the public-time upper bound still applies, but the argument for the hidden-time lower bound no longer works.
 
 \begin{enumerate}
 \item Determine the leading constant of full-feedback welfare distortion. The two-bloc family attains $\kappa$ for even electorates and the uniform upper coefficient is $\rho$. Which other streams can force a larger coefficient?
-\item For two voters and two hidden looks, narrow the gap between the leading coefficients $1/\sqrt2$ and $4$ in \eqref{eq:twolooks}. More generally, how quickly can $k$ grow while the welfare distortion remains of order $\sqrt m$ for fixed $n$? Can the dependence on $n$ be improved for a single look?
+\item For two voters and two hidden looks, narrow the gap between the leading coefficients $1/\sqrt2$ and $4$ in \eqref{eq:twolooks}. Determine the order for $(\log_2 m)/3<k<m^{1/4}$, where Theorem~\ref{thm:many} leaves a gap. Can the dependence on $n$ be improved for a single look?
 \item Is the pairwise metric optimum with one hidden look strictly below $5$? The present interval is $[13/3,5]$. The lengths used in the lower bound grow rapidly with $n$, which also leaves a finite-horizon question.
 \item For $d=\floor{cT}$ with $0<c<1$, determine the limiting metric optimum. The upper bound of $4$ for $c\ge1/2$ is sharp for the midpoint rule, but we lack a matching lower bound over all rules.
 \item With full rankings and adaptive metric arrivals, the randomized interval $[3,2+\sqrt5]$ in~\cite{FOS26} remains a separate question. Our two-metric construction uses the restriction to incumbent--challenger comparisons.
 \end{enumerate}
 
 \paragraph{Reproducibility and provenance.}
-The accompanying \texttt{verify\_welfare.py} uses exact arithmetic for finite checks of the welfare attacks, the coupling and the numerical table. It also checks the designation lemma on short streams, metric child comparisons and the two midpoint examples. The script \texttt{check\_hidden\_looks.py} checks the new interval argument on finite record streams, adaptive branches and the rational inequalities in Section~3.2. The script \texttt{check\_long\_delay.py} tests a linear programming relaxation for $2\le n\le12$. These tests do not establish the general theorems. The original manuscript reports substantial use of Claude (Anthropic). The revision, additional arguments and checks were developed with OpenAI Codex and AI subagents. This is a working draft pending independent human verification and author approval.
+\texttt{verify\_welfare.py} checks the attacks at every test date for small horizons, the coupling, Table~\ref{tab:num}, the interval estimate of Theorem~\ref{thm:many}, metric comparisons and midpoint examples. \texttt{check\_hidden\_looks.py} tests Lemma~\ref{lem:match} and Section~3.2. \texttt{check\_growing\_looks.py} tests both lower bounds in Theorem~\ref{thm:many}. Assuming \eqref{eq:P} and \eqref{eq:R}, \texttt{check\_long\_delay.py} tests the subsequent cost inequality by linear programming for $2\le n\le12$. It does not simulate voting or timing. These finite checks cannot prove the theorems. The draft, arguments and checks were developed with Claude (Anthropic) and OpenAI Codex, including AI subagents. Independent human verification and author approval are pending.
 
 \begingroup
 \small
 \begin{thebibliography}{99}
-\raggedright\setlength{\itemsep}{2pt}
+\raggedright\setlength{\itemsep}{1pt}
 
 \bibitem{ABEPS18}
 E.~Anshelevich, O.~Bhardwaj, E.~Elkind, J.~Postl, and P.~Skowron.

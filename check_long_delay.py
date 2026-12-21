@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Independent numerical stress test for the long-delay proof.
+"""Numerical test of the cost inequality after the branch estimates.
+Assumes the bounds on persistence and refresh. Does not simulate timing or voting.
 
 Uses SciPy/HiGHS. For each n and each possible count of S voters, maximize
 an upper bound on the two branches of the midpoint rule in a relaxation
@@ -57,10 +58,10 @@ def check(n, size_s):
 
 
 if __name__ == '__main__':
-    print('n   largest relaxed objective   |S| attaining it')
+    print('n   largest relaxed objective')
     total = 0
     for n in range(2, 13):
         values = [check(n, s) for s in range(n+1)]
         total += len(values)
-        print(f'{n:2d}             {max(values):.9f}          {values.index(max(values))}')
+        print(f'{n:2d}             {max(values):.9f}')
     print(f'{total} numerical relaxations passed the upper-bound check.')

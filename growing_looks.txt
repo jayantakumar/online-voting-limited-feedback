@@ -1,0 +1,10 @@
+Tree depth 0: 2 endpoint words, 1 targets
+Tree depth 1: 4 endpoint words, 2 targets
+Tree depth 2: 16 endpoint words, 4 targets
+Tree depth 3: 256 endpoint words, 8 targets
+Tree depth 4: 65,536 endpoint words, 16 targets
+H=1, r=3, tail=2: 1,796 paths, 37,644 target tests
+H=2, r=2, tail=2: 9,604 paths, 188,944 target tests
+H=3, r=1, tail=3: 1,000 paths, 7,800 target tests
+Utility completion: 48 exact profiles
+All finite checks passed.

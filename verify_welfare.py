@@ -156,35 +156,32 @@ def coupling(m, M, d):
 
 
 def one_look(m):
-    M = m//2
+    """Check every date of Theorem 7 against a single reference survival curve."""
     paths = list(decisions(m))
     ref = (-2, 0)+(1,)*(m-1)
-    for tau in range(2, M+1):
-        act = ref[:tau+1]+(0,)*(m-tau)
-        inactive = ref[:tau]+(2,)*(m-tau+1)
-        assert legal(act, tau, tau+1) and legal(inactive, tau, tau)
     for i in range(len(RULES)):
         pr = {x: probabilities(x, ref)[i] for x in paths}
-        s = sum(p for x, p in pr.items() if x[M] == 1)
-        f = {j: sum(p for x, p in pr.items() if x[j-1] == 1 and x[j] == j)
-             for j in range(2, M+1)}
-        tau = min(f, key=f.get)
-        assert sum(f.values())+s == 1 and f[tau] <= F(1, M-1)
-        live = took = won = total = F(0)
-        for x in paths:
-            active = x[tau-1] == 1
-            seq = (ref[:tau+1]+(0,)*(m-tau) if active
-                   else ref[:tau]+(2,)*(m-tau+1))
-            prob = probabilities(x, seq)[i]
-            total += prob
-            if active:
-                live += prob
-                if x[tau] == tau:
-                    took += prob
-                if x[m] == tau:
-                    won += prob
-        assert total == 1 and live >= s and took == f[tau] and won <= took
-        counts['one-look checks by size and rule'] += 1
+        s = {j: sum(p for x, p in pr.items() if x[j] == 1)
+             for j in range(1, m+1)}
+        assert s[1] == 1
+        for t in range(2, m):
+            act = ref[:t+1]+(0,)*(m-t)
+            inactive = ref[:t]+(2,)*(m-t+1)
+            assert legal(act, t, t+1) and legal(inactive, t, t)
+            live = took = won = total = F(0)
+            for x in paths:
+                active = x[t-1] == 1
+                prob = probabilities(x, act if active else inactive)[i]
+                total += prob
+                if active:
+                    live += prob
+                    if x[t] == t:
+                        took += prob
+                    if x[m] == t:
+                        won += prob
+            assert total == 1 and live == s[t-1]
+            assert won <= took == s[t-1]-s[t]
+            counts['one-look checks by size, rule and test date'] += 1
 
 
 def metric(n):
@@ -275,7 +272,7 @@ def designation(n, r, horizon):
                 assert eligible*p >= p*(1-n*r*p)
             next_law[free] += eligible*(1-len(voters)*p)
             assert sum(next_law.values()) == 1 and 1-next_law[free] <= n*r*p
-            counts['fixed record prefixes for the designation lemma'] += 1
+            counts['fixed record prefixes for the interval estimate'] += 1
             extend(next_law, remaining-1)
     extend({free: F(1)}, horizon)
 
@@ -306,7 +303,7 @@ def main():
                 coupling(m, m//2, d)
         if m in (4, 6, 8, 10):
             L, _ = weights(m)
-            print(f'{m:2d}   {str(L):>8}   {(m*m-1)/(4*m):8.2f}   {float(1/L):8.2f}'
+            print(f'{m:2d}   {str(L):>8}   {(m*m//4)/m:8.2f}   {float(1/L):8.2f}'
                   f'   {3*m/4+1/3:8.2f}')
     for n in range(3, 9):
         metric(n)

@@ -1,15 +1,15 @@
 m     L_m      simple LB    1/L_m     Pareto UB
- 4        5/7       0.94       1.40       3.33
- 6      37/73       1.46       1.97       4.83
- 8     49/129       1.97       2.63       6.33
-10   621/2021       2.48       3.25       7.83
+ 4        5/7       1.00       1.40       3.33
+ 6      37/73       1.50       1.97       4.83
+ 8     49/129       2.00       2.63       6.33
+10   621/2021       2.50       3.25       7.83
   11776  delay action paths
-    575  distinct ordinal and utility constructions
+    594  distinct ordinal and utility constructions
     400  exact coupling equalities
-  18132  fixed record prefixes for the designation lemma
+  18132  fixed record prefixes for the interval estimate
    8192  full-feedback action paths
    3576  metric child transitions
    1298  midpoint dictator pairs across both examples
-     28  one-look checks by size and rule
+    140  one-look checks by size, rule and test date
   14850  several-look parameter checks
 All finite checks passed.
