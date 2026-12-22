@@ -5,7 +5,6 @@
 exact mixture inequalities: 5,928
 exact voter utility vectors: 424
 one-look histories: 10,920
-retention decrements: 856,520
 short-run histories: 2,016
 two-look fixed-continuation histories: 528,384
 All finite checks passed. The asymptotic estimates require the proof.

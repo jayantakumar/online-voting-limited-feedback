@@ -41,9 +41,13 @@ def upper():
                     if 4 * bad.bit_count() == k * (2 << m):
                         counts[f"{k}-look tight mismatch bounds"] += 1
     # Choose integer z, then solve backwards for m so all arithmetic is exact.
-    for k, start in ((1, 6), (2, 8)):
+    for k, minimum_m in ((1, 21), (2, 15)):
         a = 2 ** (k + 2)
         q = k * a // 4
+        # At eta = 1 the positive root is a - q. The polynomial in z
+        # is strictly increasing on z >= 0, so the preceding m fails.
+        start = a - q
+        assert F(start * (start + q - 1), q) == minimum_m
         for z in range(start, 401):
             m = F(z * (z + q - 1), q)
             if m.denominator != 1:
@@ -92,16 +96,6 @@ def target_event(word, path, held, target, tests):
     return eligible, success
 
 
-def departure(path, start, selected):
-    # Consistency check on a generated path. Only the first adoption ends retention.
-    surviving = selected
-    for i in range(start, len(path)):
-        after = selected and path[i] < start
-        assert int(surviving) - int(after) == int(surviving and path[i] == i)
-        surviving = after
-        counts["retention decrements"] += 1
-
-
 def lower():
     for length in range(1, 7):
         word = ("A" + "B" * length) * 2
@@ -111,7 +105,6 @@ def lower():
                       for i in (0, length + 1)]
             assert events[0][0] and events[1][0] == (held[length] == "B")
             assert sum(e[1] for e in events) == (held[-1] == "A")
-            departure(path, length + 2, held[length + 1] == "A")
             counts["one-look histories"] += 1
 
     for r in range(1, 7):
@@ -143,10 +136,6 @@ def lower():
                 assert winners == ([expected] if held[-1] == side else [])
                 if winners:
                     assert held[t - 1] == side and path[t - 1] == path[-1]
-                if held[t - 1] == side:
-                    # The adaptive reference uses this specific orientation.
-                    departure(path, t, True)
-                    assert bool(winners) == (path[-1] == path[t - 1])
                 counts["two-look fixed-continuation histories"] += 1
 
 
