@@ -15,7 +15,7 @@ For two voters, a second hidden observation **doubles the leading term**. [Theor
   \lim_{m\to\infty}\frac{U_2(2,m)}{\sqrt m}=2\sqrt2 .
 ```
 
-Both limits hold when the proposer chooses the dates secretly in advance or can adapt the second date. In the two-look lower bound the first observation tells the proposer which side to oppose. Four disjoint target events for each side force a survival probability of at least $(8-o(1))/D$ for a rule with distortion $D$. The second observation lets the proposer test that survival, bounding it above by $(1+o(1))D/m$ in the relevant range. See the [review notes](REVIEW.md#priority-checks) for the distinction between the separate tests and the [finite checks](two_voters.txt).
+Both limits hold when the proposer chooses the dates secretly in advance or can adapt the second date. In the two-look lower bound the first observation tells the proposer which side to oppose. Four disjoint target events for each side force a survival probability of at least $(8-o(1))/D$ for a rule with distortion $D$. The second observation lets the proposer test that survival, bounding it above by $(1+o(1))D/m$ in the relevant range. See the [review notes](REVIEW.md#priority-checks) for how the separate adversaries constrain the same rule and what the [finite checks](two_voters.txt) establish.
 
 ## When does feedback change the answer?
 

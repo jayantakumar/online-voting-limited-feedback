@@ -93,7 +93,7 @@ def target_event(word, path, held, target, tests):
 
 
 def departure(path, start, selected):
-    # No need to observe after adoption. Test before each candidate in turn.
+    # Consistency check on a generated path. Only the first adoption ends retention.
     surviving = selected
     for i in range(start, len(path)):
         after = selected and path[i] < start
@@ -116,6 +116,7 @@ def lower():
 
     for r in range(1, 7):
         # A pre-run prefix can end on either side. All target dates follow it.
+        # Three B offers stand in for the length-L tail in this finite example.
         word = "AB" + "A" * r + "B" * 3
         for path, held in histories(word):
             events = [target_event(word, path, held, i, (i - 1, i))

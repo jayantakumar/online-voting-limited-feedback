@@ -534,9 +534,9 @@ The two modes above give the sharp upper bounds. The key is to charge the random
 
 **Upper bounds in [(5)](#equation-5).**
 
-Take $`k\in\{1,2\}`$ and fix the adversary's seed. Write $`O`$ for the baseline optimum and $`\eta`$ for the probability of randomized mode. On the fixed baseline stream, consider any one of the at most $`k`$ looks. The baseline incumbent is a favourite of at least one voter. The randomized mode can differ only if it chose the other voter and that voter's latest record bit is one. This has probability at most $`1/4`$. Up to the first disagreement all offers and look dates are those on the baseline stream. A union bound on that fixed stream therefore bounds the unconditional probability of any disagreement by $`k\eta/4`$. This argument does not condition a bit on previous agreement.
+Take $`k\in\{1,2\}`$ and fix the adversary's seed. Write $`O`$ for the baseline optimum and $`\eta`$ for the probability of randomized mode. On the fixed baseline stream, consider any one of the at most $`k`$ looks. The baseline incumbent is a favourite of at least one voter. The randomized mode can differ only if it chose the other voter and the bit drawn at that voter's latest record is one. This has probability at most $`1/4`$. Up to the first disagreement all offers and look dates are those on the baseline stream. A union bound on that fixed stream therefore bounds the unconditional probability of any disagreement by $`k\eta/4`$. This argument does not condition a bit on previous agreement.
 
-With no disagreement the excess $`\mathrm{OPT}-\mathrm{ALG}`$ is at most $`O-1/m`$. On every path it is at most one. Set $`a_k=2^{k+2}`$ and $`q_k=ka_k/4`$. The preceding estimates and Lemma [8](#lem-match) give
+If all observed incumbents agree, the adversary generates the baseline stream. The final incumbent can still differ, but the excess $`\mathrm{OPT}-\mathrm{ALG}`$ is at most $`O-1/m`$. On every path it is at most one. Set $`a_k=2^{k+2}`$ and $`q_k=ka_k/4`$. The preceding estimates and Lemma [8](#lem-match) give
 
 ```math
 \begin{aligned} \mathbb{E}[\mathrm{OPT}-\mathrm{ALG}]&\le (1-k\eta/4)(O-1/m)+k\eta/4,\\ \mathbb{E}[\mathrm{ALG}]&\ge (1-2\eta/a_k)/m+\eta O/a_k . \end{aligned}
@@ -564,7 +564,7 @@ r=\lceil m^{1/4}\rceil ,\qquad L=\lceil m^{3/4}\rceil ,\qquad \delta=m^{-1/4}.
 
 All tests take place within $`O(L)`$ rounds. Each adversary fixes its own dates before play. It can ignore unused observations. We compare several adversaries on the same ordinal prefixes by using the same private seed throughout.
 
-*How long can an old incumbent survive?* Consider a fixed string of sides of length $`O(L)`$ followed by $`L`$ consecutive offers on one side. The prefix can also contain joint records. Let $`p_j`$ be the probability that the incumbent after $`j`$ of the offers predates the run. For each $`j=1,\ldots,L`$, use a separate look just before offer $`j`$. Use tiny utilities on the prefix and earlier offers. At date $`t`$ give $`e(m+t)`$ to the voter on the indicated side and $`e(m-t)`$ to the other, using the increasing value for both on joint records. If the incumbent predates the run, give offer $`j`$ value tending to one for its side and use the opposite-side suffix of Section [3.3](#sec-attack). Otherwise complete both sums nearly uniformly as in the proof of Theorem [7](#thm-one).
+*How long can an old incumbent survive?* Consider a fixed string of sides of length $`O(L)`$ followed by $`L`$ consecutive offers on one side. The prefix may also contain *joint records*, offers that both voters rank first on arrival. Let $`p_j`$ be the probability that the incumbent after $`j`$ of the offers predates the run. For each $`j=1,\ldots,L`$, use a separate look just before offer $`j`$. Use tiny utilities on the prefix and earlier offers. At date $`t`$ give $`e(m+t)`$ to the voter on the indicated side and $`e(m-t)`$ to the other, using the increasing value for both on joint records. If the incumbent predates the run, give offer $`j`$ value tending to one for its side and use the opposite-side suffix of Section [3.3](#sec-attack). Otherwise complete both sums nearly uniformly as in the proof of Theorem [7](#thm-one).
 
 Acceptance on the first branch has unconditional probability $`p_{j-1}-p_j`$. All other outputs have limiting welfare $`O(1/m)`$ since $`m-O(L)`$ slots remain. Letting $`e\downarrow0`$ gives
 
@@ -600,7 +600,7 @@ D\mathbb{P}(F)\ge P-O(Dr/m)=P-O(\delta).
 
 *One look.* Use $`A B^L A B^L`$, where an exponent denotes repetition, and take $`T`$ just after the second $`A`$. For each $`A`$ offer in turn make it the target and look at the end of the first $`B`$ run. The first target requires $`A`$ there and the second requires $`B`$. The first has $`P=1`$ and the second has $`P\ge1-O(m^{-1/2})`$ by the old-incumbent estimate. The two events $`F`$ are disjoint and both end on $`A`$. This proves $`D s_L\ge2-O(\delta)`$.
 
-*Two looks force switching even in short runs.* Consider any run of $`r`$ offers on side $`G`$ following a nonempty prefix of length $`O(L)`$. Write $`p`$ for the probability of holding the other side at its end. To bound $`p`$, append $`L`$ offers on that other side. For each of the $`r`$ offers in turn use it as target, testing immediately before and after it. Each has $`P\ge p`$ because a path ending the short run on the other side stayed there throughout. The first switch to $`G`$ in the run is unique, so the $`r`$ events $`F`$ are disjoint. Each requires holding an incumbent from before the appended run at its end. Hence
+*Two looks force switching even in short runs.* Consider any run of $`r`$ offers on side $`H`$ following a nonempty prefix of length $`O(L)`$. Write $`p`$ for the probability of holding the other side at its end. To bound $`p`$, append $`L`$ offers on that other side. For each of the $`r`$ offers in turn use it as target, testing immediately before and after it. Each has $`P\ge p`$ because a path ending the short run on the other side stayed there throughout. The first switch to $`H`$ in the run is unique, so the $`r`$ events $`F`$ are disjoint. Each requires holding an incumbent from before the appended run at its end. Hence
 
 ```math
 r(p-O(\delta))\le D\,O(m^{-1/2})=O(1),\qquad p=O(\delta).
@@ -608,7 +608,7 @@ r(p-O(\delta))\le D\,O(m^{-1/2})=O(1),\qquad p=O(\delta).
 
 The appended run is used only in these separate attacks. The probability $`p`$ at the short cutoff is the same with any continuation.
 
-*Four targets per side.* Take the common prefix $`(A^r B^r)^4`$ of length $`T=8r`$. For each $`G\in\{A,B\}`$ separately append $`L`$ offers opposite to $`G`$, regardless of the incumbent. In this fixed string number the four $`G`$ runs of the prefix from one to four. For $`i=1,2,3`$ let $`Y_i`$ indicate holding $`G`$ at the end of the opposite run between $`G`$ runs $`i`$ and $`i+1`$. Each has probability $`O(\delta)`$ of being one by the short-run estimate.
+*Four targets per side.* Take the common prefix $`(A^r B^r)^4`$ of length $`T=8r`$. For each $`G\in\{A,B\}`$ separately append $`L`$ offers opposite to $`G`$, regardless of the incumbent. In this fixed string number the four $`G`$ runs of the prefix from one to four. For $`i=1,2,3`$ let $`Y_i`$ indicate holding $`G`$ at the end of the opposite run between $`G`$ runs $`i`$ and $`i+1`$. Applying the short-run estimate with $`H`$ opposite to $`G`$ gives $`\mathbb{P}(Y_i=1)=O(\delta)`$ for each $`i`$.
 
 Target the first offer of each $`G`$ run in turn. Use exactly the two tests shown for that target, in chronological order. In every row $`F`$ also requires ending the appended run on $`G`$.
 
