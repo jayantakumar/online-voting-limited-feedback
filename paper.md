@@ -1213,9 +1213,9 @@ For pairwise ballots the timing separation is strict in the worst case over elec
 
 1. Determine the leading constant of full-feedback welfare distortion. The two-bloc family attains $`\kappa`$ for even electorates and the uniform upper coefficient is $`\rho`$. Which other streams can force a larger coefficient?
 
-2. For two voters and each fixed budget $`k\ge3`$, determine the leading coefficient of $`\sqrt m`$ both for hidden dates fixed in advance and for adaptively chosen hidden dates. Can the $`O(m^{1/4})`$ errors in the lower bounds of [(5)](#equation-5) be reduced to $`O(1)`$? Can the dependence on $`n`$ in Theorem [9](#thm-many) be improved, even for a single look?
+2. For two voters, can the $`O(m^{1/4})`$ errors in the lower bounds of [(5)](#equation-5) be reduced to $`O(1)`$? For each fixed budget $`k\ge3`$, determine the leading coefficient of $`\sqrt m`$ for hidden dates fixed in advance and for adaptively chosen dates. More generally, can the proposer ever increase the leading constant by adapting the dates to earlier observations? Theorem [9](#thm-many) gives the same order in both models for every fixed electorate size.
 
-3. Beyond the two cases in [(5)](#equation-5), can choosing observation dates adaptively improve the leading constant over dates fixed secretly in advance? Theorem [9](#thm-many) gives the same order in both models.
+3. Can the dependence on $`n`$ in Theorem [9](#thm-many) be improved, even for a single look?
 
 4. Is the pairwise metric optimum with one hidden look strictly below $`5`$? The present interval is $`[13/3,5]`$. The lengths used in the lower bound grow rapidly with $`n`$, which also leaves a finite-horizon question.
 
