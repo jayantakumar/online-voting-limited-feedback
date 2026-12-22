@@ -1,6 +1,6 @@
 # Online Voting with Limited Adversarial Feedback
 
-Anonymous working paper · 21 December 2026 · Fourth revision
+Anonymous working paper · 22 December 2026 · Fifth revision
 
 [PDF](paper.pdf) · [HTML for download](paper.html) · [LaTeX](paper.tex) · [Review notes](REVIEW.md)
 
@@ -30,7 +30,7 @@ Anonymous working paper · 21 December 2026 · Fourth revision
 
 ## Abstract
 
-An online voting rule must keep the incumbent or replace it with the newcomer. How much does a proposer gain by seeing past decisions? With strict rankings and unit-sum utilities committed on arrival, we show that one observation at a hidden time forces welfare distortion $`\Omega(\sqrt m)`$ for $`m`$ arrivals, even with two voters. For $`n\ge2`$ voters and any budget of $`k\ge1`$ hidden observations we give an upper bound $`\min\{m,O(n2^{k/2}\sqrt m)\}`$. For fixed $`n`$ we determine the order for every $`1\le k\lt m`$. With $`k_0=(\log_2 m)/3`$, it is $`2^{k/2}\sqrt m`$ for $`k\le k_0`$ and $`m^{2/3}(1+k-k_0)^{1/3}`$ for $`k\gt k_0`$. The lower bounds hold even for hidden dates fixed in advance. Thus the ratio to $`\sqrt m`$ diverges exactly when $`k`$ tends to infinity. A fixed increase in the exponent requires and is implied by $`k=\Omega(\log m)`$. Publicly scheduled observations permit distortion at most $`n(k+1)`$. Full feedback gives $`\Theta(m)`$ with an upper bound of $`(0.83629+o(1))m`$. A delay of $`d`$ rounds gives $`\Theta_n(\lceil m/(d+1)\rceil )`$. With metric costs and pairwise ballots, a single public observation or a delay of half the horizon permits $`4-3/n`$. In the worst case over electorates and horizons, $`k`$ hidden observations force at least $`5-2/(2k+1)`$. Under sublinear delays the worst case over electorates tends to $`5`$ as the horizon grows.
+An online voting rule must keep the incumbent or replace it with the newcomer. How much does a proposer gain by seeing past decisions? With strict rankings and unit-sum utilities committed on arrival, we show that one observation at a hidden time forces welfare distortion $`\Omega(\sqrt m)`$ for $`m`$ arrivals, even with two voters. For two voters the sharp leading coefficients of $`\sqrt m`$ are $`\sqrt2`$ for one hidden observation and $`2\sqrt2`$ for two. For $`n\ge2`$ voters and any budget of $`k\ge1`$ hidden observations we give an upper bound $`\min\{m,O(n2^{k/2}\sqrt m)\}`$. For fixed $`n`$ we determine the order for every $`1\le k\lt m`$. With $`k_0=(\log_2 m)/3`$, it is $`2^{k/2}\sqrt m`$ for $`k\le k_0`$ and $`m^{2/3}(1+k-k_0)^{1/3}`$ for $`k\gt k_0`$. The lower bounds hold even for hidden dates fixed in advance. Thus the ratio to $`\sqrt m`$ diverges exactly when $`k`$ tends to infinity. A fixed increase in the exponent requires and is implied by $`k=\Omega(\log m)`$. Publicly scheduled observations permit distortion at most $`n(k+1)`$. Full feedback gives $`\Theta(m)`$ with an upper bound of $`(0.83629+o(1))m`$. A delay of $`d`$ rounds gives $`\Theta_n(\lceil m/(d+1)\rceil )`$. With metric costs and pairwise ballots, a single public observation or a delay of half the horizon permits $`4-3/n`$. In the worst case over electorates and horizons, $`k`$ hidden observations force at least $`5-2/(2k+1)`$. Under sublinear delays the worst case over electorates tends to $`5`$ as the horizon grows.
 
 <a name="section-1"></a>
 
@@ -42,11 +42,13 @@ Two recent papers study this online voting model. Ghasemi, Seddighin and Seddigh
 
 #### An observation can matter even with two voters.
 
-Without feedback, following a uniformly chosen voter's favourite guarantees welfare distortion at most $`n`$. One publicly scheduled disclosure permits at most $`2n`$. If only the proposer knows when it will observe the incumbent, one disclosure raises the optimal distortion to order $`\sqrt m`$ for fixed $`n`$. Could a second observation raise the exponent again? We show that even an adaptively timed second observation leaves the exponent unchanged. For two voters and two observations we obtain
+Without feedback, following a uniformly chosen voter's favourite guarantees welfare distortion at most $`n`$. One publicly scheduled disclosure permits at most $`2n`$. If only the proposer knows when it will observe the incumbent, one disclosure raises the optimal distortion to order $`\sqrt m`$ for fixed $`n`$. For two voters a second hidden observation doubles the leading term. We prove
 
 ```math
-\sqrt{m/2}-O(\log m)\ \le\ U_2(2,m)\ \le\ \frac{\sqrt{225+64m}-13}{2}.
+\lim_{m\to\infty}\frac{U_1(2,m)}{\sqrt m}=\sqrt2,\qquad \lim_{m\to\infty}\frac{U_2(2,m)}{\sqrt m}=2\sqrt2 .
 ```
+
+Both constants hold even if the proposer must choose its hidden dates before play. Only its offers need to respond to the observed decisions.
 
 The same order holds for every fixed positive observation budget. Theorem [9](#thm-many) determines when this changes. For example, $`\lceil \log_2\log_2 m\rceil`$ hidden looks raise the order to $`\sqrt{m\log m}`$, while $`\lfloor (\log_2 m)/3\rfloor`$ raise it to $`m^{2/3}`$. Table [1](#tab-summary) records the dependence on the parameters.
 
@@ -57,7 +59,8 @@ The same order holds for every fixed positive observation budget. Theorem [9](#t
 | None | $`\Omega(\min\{n,\sqrt m\})`$ | $`\min\{n,O(\sqrt{m\log m})\}`$ |
 | $`k`$ public times | $`\Omega(\min\{n,\sqrt m\})`$ | $`\min\{m,n(k+1)\}`$ |
 | One hidden time | $`\Omega(\sqrt m)`$ | $`\min\{m,O(n\sqrt m)\}`$ |
-| Two hidden times, $`n=2`$ | $`\sqrt{m/2}-O(\log m)`$ | $`4\sqrt m+O(1)`$ |
+| One hidden time, $`n=2`$ | $`\sqrt{2m}-O(m^{1/4})`$ | $`\sqrt{2m}+O(1)`$ |
+| Two hidden times, $`n=2`$ | $`\sqrt{8m}-O(m^{1/4})`$ | $`\sqrt{8m}+O(1)`$ |
 | $`1\le k\le(\log_2 m)/3`$ hidden | $`\Omega(2^{k/2}\sqrt m)`$ | $`\min\{m,O(n2^{k/2}\sqrt m)\}`$ |
 | $`(\log_2 m)/3\lt  k\lt m`$ hidden | $`\Omega(m^{2/3}\lambda^{1/3})`$ | $`\min\{m,O(nm^{2/3}\lambda^{1/3})\}`$ |
 | Delay $`d`$, $`R=\lceil m/(d+1)\rceil`$ | $`\Omega(R)`$ | $`\min\{m,nR\}`$ |
@@ -397,15 +400,17 @@ With $`b=\lceil n/2\rceil`$, the optimal welfare distortion satisfies
 \sqrt{bm/n}-O(\log m)\ \le\ U_k(n,m)\ \le\ \min\{m,1+\xi\} \le\ \min\{m,1+\sqrt{2^{k+1}n(n-1)m}\}.
 ```
 
-The lower estimate is asymptotic as $`m\to\infty`$, with an absolute error constant. In particular $`U_k(n,m)=\Theta_{n,k}(\sqrt m)`$ for fixed $`n\ge2`$ and fixed $`k\ge1`$. For two voters and two hidden looks,
+The lower estimate is asymptotic as $`m\to\infty`$, with an absolute error constant. In particular $`U_k(n,m)=\Theta_{n,k}(\sqrt m)`$ for fixed $`n\ge2`$ and fixed $`k\ge1`$. For two voters we have the sharper estimates
 
 <a name="equation-5"></a>
 
 ```math
-\sqrt{m/2}-O(\log m)\ \le\ U_2(2,m)\ \le\ \frac{\sqrt{225+64m}-13}{2}.\tag{5}
+\begin{aligned} \sqrt{2m}-O(m^{1/4})&\le U_1(2,m)\le\frac{1+\sqrt{1+8m}}2,\\ \sqrt{8m}-O(m^{1/4})&\le U_2(2,m)\le\frac{\sqrt{49+32m}-5}2. \end{aligned}\tag{5}
 ```
 
-**Lower bound in Theorem [7](#thm-one).**
+The respective upper bounds in [(5)](#equation-5) hold for $`m\ge21`$ and $`m\ge15`$. The lower bounds hold even for dates fixed secretly before play.
+
+**General lower bound in Theorem [7](#thm-one).**
 
 One look suffices. Fix a rule with finite guarantee $`D`$ and consider the fixed ranking stream with $`c_1`$ on side $`0`$ and every later arrival on side $`1`$ as defined in Section [3.3](#sec-attack). On this stream set
 
@@ -499,7 +504,7 @@ For clarity, write $`h`$ for the number of looks strictly before the marked inte
 
 Suppose there are two looks on the baseline and the favourite of $`v`$ appears after the first and by the second. We can require $`0`$ at the last $`v`$-record of the first interval, then $`1`$ at the last $`v`$-record of the middle interval, then $`1`$ at the last $`v`$-record of the actual suffix. An interval with no new $`v`$-record simply preserves the required state. If the favourite appears in the first or third interval, the analogous sufficient patterns are $`111`$ and $`001`$. There are at most three required outcomes, so the success probability is at least $`1/8`$.
 
-**Upper bound in Theorem [7](#thm-one).**
+**General upper bound in Theorem [7](#thm-one).**
 
 With $`\xi`$ and $`\alpha`$ from [(4)](#equation-4), choose the randomized mode with probability
 
@@ -519,7 +524,108 @@ The optimum may differ on the two modes. To account for this, bound the excess o
 \begin{aligned} \mathbb{E}[\mathrm{OPT}-(1+\xi)\mathrm{ALG}] &\le (1-\eta)\left(O-\frac{1+\xi}{m}\right) +\eta\left(n-1-\xi W_{\rm rand}\right)\\ &\le \eta\left(n-1- \frac{\alpha \xi^2+(n-(n-1)\alpha)\xi}{nm}\right)=0 . \end{aligned}
 ```
 
-The coefficient of $`O`$ cancels by the choice of $`\eta`$, and the last equality uses [(4)](#equation-4). The argument holds for every adversary seed. Dropping the positive linear term in [(4)](#equation-4) gives the simpler upper estimate. The reservoir rule supplies the cap $`m`$. For $`n=k=2`$, $`\alpha=1/8`$ and $`\xi^2+15\xi=16m`$, giving [(5)](#equation-5).
+The coefficient of $`O`$ cancels by the choice of $`\eta`$, and the last equality uses [(4)](#equation-4). The argument holds for every adversary seed. Dropping the positive linear term in [(4)](#equation-4) gives the simpler upper estimate. The reservoir rule supplies the cap $`m`$. For two voters we refine the accounting below.
+
+□
+
+#### Sharp constants for two voters.
+
+The two modes above give the sharp upper bounds. The key is to charge the randomized mode for changing the stream only when the proposer actually sees a different incumbent. For the lower bound, one hidden observation can identify which of two opposite continuations to use. A second can then test whether the rule still holds the same candidate. We will force four disjoint ways of retaining a valuable offer for each voter. Together they require a survival probability of about $`8/D`$, while the tests cap it at about $`D/m`$.
+
+**Upper bounds in [(5)](#equation-5).**
+
+Take $`k\in\{1,2\}`$ and fix the adversary's seed. Write $`O`$ for the baseline optimum and $`\eta`$ for the probability of randomized mode. On the fixed baseline stream, consider any one of the at most $`k`$ looks. The baseline incumbent is a favourite of at least one voter. The randomized mode can differ only if it chose the other voter and that voter's latest record bit is one. This has probability at most $`1/4`$. Up to the first disagreement all offers and look dates are those on the baseline stream. A union bound on that fixed stream therefore bounds the unconditional probability of any disagreement by $`k\eta/4`$. This argument does not condition a bit on previous agreement.
+
+With no disagreement the excess $`\mathrm{OPT}-\mathrm{ALG}`$ is at most $`O-1/m`$. On every path it is at most one. Set $`a_k=2^{k+2}`$ and $`q_k=ka_k/4`$. The preceding estimates and Lemma [8](#lem-match) give
+
+```math
+\begin{aligned} \mathbb{E}[\mathrm{OPT}-\mathrm{ALG}]&\le (1-k\eta/4)(O-1/m)+k\eta/4,\\ \mathbb{E}[\mathrm{ALG}]&\ge (1-2\eta/a_k)/m+\eta O/a_k . \end{aligned}
+```
+
+If $`O-1/m\gt 1`$, the first inequality follows directly from the pathwise bound. The second uses the same average over both voters as in the general upper bound.
+
+Let $`z`$ be the positive root of $`z^2+(q_k-1)z=q_km`$ and take $`\eta=a_k/(z+q_k)`$. This is at most one for $`m\ge21`$ when $`k=1`$ and $`m\ge15`$ when $`k=2`$. Since $`1-k\eta/4=z\eta/a_k`$, subtraction cancels $`O`$ and gives
+
+```math
+\mathbb{E}[\mathrm{OPT}-(1+z)\mathrm{ALG}]\le \frac{q_km-z^2-(q_k-1)z}{m(z+q_k)}=0 .
+```
+
+Substituting $`q_1=2`$ and $`q_2=8`$ proves the two upper bounds.
+
+□
+
+**Lower bounds in [(5)](#equation-5).**
+
+Fix $`k\in\{1,2\}`$ and a rule with guarantee $`D\le3\sqrt m`$. Larger guarantees already satisfy the claim. Call the two voters and their respective sides $`A,B`$, using the rankings of Section [3.3](#sec-attack). Put
+
+```math
+r=\lceil m^{1/4}\rceil ,\qquad L=\lceil m^{3/4}\rceil ,\qquad \delta=m^{-1/4}.
+```
+
+All tests take place within $`O(L)`$ rounds. Each adversary fixes its own dates before play. It can ignore unused observations. We compare several adversaries on the same ordinal prefixes by using the same private seed throughout.
+
+*How long can an old incumbent survive?* Consider a fixed string of sides of length $`O(L)`$ followed by $`L`$ consecutive offers on one side. The prefix can also contain joint records. Let $`p_j`$ be the probability that the incumbent after $`j`$ of the offers predates the run. For each $`j=1,\ldots,L`$, use a separate look just before offer $`j`$. Use tiny utilities on the prefix and earlier offers. At date $`t`$ give $`e(m+t)`$ to the voter on the indicated side and $`e(m-t)`$ to the other, using the increasing value for both on joint records. If the incumbent predates the run, give offer $`j`$ value tending to one for its side and use the opposite-side suffix of Section [3.3](#sec-attack). Otherwise complete both sums nearly uniformly as in the proof of Theorem [7](#thm-one).
+
+Acceptance on the first branch has unconditional probability $`p_{j-1}-p_j`$. All other outputs have limiting welfare $`O(1/m)`$ since $`m-O(L)`$ slots remain. Letting $`e\downarrow0`$ gives
+
+```math
+p_{j-1}/D\le p_{j-1}-p_j+O(1/m),\qquad p_L\le \exp(-L/D)+O(D/m)=O(m^{-1/2}).
+```
+
+We will use this estimate only on fixed streams, including fixed continuations considered separately for each possible side.
+
+*A sharper test of retention.* Start with a fixed string of sides of length $`T=O(L)`$. In the two-look case observe the incumbent at $`T`$ and append $`L`$ offers opposite to its side. In the one-look case designate side $`A`$ in advance and append $`L`$ offers on $`B`$ without observing at $`T`$. Let $`s_j`$ be the probability of holding the designated side after $`j`$ appended offers, where in the two-look case the designated side is the one observed at $`T`$. A path counted by $`s_j`$ has kept its incumbent from $`T`$.
+
+For each $`j`$ test just before appended offer $`j`$, at the common date $`T+j-1`$. If this coincides with the first look, use its signal again. Use the same tiny prefix and the same valuable offer on retention as above. We need the contribution of all other outputs to be at most $`(1+O(\delta))/m`$. A nearly uniform completion for both voters gives twice the desired leading term. We instead separate their payments in time.
+
+On failure of the retention test, starting at $`t=T+j`$, give $`L`$ joint records followed by $`B`$ offers to the horizon. During the joint records give $`B`$ tiny increasing values $`e(m+i)`$ at date $`i`$. During the $`B`$ offers give $`A`$ tiny decreasing values $`e(m-i)`$. For each voter spread the rest of her budget equally over her own payment interval, the joint records for $`A`$ and the final offers for $`B`$, with the centred increasing perturbation used above. This accounts for all tiny values, including future ones. For small $`e`$ the rankings are strict as claimed.
+
+An output predating the final $`B`$ run has limiting welfare at most $`1/L`$. For each of at most two possible prefix orientations, extend the corresponding fixed ordinal prefix by this completion. The preceding estimate on the first $`L`$ final $`B`$ offers bounds the probability of such an old output by $`O(m^{-1/2})`$. The failed paths with that orientation are a subset of the paths on this fixed stream under the same seed. Thus the total contribution from old outputs is $`O(m^{-1/2}/L)=O(\delta/m)`$, without conditioning on either signal. Every remaining output on failure has limiting welfare at most $`1/(m-t-L+1)`$. On retention every output except the valuable offer has limiting welfare at most $`1/(m-t)`$. Both bounds are $`(1+O(\delta))/m`$.
+
+With this completion, the two upper bounds on ordinary outputs apply on disjoint events of total probability at most one. The probability of retention and acceptance together is $`s_{j-1}-s_j`$. The guarantee and geometric iteration now give
+
+```math
+\frac{s_{j-1}}{D}\le s_{j-1}-s_j+\frac{1+O(\delta)}m,\qquad D s_L\le D\exp(-L/D)+(1+O(\delta))\frac{D^2}{m}.
+```
+
+The exponential term is $`o(\delta)`$. It remains to force $`D s_L`$ to be at least $`2-O(\delta)`$ or $`8-O(\delta)`$ respectively.
+
+*Paying for a target.* The remaining attacks use fixed reference strings of sides. A target is a specified offer on side $`G`$. Each test before the target requires the opposite side. Each test at or after it requires $`G`$. At the first failed test, or at the end of the reference string, complete both sums nearly uniformly over the remaining $`m-O(L)`$ dates. Until stopping, use tiny values except that the target and every subsequent $`G`$ offer have value $`u+et`$ for $`G`$, with $`u=1/(8r)`$. There will be at most $`4r`$ such offers. These values preserve all prefix rankings and leave at least $`1/2-O(m^2e)`$ per voter. The completed values lie strictly between the tiny and large values for small $`e`$ and large $`m`$.
+
+Write $`P`$ for the probability of passing all tests before the target and $`F`$ for the event on the fixed reference of passing every test and ending the string on $`G`$. The reference ends before the nearly uniform completion. We use its final side only in the analysis, with no extra observation. A failed test after the target leaves the incumbent on the opposite side. Thus an output of large value requires $`F`$ by irreversibility and coupling. The optimum is at least $`u`$ whenever the target is reached. Letting $`e\downarrow0`$ in $`uP\le D(u\mathbb{P}(F)+O(1/m))`$ yields
+
+```math
+D\mathbb{P}(F)\ge P-O(Dr/m)=P-O(\delta).
+```
+
+*One look.* Use $`A B^L A B^L`$, where an exponent denotes repetition, and take $`T`$ just after the second $`A`$. For each $`A`$ offer in turn make it the target and look at the end of the first $`B`$ run. The first target requires $`A`$ there and the second requires $`B`$. The first has $`P=1`$ and the second has $`P\ge1-O(m^{-1/2})`$ by the old-incumbent estimate. The two events $`F`$ are disjoint and both end on $`A`$. This proves $`D s_L\ge2-O(\delta)`$.
+
+*Two looks force switching even in short runs.* Consider any run of $`r`$ offers on side $`G`$ following a nonempty prefix of length $`O(L)`$. Write $`p`$ for the probability of holding the other side at its end. To bound $`p`$, append $`L`$ offers on that other side. For each of the $`r`$ offers in turn use it as target, testing immediately before and after it. Each has $`P\ge p`$ because a path ending the short run on the other side stayed there throughout. The first switch to $`G`$ in the run is unique, so the $`r`$ events $`F`$ are disjoint. Each requires holding an incumbent from before the appended run at its end. Hence
+
+```math
+r(p-O(\delta))\le D\,O(m^{-1/2})=O(1),\qquad p=O(\delta).
+```
+
+The appended run is used only in these separate attacks. The probability $`p`$ at the short cutoff is the same with any continuation.
+
+*Four targets per side.* Take the common prefix $`(A^r B^r)^4`$ of length $`T=8r`$. For each $`G\in\{A,B\}`$ separately append $`L`$ offers opposite to $`G`$, regardless of the incumbent. In this fixed string number the four $`G`$ runs of the prefix from one to four. For $`i=1,2,3`$ let $`Y_i`$ indicate holding $`G`$ at the end of the opposite run between $`G`$ runs $`i`$ and $`i+1`$. Each has probability $`O(\delta)`$ of being one by the short-run estimate.
+
+Target the first offer of each $`G`$ run in turn. Use exactly the two tests shown for that target, in chronological order. In every row $`F`$ also requires ending the appended run on $`G`$.
+
+| Target run | Tests before target | Tests from target onward |
+| --- | --- | --- |
+| $`1`$ | None | $`Y_1=1,\ Y_2=1`$ |
+| $`2`$ | $`Y_1=0`$ | $`Y_2=1`$ |
+| $`3`$ | $`Y_2=0`$ | $`Y_3=1`$ |
+| $`4`$ | $`Y_2=0,\ Y_3=0`$ | None |
+
+
+
+Each row has at most two tests before the target. A union bound gives $`P\ge1-O(\delta)`$ in every row. The value of $`Y_2`$ separates the first two rows from the last two. Within each pair the other test separates the rows. The four disjoint events therefore require probability at least $`(4-O(\delta))/D`$ of ending on $`G`$ in this fixed string.
+
+Finally, ending on $`G`$ forces the incumbent at $`T`$ to be on $`G`$, since the appended run offers only the other side. On exactly those prefix histories the reference that observes at $`T`$ chooses this same continuation. Consequently the two fixed-string terminal events are disjoint under the shared seed, and their probabilities add to $`s_L`$. The target attacks used their two looks at the separators. Only the separate retention tests observed at $`T`$ and $`T+j-1`$. We conclude that $`D s_L\ge8-O(\delta)`$.
+
+Combining each estimate with the sharper retention bound gives $`D^2/m\ge q_k-O(\delta)`$ for $`q_1=2`$ and $`q_2=8`$. Taking square roots proves [(5)](#equation-5).
 
 □
 
@@ -1107,9 +1213,9 @@ For pairwise ballots the timing separation is strict in the worst case over elec
 
 1. Determine the leading constant of full-feedback welfare distortion. The two-bloc family attains $`\kappa`$ for even electorates and the uniform upper coefficient is $`\rho`$. Which other streams can force a larger coefficient?
 
-2. For two voters and two hidden looks, narrow the gap between the leading coefficients $`1/\sqrt2`$ and $`4`$ in [(5)](#equation-5). Can the dependence on $`n`$ in Theorem [9](#thm-many) be improved, even for a single look?
+2. For two voters, determine the leading coefficient of $`\sqrt m`$ for three or more fixed hidden looks. Can the $`O(m^{1/4})`$ errors in the lower bounds of [(5)](#equation-5) be reduced to $`O(1)`$? Can the dependence on $`n`$ in Theorem [9](#thm-many) be improved, even for a single look?
 
-3. For fixed $`n`$, can choosing observation dates adaptively improve the leading constant over dates fixed secretly in advance? Theorem [9](#thm-many) gives the same order in both models.
+3. Beyond the two cases in [(5)](#equation-5), can choosing observation dates adaptively improve the leading constant over dates fixed secretly in advance? Theorem [9](#thm-many) gives the same order in both models.
 
 4. Is the pairwise metric optimum with one hidden look strictly below $`5`$? The present interval is $`[13/3,5]`$. The lengths used in the lower bound grow rapidly with $`n`$, which also leaves a finite-horizon question.
 
@@ -1119,7 +1225,7 @@ For pairwise ballots the timing separation is strict in the worst case over elec
 
 #### Reproducibility and provenance.
 
-`verify_welfare.py` checks the attacks at every test date for small horizons, the coupling, Table [2](#tab-num), metric comparisons and midpoint examples. `check_hidden_looks.py` tests Lemma [8](#lem-match) and Section 3.2. `check_growing_looks.py` checks finite instances of target disjointness, the look budget, utility completion and the probabilities of prescribed bit patterns in Theorem [9](#thm-many). Assuming [(19)](#equation-19) and [(20)](#equation-20), `check_long_delay.py` tests the subsequent cost inequality by linear programming for $`2\le n\le12`$. It does not simulate voting or timing. These finite checks do not prove the theorems. The draft, arguments and checks were developed with Claude (Anthropic) and OpenAI Codex, including AI subagents. Independent human verification and author approval are pending.
+`verify_welfare.py` checks the attacks at every test date for small horizons, the coupling, Table [2](#tab-num), metric comparisons and midpoint examples. `check_hidden_looks.py` tests Lemma [8](#lem-match) and Section 3.2. `check_two_voters.py` checks the two-voter target events, observation dates, utility assignments and upper-bound calculation in [(5)](#equation-5). `check_growing_looks.py` checks finite instances of target disjointness, the look budget, utility completion and the probabilities of prescribed bit patterns in Theorem [9](#thm-many). Assuming [(19)](#equation-19) and [(20)](#equation-20), `check_long_delay.py` tests the subsequent cost inequality by linear programming for $`2\le n\le12`$. It does not simulate voting or timing. These finite checks do not prove the theorems. The draft, arguments and checks were developed with Claude (Anthropic) and OpenAI Codex, including AI subagents. Independent human verification and author approval are pending.
 
 <a name="references"></a>
 

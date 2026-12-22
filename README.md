@@ -1,10 +1,21 @@
 # Online Voting with Limited Adversarial Feedback
 
-**Anonymous working paper · Fourth revision · 21 December 2026 · Awaiting independent review**
+**Anonymous working paper · Fifth revision · 22 December 2026 · Awaiting independent review**
 
 **[Read the full paper on GitHub](paper.md)** · [PDF](paper.pdf) · [Offline HTML](paper.html) · [LaTeX](paper.tex) · [Review notes](REVIEW.md)
 
 The Markdown edition includes the proofs, cross-references, tables, and figure. For a standalone reading view, download [paper.html](paper.html) using **Download raw file** and open it in a modern browser. Its contents, MathML, and diagram work offline. The source for all three editions is [paper.tex](paper.tex) at the same commit.
+
+## How much does a second hidden observation cost?
+
+For two voters, a second hidden observation **doubles the leading term**. [Theorem 7, equation (5)](paper.md#equation-5) gives
+
+```math
+  \lim_{m\to\infty}\frac{U_1(2,m)}{\sqrt m}=\sqrt2,\qquad
+  \lim_{m\to\infty}\frac{U_2(2,m)}{\sqrt m}=2\sqrt2 .
+```
+
+Both limits hold when the proposer chooses the dates secretly in advance or can adapt the second date. In the two-look lower bound the first observation tells the proposer which side to oppose. Four disjoint target events for each side force a survival probability of at least $(8-o(1))/D$ for a rule with distortion $D$. The second observation lets the proposer test that survival, bounding it above by $(1+o(1))D/m$ in the relevant range. See the [review notes](REVIEW.md#priority-checks) for the distinction between the separate tests and the [finite checks](two_voters.txt).
 
 ## When does feedback change the answer?
 
@@ -15,7 +26,7 @@ For a fixed electorate of $n\ge2$ voters and $m$ candidates, [Theorem 9](paper.m
 - The ratio of optimal welfare distortion to $\sqrt m$ tends to infinity exactly when $k$ tends to infinity. Even $k=\lceil\log_2\log_2 m\rceil$ raises the order to $\sqrt{m\log m}$.
 - Distortion is eventually at least $m^{1/2+\epsilon}$ for some fixed $\epsilon>0$ exactly when $k=\Omega(\log m)$.
 
-Write $k_0=(\log_2 m)/3$. The fourth revision proposes matching bounds over the full range of budgets.
+Write $k_0=(\log_2 m)/3$. Theorem 9 gives matching bounds over the full range of budgets.
 
 | Hidden observations | Optimal order for fixed $n$ |
 | --- | --- |
@@ -30,14 +41,13 @@ The lower bound uses a schedule that the proposer can fix secretly before play. 
 
 | Question | Result in this draft | Location |
 | --- | --- | --- |
-| What happens with two voters and two hidden observations? | The leading coefficient of $\sqrt m$ lies between $1/\sqrt 2$ and $4$ asymptotically. | [Theorem 7](paper.md#thm-one) |
 | What if disclosure dates are public? | At most $\min\{m,n(k+1)\}$ for welfare. | [Theorem 10](paper.md#thm-wdelay) |
 | What can full feedback cost? | Welfare distortion has order $m$. The uniform upper coefficient is about 0.83629. | [Theorem 2](paper.md#thm-main) |
 | What changes under pairwise metric voting? | A single public look permits at most $4-3/n$. One hidden look forces at least $13/3$ in the worst case over electorates and horizons. | [Theorem 13](paper.md#thm-klooks) and [Corollary 19](paper.md#cor-public) |
 
 ## Reproduce the checks
 
-Run from the repository root with Python 3.10 or later and Make. The exact checks use only the standard library. They compare fresh output with [welfare and metric checks](verification.txt), [hidden looks](hidden_looks.txt), and [growing budgets](growing_looks.txt).
+Run from the repository root with Python 3.10 or later and Make. The exact checks use only the standard library. They compare fresh output with [welfare and metric checks](verification.txt), [hidden looks](hidden_looks.txt), [two-voter constants](two_voters.txt), and [growing budgets](growing_looks.txt).
 
 ~~~sh
 make check

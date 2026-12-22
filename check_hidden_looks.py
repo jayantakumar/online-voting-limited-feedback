@@ -118,7 +118,7 @@ def coefficient_checks():
 
 
 def root_checks():
-    # For these m the two-voter two-look equation has an integral root.
+    # Test the general bound at n=k=2. The sharper bound has its own check.
     for x in range(1, 200):
         if x*(x+15) % 16:
             continue

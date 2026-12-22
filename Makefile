@@ -17,6 +17,8 @@ check: | build
 	diff -u verification.txt build/verification.txt
 	$(PYTHON) check_hidden_looks.py > build/hidden_looks.txt
 	diff -u hidden_looks.txt build/hidden_looks.txt
+	$(PYTHON) check_two_voters.py > build/two_voters.txt
+	diff -u two_voters.txt build/two_voters.txt
 	$(PYTHON) check_growing_looks.py > build/growing_looks.txt
 	diff -u growing_looks.txt build/growing_looks.txt
 
