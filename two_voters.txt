@@ -1,0 +1,10 @@
+1-look fixed-stream schedules: 30,944
+1-look tight mismatch bounds: 15,784
+2-look fixed-stream schedules: 73,424
+2-look tight mismatch bounds: 8,080
+exact mixture inequalities: 5,928
+exact voter utility vectors: 424
+one-look histories: 10,920
+short-run histories: 2,016
+two-look fixed-continuation histories: 528,384
+All finite checks passed. The asymptotic estimates require the proof.

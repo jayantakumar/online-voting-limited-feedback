@@ -1,0 +1,15 @@
+# Local manuscript builds
+/build/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Local Python environments and machine files
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store

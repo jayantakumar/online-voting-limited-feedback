@@ -1,0 +1,20 @@
+Tree depth 0: 1 boundary words
+Tree depth 1: 2 boundary words
+Tree depth 2: 8 boundary words
+Tree depth 3: 128 boundary words
+Tree depth 4: 32,768 boundary words
+Exhaustive H=1, w=1, d=0, r=1: 24 histories, 16 eligible, 2 successes, 8 skipped
+Exhaustive H=2, w=1, d=1, r=2: 602,176 histories, 1,247,808 eligible, 43,401 successes, 595,968 skipped
+Exhaustive H=2, w=2, d=0, r=2: 40,000 histories, 91,200 eligible, 4,017 successes, 38,400 skipped
+Exhaustive H=3, w=1, d=0, r=1: 864 histories, 1,728 eligible, 104 successes, 864 skipped
+Sampled H=2, w=2, d=2, r=8: 2,000 histories, 12,063 eligible, 148 successes, 12,328 skipped
+Sampled H=3, w=3, d=2, r=13: 2,000 histories, 24,348 eligible, 139 successes, 31,551 skipped
+Budget and horizon inequalities: 1,561 choices, 1,171 with m not a power of eight
+Utility completion: 120 exact profiles
+Exact block probabilities for budgets 1 through 6
+R=1: 84 patterns
+R=2: 1,770 patterns
+R=3: 21,880 patterns
+R=4: 33,868 patterns
+R=5: 51,372 patterns
+All finite checks passed.
