@@ -1,6 +1,6 @@
 # Online Voting with Limited Adversarial Feedback
 
-Anonymous working paper · 22 December 2026 · Fifth revision
+Zeno Sama · 26 December 2026 · Sixth revision
 
 [PDF](paper.pdf) · [HTML for download](paper.html) · [LaTeX](paper.tex) · [Review notes](REVIEW.md)
 
@@ -102,9 +102,9 @@ The adversary knows the rule and all its own previous choices. It has no access 
 
 - An oblivious adversary receives no signals. A fully adaptive adversary sees $`x_1,\ldots,x_{t-1}`$ before choosing $`c_t`$.
 
-- A *look* after round $`s`$ reveals $`x_s`$ alone, before round $`s+1`$. At most $`k`$ looks are permitted. Their times may depend on earlier signals and the adversary's coins. They are hidden from the rule unless a fixed public schedule is specified.
+- A *look* after round $`s`$ reveals $`x_s`$ alone, before round $`s+1`$. The budget $`k`$ is a nonnegative integer. At most $`k`$ looks are permitted. Their times may depend on earlier signals and the adversary's coins. They are hidden from the rule unless a fixed public schedule is specified.
 
-- With delay $`d\ge0`$ the adversary sees $`x_1,\ldots,x_{t-1-d}`$ before $`c_t`$, an empty list if $`t-1-d\lt 1`$.
+- With an integer delay $`d\ge0`$ the adversary sees $`x_1,\ldots,x_{t-1-d}`$ before $`c_t`$, an empty list if $`t-1-d\lt 1`$.
 
 The rule knows $`n`$, $`m`$ and which feedback model applies. In the limited-feedback models it also knows the budget $`k`$ or the delay $`d`$, as applicable. A public schedule supplies the dates in advance. We also consider a proposer that fixes its own dates in advance but keeps them hidden. Under hidden observation the rule receives no notice of the dates or of how many looks have been used. In the metric model the public horizon is denoted by $`T`$.
 
@@ -633,7 +633,7 @@ Combining each estimate with the sharper retention bound gives $`D^2/m\ge q_k-O(
 
 Fix a voter $`v`$ in advance and take $`m=2(k+1)`$. At odd dates offer a record for $`v`$ alone, and at even dates for every other voter. Treat $`c_1`$ as the initial record for all. Look after each even date up to $`2k`$. On the baseline, every look returns the latest candidate. Until date $`2k`$ use the small values $`e(m+t)`$ for the favoured side and $`e(m-t)`$ for the other, as in Section [3.3](#sec-attack). If all looks agree with the baseline, put nearly all of $`v`$'s utility on $`c_{2k+1}`$ and the other voters' on $`c_{2k+2}`$, using the target and suffix formulas there. Thus $`V_v\to1`$ as $`e\downarrow0`$.
 
-At the first different observation, instead complete each voter's remaining sum by nearly equal increasing records as in the lower bound of Theorem [7](#thm-one). There are at least two slots left, so for small $`e`$ every utility of $`v`$ on a deviating path is below $`V_v`$. The test uses only the returned label. Conditional on having chosen $`v`$, agreement at all $`k`$ looks requires $`k`$ successive zero bits, and retaining $`c_{2k+1}`$ then requires a one. The probability is exactly $`2^{-(k+1)}`$. This example concerns the conditional capture probability for this rule. It leaves the optimal dependence of distortion on $`k`$ open.
+At the first different observation, instead complete each voter's remaining sum by nearly equal increasing records as in the lower bound of Theorem [7](#thm-one). There are at least two slots left, so for small $`e`$ every utility of $`v`$ on a deviating path is below $`V_v`$. The test uses only the returned label. Conditional on having chosen $`v`$, agreement at all $`k`$ looks requires $`k`$ successive zero bits, and retaining $`c_{2k+1}`$ then requires a one. The probability is exactly $`2^{-(k+1)}`$. This example concerns the conditional capture probability for this rule. Theorem [9](#thm-many) determines the optimal order of distortion as $`k`$ varies for fixed $`n`$.
 
 <a name="sec-growing"></a>
 
@@ -1225,7 +1225,7 @@ For pairwise ballots the timing separation is strict in the worst case over elec
 
 #### Reproducibility and provenance.
 
-`verify_welfare.py` checks the attacks at every test date for small horizons, the coupling, Table [2](#tab-num), metric comparisons and midpoint examples. `check_hidden_looks.py` tests Lemma [8](#lem-match) and Section 3.2. `check_two_voters.py` checks the two-voter target events, observation dates, utility assignments and upper-bound calculation in [(5)](#equation-5). `check_growing_looks.py` checks finite instances of target disjointness, the look budget, utility completion and the probabilities of prescribed bit patterns in Theorem [9](#thm-many). Assuming [(19)](#equation-19) and [(20)](#equation-20), `check_long_delay.py` tests the subsequent cost inequality by linear programming for $`2\le n\le12`$. It does not simulate voting or timing. These finite checks do not prove the theorems. The draft, arguments and checks were developed with Claude (Anthropic) and OpenAI Codex, including AI subagents. Independent human verification and author approval are pending.
+`verify_welfare.py` checks the attacks at every test date for small horizons, the coupling, Table [2](#tab-num), metric comparisons and midpoint examples. `check_hidden_looks.py` tests Lemma [8](#lem-match) and Section 3.2. `check_two_voters.py` checks the two-voter target events, observation dates, utility assignments and upper-bound calculation in [(5)](#equation-5). `check_growing_looks.py` checks finite instances of target disjointness, the look budget, utility completion and the probabilities of prescribed bit patterns in Theorem [9](#thm-many). Assuming [(19)](#equation-19) and [(20)](#equation-20), `check_long_delay.py` tests the subsequent cost inequality by linear programming for $`2\le n\le12`$. It does not simulate voting or timing. These finite checks do not prove the theorems. The draft, arguments and checks were developed with Claude (Anthropic) and OpenAI Codex, including AI subagents. This working paper awaits independent human verification.
 
 <a name="references"></a>
 

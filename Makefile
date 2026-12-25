@@ -1,6 +1,6 @@
 PYTHON ?= python3
-# Pin pdfTeX timestamps so rebuilds with the same toolchain can be compared.
-export SOURCE_DATE_EPOCH = 1797811200
+# Pin pdfTeX timestamps to the revision date (26 December 2026, 00:00 IST).
+export SOURCE_DATE_EPOCH = 1798223400
 export FORCE_SOURCE_DATE = 1
 export TZ = UTC
 EDITIONS = paper.pdf paper.md paper.html attack.svg

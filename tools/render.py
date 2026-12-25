@@ -371,6 +371,7 @@ class Reader:
         if self.web:
             layout = Path("tools/reader.html").read_text()
             page = (layout.replace("@@TITLE@@", html.escape(title))
+                    .replace("@@AUTHOR@@", html.escape(author))
                     .replace("@@BYLINE@@", html.escape(author + " · " + revision))
                     .replace("@@CONTENTS@@", contents).replace("@@PAPER@@", article))
             return render_math(page)

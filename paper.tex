@@ -28,7 +28,7 @@
 \definecolor{ink}{HTML}{183B53}
 \definecolor{link}{HTML}{12615A}
 \hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
- pdftitle={Online Voting with Limited Adversarial Feedback},pdfauthor={Anonymous}}
+ pdftitle={Online Voting with Limited Adversarial Feedback},pdfauthor={Zeno Sama}}
 \newcommand{\OPT}{\mathrm{OPT}}
 \newcommand{\ALG}{\mathrm{ALG}}
 \newcommand{\ind}{\mathbf 1}
@@ -42,8 +42,8 @@
 \widowpenalty=5000
 \raggedbottom
 \title{\vspace{-1.5em}\color{ink}\bfseries Online Voting with Limited\\Adversarial Feedback}
-\author{Anonymous working paper}
-\date{\small 22 December 2026 \enspace$\cdot$\enspace Fifth revision}
+\author{Zeno Sama}
+\date{\small 26 December 2026 \enspace$\cdot$\enspace Sixth revision}
 \begin{document}
 \maketitle
 
@@ -114,8 +114,8 @@ against every allowed adversary. This compares expectations under the same distr
 The adversary knows the rule and all its own previous choices. It has no access to the rule's private random bits. Its only signal about those bits comes from observing the identities of incumbents.
 \begin{itemize}
 \item An oblivious adversary receives no signals. A fully adaptive adversary sees $x_1,\ldots,x_{t-1}$ before choosing $c_t$.
-\item A \emph{look} after round $s$ reveals $x_s$ alone, before round $s+1$. At most $k$ looks are permitted. Their times may depend on earlier signals and the adversary's coins. They are hidden from the rule unless a fixed public schedule is specified.
-\item With delay $d\ge0$ the adversary sees $x_1,\ldots,x_{t-1-d}$ before $c_t$, an empty list if $t-1-d<1$.
+\item A \emph{look} after round $s$ reveals $x_s$ alone, before round $s+1$. The budget $k$ is a nonnegative integer. At most $k$ looks are permitted. Their times may depend on earlier signals and the adversary's coins. They are hidden from the rule unless a fixed public schedule is specified.
+\item With an integer delay $d\ge0$ the adversary sees $x_1,\ldots,x_{t-1-d}$ before $c_t$, an empty list if $t-1-d<1$.
 \end{itemize}
 The rule knows $n$, $m$ and which feedback model applies. In the limited-feedback models it also knows the budget $k$ or the delay $d$, as applicable. A public schedule supplies the dates in advance. We also consider a proposer that fixes its own dates in advance but keeps them hidden. Under hidden observation the rule receives no notice of the dates or of how many looks have been used. In the metric model the public horizon is denoted by $T$.
 
@@ -545,7 +545,7 @@ Combining each estimate with the sharper retention bound gives $D^2/m\ge q_k-O(\
 \paragraph{Sharpness of the probability in Lemma~\ref{lem:match}.}
 Fix a voter $v$ in advance and take $m=2(k+1)$. At odd dates offer a record for $v$ alone, and at even dates for every other voter. Treat $c_1$ as the initial record for all. Look after each even date up to $2k$. On the baseline, every look returns the latest candidate. Until date $2k$ use the small values $e(m+t)$ for the favoured side and $e(m-t)$ for the other, as in Section~\ref{sec:attack}. If all looks agree with the baseline, put nearly all of $v$'s utility on $c_{2k+1}$ and the other voters' on $c_{2k+2}$, using the target and suffix formulas there. Thus $V_v\to1$ as $e\downarrow0$.
 
-At the first different observation, instead complete each voter's remaining sum by nearly equal increasing records as in the lower bound of Theorem~\ref{thm:one}. There are at least two slots left, so for small $e$ every utility of $v$ on a deviating path is below $V_v$. The test uses only the returned label. Conditional on having chosen $v$, agreement at all $k$ looks requires $k$ successive zero bits, and retaining $c_{2k+1}$ then requires a one. The probability is exactly $2^{-(k+1)}$. This example concerns the conditional capture probability for this rule. It leaves the optimal dependence of distortion on $k$ open.
+At the first different observation, instead complete each voter's remaining sum by nearly equal increasing records as in the lower bound of Theorem~\ref{thm:one}. There are at least two slots left, so for small $e$ every utility of $v$ on a deviating path is below $V_v$. The test uses only the returned label. Conditional on having chosen $v$, agreement at all $k$ looks requires $k$ successive zero bits, and retaining $c_{2k+1}$ then requires a one. The probability is exactly $2^{-(k+1)}$. This example concerns the conditional capture probability for this rule. Theorem~\ref{thm:many} determines the optimal order of distortion as $k$ varies for fixed $n$.
 
 \subsection{When the number of observations grows}\label{sec:growing}
 
@@ -976,7 +976,7 @@ For pairwise ballots the timing separation is strict in the worst case over elec
 \end{enumerate}
 
 \paragraph{Reproducibility and provenance.}
-\texttt{verify\_welfare.py} checks the attacks at every test date for small horizons, the coupling, Table~\ref{tab:num}, metric comparisons and midpoint examples. \texttt{check\_hidden\_looks.py} tests Lemma~\ref{lem:match} and Section~3.2. \texttt{check\_two\_voters.py} checks the two-voter target events, observation dates, utility assignments and upper-bound calculation in \eqref{eq:twovoters}. \texttt{check\_growing\_looks.py} checks finite instances of target disjointness, the look budget, utility completion and the probabilities of prescribed bit patterns in Theorem~\ref{thm:many}. Assuming \eqref{eq:P} and \eqref{eq:R}, \texttt{check\_long\_delay.py} tests the subsequent cost inequality by linear programming for $2\le n\le12$. It does not simulate voting or timing. These finite checks do not prove the theorems. The draft, arguments and checks were developed with Claude (Anthropic) and OpenAI Codex, including AI subagents. Independent human verification and author approval are pending.
+\texttt{verify\_welfare.py} checks the attacks at every test date for small horizons, the coupling, Table~\ref{tab:num}, metric comparisons and midpoint examples. \texttt{check\_hidden\_looks.py} tests Lemma~\ref{lem:match} and Section~3.2. \texttt{check\_two\_voters.py} checks the two-voter target events, observation dates, utility assignments and upper-bound calculation in \eqref{eq:twovoters}. \texttt{check\_growing\_looks.py} checks finite instances of target disjointness, the look budget, utility completion and the probabilities of prescribed bit patterns in Theorem~\ref{thm:many}. Assuming \eqref{eq:P} and \eqref{eq:R}, \texttt{check\_long\_delay.py} tests the subsequent cost inequality by linear programming for $2\le n\le12$. It does not simulate voting or timing. These finite checks do not prove the theorems. The draft, arguments and checks were developed with Claude (Anthropic) and OpenAI Codex, including AI subagents. This working paper awaits independent human verification.
 
 \begingroup
 \small

@@ -1,8 +1,8 @@
-# Review notes for the fifth revision
+# Review notes for the sixth revision
 
-**22 December 2026 · [Manuscript](paper.md) · [Open problems](paper.md#section-6) · [PR discussion](https://github.com/jayantakumar/online-voting-limited-feedback/pull/1)**
+**Zeno Sama · 26 December 2026 · [Manuscript](paper.md) · [Open problems](paper.md#section-6) · [PR discussion](https://github.com/jayantakumar/online-voting-limited-feedback/pull/1)**
 
-This is an AI-assisted working draft. Independent human verification, author approval and a broader literature search remain pending. The [fourth-revision notes](https://github.com/jayantakumar/online-voting-limited-feedback/blob/251d82e53c6e4ebf43d96464c7ff22ff0efcf2f0/REVIEW.md) record earlier feedback. This revision sharpens Theorem 7 and leaves Theorem 9 unchanged.
+This AI-assisted working paper awaits independent human verification. The [fifth revision](https://github.com/jayantakumar/online-voting-limited-feedback/blob/26c8d1419a25b8925fd194e877c2f65035ba6669/REVIEW.md) sharpened Theorem 7. This revision makes the integer timing assumptions explicit and clarifies what Theorem 9 settles. The bounds are unchanged.
 
 ## Priority checks
 
@@ -15,11 +15,11 @@ The proposed limits of $U_k(2,m)/\sqrt m$ are $\sqrt2$ for $k=1$ and $2\sqrt2$ f
 1. **Observation budget.** Each target attack uses at most two separator dates. Ending on a side is a condition checked in the proof. The attack receives no terminal signal. A separate adversary observes at the split and just before the valuable offer. That second date is the same for either signal. The short-run and old-incumbent estimates also use separate adversaries. Verify why hidden dates and a common ordinal prefix allow all these inequalities to constrain the same rule.
 2. **Failed-test welfare.** A uniform completion for both voters would give about $2/m$. Instead one voter receives almost all her utility on $L$ joint records and the other on the final run. Check the $O(m^{-1/2})$ probability of an older incumbent on each fixed continuation. Applying the estimate after conditioning on failure would be unjustified. The subset argument bounds the unconditional contribution by $O(m^{-5/4})$.
 3. **Target eligibility.** Each of the $r$ immediate before-and-after tests in the short-run proof identifies a different first switch. Check the $O(Dr/m)$ loss for each target before summing. Then verify the four rows of the table separately for both orientations of the prefix.
-4. **Upper bound.** Compute the first disagreement on the deterministic baseline stream. A single look differs with probability at most $1/4$ in randomized mode. Conditioning on earlier agreement can bias the bit. Check that the union bound avoids that conditioning and that the estimate for $O-1/m>1$ follows from the pathwise bound. The optimized mixtures are probabilities for $m\ge21$ with one look and $m\ge15$ with two.
+4. **Upper bound.** Compute the first disagreement on the deterministic baseline stream. A single look differs with probability at most $1/4$ in randomized mode. Conditioning on earlier agreement can bias the bit. Check that the union bound avoids that conditioning and that the estimate for $O-1/m\gt 1$ follows from the pathwise bound. The optimized mixtures are probabilities for $m\ge21$ with one look and $m\ge15$ with two.
 
 ### [Theorem 9, growing observation budgets](paper.md#thm-many)
 
-Write $k_0=(\log_2 m)/3$. The claim for fixed $n\ge2$ and **every** $k>k_0$ below $m$ is
+Write $k_0=(\log_2 m)/3$. The claim for fixed $n\ge2$ and **every** $k\gt k_0$ below $m$ is
 
 $$
  U_k(n,m)=\Theta_n\!\left(m^{2/3}(1+k-k_0)^{1/3}\right).
@@ -36,7 +36,7 @@ The order below the threshold remains $\Theta_n(2^{k/2}\sqrt m)$. Outside the tw
 
 ### Other proofs
 
-- [Theorem 7](paper.md#thm-one) uses the attack $A_1$ and a separate adversary for **each** test date $2\le t<m$. They constrain the same survival probabilities $s_t$ because the rule receives no notice of the date. A publicly announced date would allow different behaviour for different tests. In [Lemma 8](paper.md#lem-match), check why matching the observed incumbent also reproduces the next adaptively chosen date.
+- [Theorem 7](paper.md#thm-one) uses the attack $A_1$ and a separate adversary for **each** test date $2\le t\lt m$. They constrain the same survival probabilities $s_t$ because the rule receives no notice of the date. A publicly announced date would allow different behaviour for different tests. In [Lemma 8](paper.md#lem-match), check why matching the observed incumbent also reproduces the next adaptively chosen date.
 - [Theorem 10](paper.md#thm-wdelay) uses independent resets within blocks. Check that the delayed reference may consult $x_M$ while each actual attack only uses available observations.
 - [Theorem 13](paper.md#thm-klooks) and [Lemma 15](paper.md#lem-round) require identical pairwise comparisons under two metrics and a final stream after the last reset. The lower bound takes a worst case over electorates and horizons. Full rankings could distinguish the constructions.
 - [Theorem 17](paper.md#thm-long) separates a suffix optimum from a prefix optimum accessible only through the inherited incumbent. Check both branch costs, especially diagonal terms at finite $n$. [Proposition 18](paper.md#prop-mid) concerns the specified rule and mixing class. A matching lower bound over arbitrary rules remains open.
@@ -47,17 +47,17 @@ Run the [reproduction steps](README.md#reproduce-the-checks) without disabling P
 
 | Log | Scope |
 | --- | --- |
-| [Welfare](verification.txt) | Exact path weights, Table 2, and 140 one-look checks for four rules, every $4\le m\le10$ and each $2\le t<m$. The attack is evaluated separately from the reference curve. The unconditional probability of accepting the valuable offer equals $s_{t-1}-s_t$. Also checks metric transitions and midpoint examples. The counter-rule diagnostics concern the alternative upper bound in the linked third revision. |
+| [Welfare](verification.txt) | Exact path weights, Table 2, and 140 one-look checks for four rules, every $4\le m\le10$ and each $2\le t\lt m$. The attack is evaluated separately from the reference curve. The unconditional probability of accepting the valuable offer equals $s_{t-1}-s_t$. Also checks metric transitions and midpoint examples. The counter-rule diagnostics concern the [alternative upper bound in the third revision](https://github.com/jayantakumar/online-voting-limited-feedback/blob/ce32c5bd32fb6c8f5f2338e43aa04f3d120966a3/paper.tex#L608-L621). |
 | [Hidden observations](hidden_looks.txt) | Section 3.2 comparisons, 39,345 record-pattern and budget combinations through nine arrivals, adaptive continuations, mixture identities and finite recurrence bounds. |
 | [Two-voter constants](two_voters.txt) | 104,368 fixed-stream observation schedules through seven arrivals, 5,928 mixture inequalities, 424 exact utility vectors, 10,920 one-look histories, 2,016 short-run histories and 528,384 histories across the two fixed continuations. The target tests partition terminal successes, and the split selects the required continuation. The short-run examples use three opposite offers for the tail. The script also checks the exact thresholds for the two mixtures. The history counts do not test the retention probability bound or its asymptotic error terms. |
 | [Growing budgets](growing_looks.txt) | 32,907 tree boundary words, 643,064 exhaustive short histories, 4,000 seeded longer histories, 1,561 parameter choices (1,171 away from powers of eight), 120 exact utility completions and 108,974 bit patterns. The checks cover disjointness, fixed schedules, charge counts and the exact ceiling of each extra run length at the assumed distortion limit. Bit-pattern probabilities are compared with $q(1-q)^s/(8R)$, which implies the stated $q/(8eR)$ guarantee. The path checks use small illustrative stages. The tests do not prove the general lower-bound probability estimates or the adaptive conditioning argument. |
 | [Long delay](long_delay.txt) | 88 floating-point relaxations, $2\le n\le12$. They assume the [persistence](paper.md#equation-19) and [refresh](paper.md#equation-20) cost estimates. They test the resulting inequality only. A maximizing subset size can vary under solver ties, so the log records objectives. |
 
-The edition check rebuilds and compares the PDF, Markdown, HTML and SVG. See the [build instructions](README.md#rebuild-the-editions). Licence selection and the author list for citation metadata remain with the owner.
+The edition check rebuilds and compares the PDF, Markdown, HTML and SVG. See the [build instructions](README.md#rebuild-the-editions).
 
 ## Literature and priority
 
-The initial search on 20 December 2026 covered online voting, adaptive adversaries, hidden observations, delayed feedback, pairwise metric distortion, and related sampling and secretary problems. A follow-up focused on growing observation budgets. A targeted web and arXiv check on 22 December 2026 covered online voting distortion, adaptive adversaries, limited feedback and hidden observations. Neither of the two online-voting preprints below gives the two-voter hidden-observation constants. No direct match appeared in the material checked. Indexing delays, alternative terminology and unpublished work limit that conclusion.
+The initial search on 20 December 2026 covered online voting, adaptive adversaries, hidden observations, delayed feedback, pairwise metric distortion, and related sampling and secretary problems. A follow-up focused on growing observation budgets. Targeted web and arXiv searches on 22 and 26 December 2026 covered online voting distortion, adaptive adversaries, limited feedback and hidden observations. Neither of the two online-voting preprints below gives the two-voter hidden-observation constants. No direct match appeared in the material checked. Indexing delays, alternative terminology and unpublished work limit that conclusion.
 
 | Source | Already present | What the revision contributes relative to that source |
 |---|---|---|
