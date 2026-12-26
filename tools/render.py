@@ -1,9 +1,11 @@
+# SPDX-License-Identifier: MIT
 """Build the two reading editions from this manuscript's LaTeX subset.
 
 Run after pdfLaTeX. The .aux file supplies the PDF's numbering. Unsupported
 structures should fail the build instead of disappearing from the paper.
 """
 import base64
+from datetime import datetime
 import html
 import json
 from pathlib import Path
@@ -17,6 +19,12 @@ cites = dict(re.findall(r"^\\bibcite\{(\w+)\}\{(\d+)\}", aux, re.M))
 title = re.search(r"\\bfseries (.+)\}", source)[1].replace(r"\\", " ")
 author = re.search(r"\\author\{(.+)\}", source)[1]
 revision = re.search(r"\\date\{\\small (.+)\}", source)[1].replace(r"\enspace$\cdot$\enspace ", "· ")
+site = "https://jayantakumar.github.io/online-voting-limited-feedback/"
+repo = "https://github.com/jayantakumar/online-voting-limited-feedback"
+license_url = "https://creativecommons.org/licenses/by/4.0/"
+published = datetime.strptime(revision.split(" · ")[0], "%d %B %Y").date()
+description = ("How does adversarial feedback affect online voting? With two voters, "
+               "a second hidden observation doubles the leading term of welfare distortion.")
 body = source.split(r"\maketitle", 1)[1].split(r"\end{document}", 1)[0]
 BT = chr(96)
 equations = []
@@ -47,6 +55,8 @@ def make_figure():
     lines = paths.strip().splitlines()
     if all(line.startswith("<path id=") and line.endswith("/>") for line in lines):
         svg = before + "<defs>\n" + "\n".join(sorted(lines)) + "\n</defs>" + after
+    credit = f"<title>Two-bloc attack</title><desc>Figure by {html.escape(author)}, CC BY 4.0. {license_url}</desc>"
+    svg = svg.replace("<defs>", credit + "\n<defs>", 1)
     Path("build/attack.svg").write_text(svg)
     return base64.b64encode(svg.encode()).decode()
 
@@ -84,6 +94,28 @@ def anchor(key):
     if key.startswith("eq:"):
         return "equation-" + labels[key]
     return key.lower().replace(":", "-")
+
+
+def article_metadata():
+    """Keep the citation, search result, and visible byline in sync."""
+    article = {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": title,
+        "name": title,
+        "description": description,
+        "author": {"@type": "Person", "name": author},
+        "datePublished": published.isoformat(),
+        "inLanguage": "en",
+        "url": site,
+        "mainEntityOfPage": site,
+        "isAccessibleForFree": True,
+        "creativeWorkStatus": "Working paper",
+        "license": license_url,
+        "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf",
+                     "contentUrl": site + "paper.pdf"},
+    }
+    return json.dumps(article, ensure_ascii=False, indent=2).replace("<", r"\u003c")
 
 
 def render_math(page):
@@ -372,11 +404,22 @@ class Reader:
             layout = Path("tools/reader.html").read_text()
             page = (layout.replace("@@TITLE@@", html.escape(title))
                     .replace("@@AUTHOR@@", html.escape(author))
+                    .replace("@@SITE@@", site)
+                    .replace("@@REPO@@", repo)
+                    .replace("@@LICENSE@@", license_url)
+                    .replace("@@DATE@@", published.strftime("%Y/%m/%d"))
+                    .replace("@@DESCRIPTION@@", html.escape(description))
+                    .replace("@@SCHEMA@@", article_metadata())
+                    .replace("@@MIT@@", Path("LICENSES/MIT.txt").read_text().strip())
                     .replace("@@BYLINE@@", html.escape(author + " · " + revision))
                     .replace("@@CONTENTS@@", contents).replace("@@PAPER@@", article))
-            return render_math(page)
+            page = render_math(page)
+            # GitHub Pages passes the included HTML through Liquid.
+            if "{{" in page or "{%" in page or "@@" in page:
+                raise ValueError("Unresolved template marker or Liquid expression in the HTML")
+            return page
         return (f"# {title}\n\n{author} · {revision}\n\n"
-                "[PDF](paper.pdf) · [HTML for download](paper.html) · [LaTeX](paper.tex)"
+                f"[Read online]({site}) · [PDF](paper.pdf) · [HTML for download](paper.html) · [LaTeX](paper.tex)"
                 " · [Review notes](REVIEW.md)\n\n"
                 f"## Contents\n\n{contents}\n\n{article}\n")
 

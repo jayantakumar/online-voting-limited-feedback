@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Numerical test of the cost inequality after the branch estimates.
 Assumes the bounds on persistence and refresh. Does not simulate timing or voting.
 

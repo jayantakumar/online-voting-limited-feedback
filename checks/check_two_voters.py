@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Finite checks for equation (5) in Theorem 7. Python 3.10+, standard library."""
 from collections import Counter
 from fractions import Fraction as F

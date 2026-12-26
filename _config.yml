@@ -1,0 +1,16 @@
+# Publish a single copy of the paper at the project root. Jekyll reads
+# paper.html through index.html without publishing it at a second URL.
+exclude:
+  - build
+  - checks
+  - tools
+  - LICENSES
+  - CITATION.cff
+  - LICENSE
+  - Makefile
+  - README.md
+  - REVIEW.md
+  - attack.svg
+  - paper.html
+  - paper.md
+  - paper.tex

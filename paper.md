@@ -2,7 +2,7 @@
 
 Zeno Sama · 26 December 2026 · Sixth revision
 
-[PDF](paper.pdf) · [HTML for download](paper.html) · [LaTeX](paper.tex) · [Review notes](REVIEW.md)
+[Read online](https://jayantakumar.github.io/online-voting-limited-feedback/) · [PDF](paper.pdf) · [HTML for download](paper.html) · [LaTeX](paper.tex) · [Review notes](REVIEW.md)
 
 ## Contents
 
@@ -1226,6 +1226,8 @@ For pairwise ballots the timing separation is strict in the worst case over elec
 #### Reproducibility and provenance.
 
 `verify_welfare.py` checks the attacks at every test date for small horizons, the coupling, Table [2](#tab-num), metric comparisons and midpoint examples. `check_hidden_looks.py` tests Lemma [8](#lem-match) and Section 3.2. `check_two_voters.py` checks the two-voter target events, observation dates, utility assignments and upper-bound calculation in [(5)](#equation-5). `check_growing_looks.py` checks finite instances of target disjointness, the look budget, utility completion and the probabilities of prescribed bit patterns in Theorem [9](#thm-many). Assuming [(19)](#equation-19) and [(20)](#equation-20), `check_long_delay.py` tests the subsequent cost inequality by linear programming for $`2\le n\le12`$. It does not simulate voting or timing. These finite checks do not prove the theorems. The draft, arguments and checks were developed with Claude (Anthropic) and OpenAI Codex, including AI subagents. This working paper awaits independent human verification.
+
+The [paper and figures](https://jayantakumar.github.io/online-voting-limited-feedback/) by Zeno Sama are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [verification scripts](https://github.com/jayantakumar/online-voting-limited-feedback/tree/master/checks) and build tools use the [MIT License](https://github.com/jayantakumar/online-voting-limited-feedback/blob/master/LICENSES/MIT.txt).
 
 <a name="references"></a>
 

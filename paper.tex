@@ -1,3 +1,4 @@
+% SPDX-License-Identifier: CC-BY-4.0
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -28,7 +29,8 @@
 \definecolor{ink}{HTML}{183B53}
 \definecolor{link}{HTML}{12615A}
 \hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
- pdftitle={Online Voting with Limited Adversarial Feedback},pdfauthor={Zeno Sama}}
+ pdftitle={Online Voting with Limited Adversarial Feedback},pdfauthor={Zeno Sama},
+ pdfsubject={Working paper in computational social choice. CC BY 4.0.}}
 \newcommand{\OPT}{\mathrm{OPT}}
 \newcommand{\ALG}{\mathrm{ALG}}
 \newcommand{\ind}{\mathbf 1}
@@ -977,6 +979,8 @@ For pairwise ballots the timing separation is strict in the worst case over elec
 
 \paragraph{Reproducibility and provenance.}
 \texttt{verify\_welfare.py} checks the attacks at every test date for small horizons, the coupling, Table~\ref{tab:num}, metric comparisons and midpoint examples. \texttt{check\_hidden\_looks.py} tests Lemma~\ref{lem:match} and Section~3.2. \texttt{check\_two\_voters.py} checks the two-voter target events, observation dates, utility assignments and upper-bound calculation in \eqref{eq:twovoters}. \texttt{check\_growing\_looks.py} checks finite instances of target disjointness, the look budget, utility completion and the probabilities of prescribed bit patterns in Theorem~\ref{thm:many}. Assuming \eqref{eq:P} and \eqref{eq:R}, \texttt{check\_long\_delay.py} tests the subsequent cost inequality by linear programming for $2\le n\le12$. It does not simulate voting or timing. These finite checks do not prove the theorems. The draft, arguments and checks were developed with Claude (Anthropic) and OpenAI Codex, including AI subagents. This working paper awaits independent human verification.
+
+The \href{https://jayantakumar.github.io/online-voting-limited-feedback/}{paper and figures} by Zeno Sama are licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The \href{https://github.com/jayantakumar/online-voting-limited-feedback/tree/master/checks}{verification scripts} and build tools use the \href{https://github.com/jayantakumar/online-voting-limited-feedback/blob/master/LICENSES/MIT.txt}{MIT License}.
 
 \begingroup
 \small

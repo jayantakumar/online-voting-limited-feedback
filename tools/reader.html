@@ -4,7 +4,27 @@
 <meta charset="utf-8">
 <meta name="author" content="@@AUTHOR@@">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@@TITLE@@</title>
+<title>@@TITLE@@ · @@AUTHOR@@</title>
+<meta name="description" content="@@DESCRIPTION@@">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="@@SITE@@">
+<link rel="alternate" type="application/pdf" href="@@SITE@@paper.pdf">
+<link rel="license" href="@@LICENSE@@">
+<link rel="sitemap" type="application/xml" href="@@SITE@@sitemap.xml">
+<meta name="citation_title" content="@@TITLE@@">
+<meta name="citation_author" content="@@AUTHOR@@">
+<meta name="citation_publication_date" content="@@DATE@@">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="@@SITE@@">
+<meta name="citation_pdf_url" content="@@SITE@@paper.pdf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="@@TITLE@@">
+<meta property="og:description" content="@@DESCRIPTION@@">
+<meta property="og:url" content="@@SITE@@">
+<script type="application/ld+json">@@SCHEMA@@</script>
+<!-- Reader software only. The article and figure are licensed under CC BY 4.0.
+@@MIT@@
+-->
 <style>
 :root{--ink:#182f42;--text:#253541;--muted:#51616a;--teal:#08675e;--line:#cdd9d8;--wash:#edf6f2;--paper:#fdfcf8;--ui:system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -29,6 +49,9 @@ header{border-bottom:1px solid var(--line);padding-bottom:1.55rem}
 h1,h2,h3,h4{line-height:1.2;color:var(--ink);text-wrap:balance}
 h1{font-size:clamp(2.15rem,4.4vw,3.45rem);font-weight:500;letter-spacing:-.037em;margin:1.15rem 0}
 .byline{font:500 .93rem/1.55 var(--ui);color:var(--muted)}
+.resources{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin-top:1.15rem;font:600 .88rem/1.5 var(--ui)}
+.resources a:first-child{border-radius:4px;padding:.42em .82em;background:var(--teal);color:#fff;text-decoration:none}
+.resources a:first-child:hover{background:var(--ink)}
 h2{margin:3.4rem 0 1rem;font-size:2rem;letter-spacing:-.02em;padding-top:1.7rem;border-top:1px solid var(--line)}
 #abstract+h2{border:0;padding:0;margin-top:2rem}
 h3{font-size:1.53rem;margin:2.5rem 0 1rem}
@@ -82,7 +105,7 @@ footer{border-top:1px solid var(--line);padding:1.5em 0;font:14px var(--ui);marg
  .display{font-size:.96em}
 }
 @media print{
- nav,#progress,footer{display:none}
+ nav,#progress,footer,.resources{display:none}
  .wrap{display:block;padding:0}
  main{padding:0}
  body{font:11pt/1.45 Georgia,serif;background:white}
@@ -109,10 +132,18 @@ footer{border-top:1px solid var(--line);padding:1.5em 0;font:14px var(--ui);marg
 <header>
 <div class="kicker">Computational social choice</div>
 <h1>@@TITLE@@</h1>
-<div class="byline">@@BYLINE@@</div>
+<div class="byline">@@BYLINE@@ · Working paper</div>
+<div class="resources">
+<a href="@@SITE@@paper.pdf" type="application/pdf">Download PDF ↓</a>
+<a href="@@REPO@@">GitHub</a>
+<a href="@@REPO@@/blob/master/CITATION.cff">Cite</a>
+<a href="@@LICENSE@@" rel="license">CC BY 4.0</a>
+</div>
 </header>
 @@PAPER@@
-<footer><a href="#top">↑ Back to title and contents</a></footer>
+<footer>
+<a href="#top">↑ Back to title and contents</a> · <a href="@@SITE@@sitemap.xml">Sitemap</a>
+</footer>
 </main>
 </div>
 <script>

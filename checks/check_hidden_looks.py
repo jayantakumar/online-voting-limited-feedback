@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Finite stress tests for Section 3.2 and Theorem 7. Python 3.10+, no packages.
 
 Condition on the voter v chosen by the randomized mode. A record pattern has

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Finite checks for Online Voting with Limited Adversarial Feedback.
 Run with Python 3.10+ and assertions enabled. No external packages are needed.
 Dates and incumbent names in this script are 1-based. Probabilities use

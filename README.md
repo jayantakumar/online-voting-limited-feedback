@@ -2,7 +2,7 @@
 
 **Zeno Sama** · Working paper · Sixth revision · 26 December 2026
 
-**[Read the paper on GitHub](paper.md)** · [PDF](paper.pdf) · [Offline HTML](paper.html) · [LaTeX](paper.tex) · [Review notes](REVIEW.md) · [Citation](CITATION.cff)
+**[Read the paper online](https://jayantakumar.github.io/online-voting-limited-feedback/)** · [PDF](https://jayantakumar.github.io/online-voting-limited-feedback/paper.pdf) · [GitHub Markdown](paper.md) · [Offline HTML](paper.html) · [LaTeX](paper.tex) · [Review notes](REVIEW.md) · [Citation](CITATION.cff)
 
 How much can an adversary influence an election by seeing who is winning? This paper studies **welfare distortion in online voting**, a problem in computational social choice and online algorithms. Candidates arrive one at a time. The voting rule must keep the current winner or switch to the newcomer. Every rejection is final. An adaptive adversary can use observations of the winner to choose future candidates.
 
@@ -115,7 +115,7 @@ The [open questions](paper.md#section-6) include the sharp constant for two vote
 
 ## Paper, related work and citation
 
-Zeno Sama (2026). *[Online Voting with Limited Adversarial Feedback](paper.pdf)*. Working paper, sixth revision. [Machine-readable citation](CITATION.cff).
+Zeno Sama (2026). *[Online Voting with Limited Adversarial Feedback](https://jayantakumar.github.io/online-voting-limited-feedback/)*. Working paper, sixth revision. [Machine-readable citation](CITATION.cff).
 
 This paper connects the fixed-stream welfare model in [Distortion in Online Voting](https://arxiv.org/abs/2611.25709) with the adaptive adversary studied in [Stay or Switch? Metric Distortion with Online Candidate Arrivals](https://arxiv.org/abs/2611.30683). The [literature notes](REVIEW.md#literature-and-priority) describe the overlap and the scope of the priority search.
 
@@ -123,19 +123,28 @@ This AI-assisted working paper awaits independent human verification. The [revie
 
 The [GitHub edition](paper.md) includes the proofs, cross-references, tables, and figure. For offline reading, download [paper.html](paper.html) using **Download raw file** and open it in a modern browser. All three editions are generated from [paper.tex](paper.tex).
 
+## License and attribution
+
+- **Paper and figures.** Zeno Sama licenses the manuscript, its reading editions, original illustrations and accompanying research notes under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([license text](LICENSE)). You may share and adapt this material, including commercially. Give credit, link to the license and indicate any changes.
+- **Code.** The verification scripts, build tools and HTML reader code use the [MIT License](LICENSES/MIT.txt). Retain the copyright and permission notice when redistributing copies or substantial portions of the software.
+
+Third-party material retains its own terms. Suggested attribution for the paper follows.
+
+> Zeno Sama, [*Online Voting with Limited Adversarial Feedback*](https://jayantakumar.github.io/online-voting-limited-feedback/), sixth revision (2026). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Reproduce the checks
 
-Run from the repository root with Python 3.10 or later and Make. The exact checks use only the standard library. They compare fresh output with [welfare and metric checks](verification.txt), [hidden looks](hidden_looks.txt), [two-voter constants](two_voters.txt), and [growing budgets](growing_looks.txt).
+Run from the repository root with Python 3.10 or later and Make. The [verification scripts](checks/) use the standard library for the exact checks. They compare fresh output with [welfare and metric checks](checks/expected/verification.txt), [hidden looks](checks/expected/hidden_looks.txt), [two-voter constants](checks/expected/two_voters.txt), and [growing budgets](checks/expected/growing_looks.txt).
 
 ~~~sh
 make check
 ~~~
 
-The optional [long-delay relaxation](long_delay.txt) uses floating-point optimization. The pinned dependencies were tested with Python 3.11.
+The optional [long-delay relaxation](checks/expected/long_delay.txt) uses floating-point optimization. The pinned dependencies were tested with Python 3.11.
 
 ~~~sh
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r checks/requirements.txt
 make check-long PYTHON=.venv/bin/python
 ~~~
 
@@ -152,3 +161,7 @@ make check-editions  # Rebuild in build/ and compare all four files without repl
 ~~~
 
 After a manuscript change, run `make paper` followed by `make check-editions` and commit the regenerated editions with the source. The check compares bytes, including the PDF. The Makefile fixes the build time and time zone, and the renderer sorts the SVG glyph definitions. A different TeX, font or dvisvgm version can still change the bytes. This revision was built with TeX Live 2022 and KaTeX 0.16.22. [The renderer](tools/render.py) supports this paper's LaTeX conventions and uses the PDF build's labels and bibliography numbers. Extend it when adding new environments. Check the GitHub preview and the offline file before circulation.
+
+## Publish the reading edition
+
+GitHub Pages serves the [full paper](https://jayantakumar.github.io/online-voting-limited-feedback/) from the root of the master branch. The [entry page](index.html) includes the standalone HTML at build time. The site serves the same [PDF](paper.pdf) and lists the canonical article in its [sitemap](https://jayantakumar.github.io/online-voting-limited-feedback/sitemap.xml). Update the [reader template](tools/reader.html) or [renderer](tools/render.py) for layout and metadata changes, then rebuild the editions as above.

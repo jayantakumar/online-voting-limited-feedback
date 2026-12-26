@@ -4,14 +4,17 @@ title: "Online Voting with Limited Adversarial Feedback"
 authors:
   - name: "Zeno Sama"
 version: "6"
+license: MIT
+url: "https://jayantakumar.github.io/online-voting-limited-feedback/"
 date-released: "2026-12-26"
 repository-code: "https://github.com/jayantakumar/online-voting-limited-feedback"
 preferred-citation:
   type: unpublished
+  license: CC-BY-4.0
   title: "Online Voting with Limited Adversarial Feedback"
   authors:
     - name: "Zeno Sama"
   year: 2026
   month: 12
   notes: "Working paper, sixth revision"
-  url: "https://github.com/jayantakumar/online-voting-limited-feedback/blob/master/paper.pdf"
+  url: "https://jayantakumar.github.io/online-voting-limited-feedback/"

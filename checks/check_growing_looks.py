@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Finite diagnostics for Theorem 9. Use Python with assertions enabled.
 
 Short tests use smaller stages than the asymptotic construction. They examine

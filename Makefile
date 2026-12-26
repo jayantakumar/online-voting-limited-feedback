@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 PYTHON ?= python3
 # Pin pdfTeX timestamps to the revision date (26 December 2026, 00:00 IST).
 export SOURCE_DATE_EPOCH = 1798223400
@@ -13,18 +14,18 @@ build:
 	mkdir -p build
 
 check: | build
-	$(PYTHON) verify_welfare.py > build/verification.txt
-	diff -u verification.txt build/verification.txt
-	$(PYTHON) check_hidden_looks.py > build/hidden_looks.txt
-	diff -u hidden_looks.txt build/hidden_looks.txt
-	$(PYTHON) check_two_voters.py > build/two_voters.txt
-	diff -u two_voters.txt build/two_voters.txt
-	$(PYTHON) check_growing_looks.py > build/growing_looks.txt
-	diff -u growing_looks.txt build/growing_looks.txt
+	$(PYTHON) checks/verify_welfare.py > build/verification.txt
+	diff -u checks/expected/verification.txt build/verification.txt
+	$(PYTHON) checks/check_hidden_looks.py > build/hidden_looks.txt
+	diff -u checks/expected/hidden_looks.txt build/hidden_looks.txt
+	$(PYTHON) checks/check_two_voters.py > build/two_voters.txt
+	diff -u checks/expected/two_voters.txt build/two_voters.txt
+	$(PYTHON) checks/check_growing_looks.py > build/growing_looks.txt
+	diff -u checks/expected/growing_looks.txt build/growing_looks.txt
 
 check-long: | build
-	$(PYTHON) check_long_delay.py > build/long_delay.txt
-	diff -u long_delay.txt build/long_delay.txt
+	$(PYTHON) checks/check_long_delay.py > build/long_delay.txt
+	diff -u checks/expected/long_delay.txt build/long_delay.txt
 
 pdf: | build
 	pdflatex $(TEXFLAGS) paper.tex > build/pass1.txt
